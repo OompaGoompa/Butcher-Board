@@ -127,6 +127,8 @@ struct MeshAccumulator {
     var uvs: [CGPoint] = []
     var outer: [UInt32] = []
     var cut: [UInt32] = []
+    /// Band of cut face just under the outer surface (fat cap / skin), drawn with its own material.
+    var cap: [UInt32] = []
     var sum = SIMD3<Float>(0, 0, 0)
     var count: Float = 0
 
@@ -151,10 +153,14 @@ struct MeshAccumulator {
 
     func geometry() -> SCNGeometry? {
         guard !verts.isEmpty else { return nil }
-        var elements: [SCNGeometryElement] = []
-        if !outer.isEmpty { elements.append(SCNGeometryElement(indices: outer, primitiveType: .triangles)) }
-        if !cut.isEmpty { elements.append(SCNGeometryElement(indices: cut, primitiveType: .triangles)) }
-        guard !elements.isEmpty else { return nil }
+        guard !outer.isEmpty || !cut.isEmpty || !cap.isEmpty else { return nil }
+        // element order is fixed (outer, cut, cap) so materials can be chosen by index
+        let none: [UInt32] = [0, 0, 0]
+        var elements: [SCNGeometryElement] = [
+            SCNGeometryElement(indices: outer.isEmpty ? none : outer, primitiveType: .triangles),
+            SCNGeometryElement(indices: cut.isEmpty ? none : cut, primitiveType: .triangles)
+        ]
+        if !cap.isEmpty { elements.append(SCNGeometryElement(indices: cap, primitiveType: .triangles)) }
         return SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms),
                                      SCNGeometrySource(textureCoordinates: uvs)],
                            elements: elements)
@@ -164,10 +170,12 @@ struct MeshAccumulator {
 enum Solid {
     /// Adds a solid (outer skin + cut faces) for convex polygons in (t, a) between radii r0 and r1.
     static func build(surface: CutSurface, polys: [[P2]], r0 rawR0: Double, r1 rawR1: Double, side: Float,
-                      inset: Double, radialGap: Double, into acc: inout MeshAccumulator) {
+                      inset: Double, radialGap: Double, capT: Double = 0, into acc: inout MeshAccumulator) {
         let r0 = rawR0 > 0.001 ? rawR0 + radialGap : 0
         let r1 = rawR1 < 0.999 ? rawR1 - radialGap : 1
         guard r1 > r0 else { return }
+        // fat cap / skin band on the cut faces, when the piece reaches the outside
+        let rc = (capT > 0 && rawR1 >= 0.999 && r1 - capT > r0 + 0.02) ? r1 - capT : r1
         let (nt, na) = surface.resolution
         let dt = 1.0 / Double(nt), da = 1.0 / Double(na)
 
@@ -217,11 +225,13 @@ enum Solid {
                 let steps = max(1, Int(ceil(spanT + spanA)))
                 var prevO: SIMD3<Float>?
                 var prevI: SIMD3<Float>?
+                var prevC: SIMD3<Float>?
                 for k in 0...steps {
                     let u = a + (b - a) * (Double(k) / Double(steps))
                     let o = surface.point(u.x, u.y, r1, side: side)
                     let iP = surface.point(u.x, u.y, r0, side: side)
-                    if let po = prevO, let pi = prevI {
+                    let cP = rc < r1 ? surface.point(u.x, u.y, rc, side: side) : o
+                    if let po = prevO, let pi = prevI, let pc = prevC {
                         var n = simd_cross(o - po, po - pi)
                         if simd_length(n) < 1e-10 { n = simd_cross(o - po, o - iP) }
                         n = simd_length(n) > 1e-10 ? simd_normalize(n) : SIMD3<Float>(0, 1, 0)
@@ -229,11 +239,19 @@ enum Solid {
                         let sumQ: SIMD3<Float> = pi + iP
                         let mid: SIMD3<Float> = (sumP + sumQ) * 0.25
                         if simd_dot(n, mid - ref) < 0 { n = -n }
-                        let v0 = acc.add(po, n), v1 = acc.add(o, n), v2 = acc.add(pi, n), v3 = acc.add(iP, n)
-                        acc.cut += [v0, v1, v2, v2, v1, v3]
+                        if rc < r1 {
+                            let c0 = acc.add(pc, n), c1 = acc.add(cP, n), v2 = acc.add(pi, n), v3 = acc.add(iP, n)
+                            acc.cut += [c0, c1, v2, v2, c1, v3]
+                            let v0 = acc.add(po, n), v1 = acc.add(o, n), d0 = acc.add(pc, n), d1 = acc.add(cP, n)
+                            acc.cap += [v0, v1, d0, d0, v1, d1]
+                        } else {
+                            let v0 = acc.add(po, n), v1 = acc.add(o, n), v2 = acc.add(pi, n), v3 = acc.add(iP, n)
+                            acc.cut += [v0, v1, v2, v2, v1, v3]
+                        }
                     }
                     prevO = o
                     prevI = iP
+                    prevC = cP
                 }
             }
         }
@@ -271,7 +289,8 @@ enum SceneBuilder {
             for side: Float in [1, -1] {
                 var acc = MeshAccumulator()
                 Solid.build(surface: s, polys: region.polys.map(Poly2.from), r0: region.r0, r1: region.r1, side: side,
-                            inset: region.loft == "torso" ? 0.0035 : 0.004, radialGap: 0.012, into: &acc)
+                            inset: region.loft == "torso" ? 0.0035 : 0.004, radialGap: 0.012,
+                            capT: internalLoft ? 0 : capThickness(animal.id), into: &acc)
                 guard let geo = acc.geometry() else { continue }
                 let node = PartNode()
                 node.geometry = geo
@@ -426,7 +445,18 @@ enum SceneBuilder {
     }
 
     /// Builds the retail-cut pieces of one primal (both sides). Returned nodes are not yet added to the scene.
-    static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>) -> [PieceNode] {
+    /// Thickness (in loft radius units) of the fat cap / skin band shown on cut faces.
+    static func capThickness(_ animalId: String) -> Double {
+        switch animalId {
+        case "beef": return 0.028
+        case "pork": return 0.05
+        case "lamb": return 0.035
+        case "chicken": return 0.02
+        default: return 0.012
+        }
+    }
+
+    static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>, capT: Double = 0) -> [PieceNode] {
         let colorIndex = pieceColorIndex(part)
         var out: [PieceNode] = []
         for piece in part.pieces ?? [] {
@@ -440,6 +470,7 @@ enum SceneBuilder {
                 node.role = .piece
                 node.texLevel = piece.tex
                 node.outerIsSurface = piece.r[1] >= 0.999 && !((s as? LimbSurface)?.isInternal ?? false)
+                let pieceCap = (node.outerIsSurface && piece.kindValue == "meat") ? capT : 0
                 node.baseColor = Palette.pieceColor(kind: piece.kindValue, index: colorIndex[piece.name] ?? 0)
                 let raw = piece.polys.map(Poly2.from)
                 let inset = 0.0028
@@ -463,7 +494,7 @@ enum SceneBuilder {
                         }.filter { $0.count >= 3 }
                         var acc = MeshAccumulator()
                         Solid.build(surface: s, polys: clipped, r0: piece.r[0], r1: piece.r[1], side: side,
-                                    inset: 0, radialGap: 0.012, into: &acc)
+                                    inset: 0, radialGap: 0.012, capT: pieceCap, into: &acc)
                         guard let geo = acc.geometry() else { continue }
                         let child = SCNNode(geometry: geo)
                         node.addChildNode(child)
@@ -482,7 +513,7 @@ enum SceneBuilder {
                 } else {
                     var acc = MeshAccumulator()
                     Solid.build(surface: s, polys: raw, r0: piece.r[0], r1: piece.r[1], side: side,
-                                inset: inset, radialGap: 0.012, into: &acc)
+                                inset: inset, radialGap: 0.012, capT: pieceCap, into: &acc)
                     guard let geo = acc.geometry() else { continue }
                     node.geometry = geo
                     all = acc.centroid

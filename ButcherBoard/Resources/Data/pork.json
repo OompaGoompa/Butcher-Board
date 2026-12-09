@@ -304,7 +304,9 @@
         "Spare rib joint / Collar (UK)"
        ],
        "method": "Smoke",
-       "note": "The go-to cut for pulled pork."
+       "note": "The go-to cut for pulled pork.",
+       "model": "pork_butt",
+       "form": "roast"
       },
       {
        "name": "Shoulder blade steak",
@@ -312,7 +314,9 @@
         "Pork butt steak"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "pork_butt",
+       "form": "steak"
       },
       {
        "name": "Coppa",
@@ -321,13 +325,17 @@
         "Collar"
        ],
        "method": "Cure",
-       "note": "The neck muscle, seamed out and dry-cured."
+       "note": "The neck muscle, seamed out and dry-cured.",
+       "model": "pork_coppa",
+       "form": "roast"
       },
       {
        "name": "Country-style ribs",
        "aka": [],
        "method": "Braise",
-       "note": "Cut from the blade end."
+       "note": "Cut from the blade end.",
+       "model": "pork_country_ribs",
+       "form": "steak"
       },
       {
        "name": "Sausage meat",
@@ -336,7 +344,9 @@
        "note": "Ideal ~25–30% fat.",
        "made": [
         "Shoulder butt roast"
-       ]
+       ],
+       "model": "ground",
+       "form": "pile"
       }
      ],
      "tip": "For bone-in butts, feel for the blade bone with your knife tip and follow it — the meat lifts off cleanly.",
@@ -493,7 +503,9 @@
         "Hand (UK)"
        ],
        "method": "Roast",
-       "note": "Leave the skin on for crackling."
+       "note": "Leave the skin on for crackling.",
+       "model": "pork_picnic",
+       "form": "roast"
       },
       {
        "name": "Smoked picnic",
@@ -502,13 +514,17 @@
        "note": "",
        "made": [
         "Picnic roast"
-       ]
+       ],
+       "model": "pork_picnic",
+       "form": "roast"
       },
       {
        "name": "Ground pork & cubes",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -661,7 +677,9 @@
         "Rack chops"
        ],
        "method": "Grill",
-       "note": "From the rib section."
+       "note": "From the rib section.",
+       "model": "pork_rib_chop",
+       "form": "steak"
       },
       {
        "name": "Loin chops",
@@ -669,7 +687,9 @@
         "Pork T-bone"
        ],
        "method": "Grill",
-       "note": "Have a piece of tenderloin on the bone."
+       "note": "Have a piece of tenderloin on the bone.",
+       "model": "pork_loin_chop",
+       "form": "steak"
       },
       {
        "name": "Centre-cut loin roast",
@@ -677,7 +697,9 @@
         "Rack of pork (Frenched)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_loin_roast",
+       "form": "roast"
       },
       {
        "name": "Back ribs",
@@ -685,7 +707,9 @@
         "Baby back ribs (US)"
        ],
        "method": "Smoke",
-       "note": "Removed when the loin is boned."
+       "note": "Removed when the loin is boned.",
+       "model": "pork_ribs",
+       "form": "rack"
       },
       {
        "name": "Back bacon",
@@ -698,7 +722,9 @@
        "made": [
         "Rib chops",
         "Loin chops"
-       ]
+       ],
+       "model": "pork_back_bacon",
+       "form": "steak"
       },
       {
        "name": "Sirloin chops & roast",
@@ -706,7 +732,9 @@
         "Chump chops (UK)"
        ],
        "method": "Roast",
-       "note": "From the hip end."
+       "note": "From the hip end.",
+       "model": "pork_sirloin_chop",
+       "form": "steak"
       }
      ],
      "tip": "Brine chops for an hour (5–6% salt) — lean pork loin dries out quickly.",
@@ -954,19 +982,25 @@
        "made": [
         "St. Louis–style ribs",
         "Rib tips"
-       ]
+       ],
+       "model": "pork_ribs",
+       "form": "rack"
       },
       {
        "name": "St. Louis–style ribs",
        "aka": [],
        "method": "Smoke",
-       "note": "Squared up — breastbone and tips removed."
+       "note": "Squared up — breastbone and tips removed.",
+       "model": "pork_ribs",
+       "form": "rack"
       },
       {
        "name": "Rib tips",
        "aka": [],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "model": "pork_ribs",
+       "form": "rack"
       }
      ],
      "tip": "Pull the membrane off the bone side with a paper towel for grip.",
@@ -1060,7 +1094,9 @@
         "Pork side (CA)"
        ],
        "method": "Roast",
-       "note": "Skin on for crackling, off for bacon."
+       "note": "Skin on for crackling, off for bacon.",
+       "model": "pork_belly",
+       "form": "roast"
       },
       {
        "name": "Side bacon",
@@ -1069,13 +1105,17 @@
         "Bacon (US)"
        ],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_bacon",
+       "form": "steak"
       },
       {
        "name": "Pancetta",
        "aka": [],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_bacon",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -1200,13 +1240,17 @@
         "Fresh ham"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_ham",
+       "form": "roast"
       },
       {
        "name": "Cured / smoked ham",
        "aka": [],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_ham",
+       "form": "roast"
       },
       {
        "name": "Inside round",
@@ -1215,13 +1259,17 @@
         "Topside (UK)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "pork_ham",
+       "form": "roast"
       },
       {
        "name": "Ham steak",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "pork_ham_steak",
+       "form": "steak"
       },
       {
        "name": "Prosciutto",
@@ -1235,7 +1283,9 @@
         "Cured / smoked ham",
         "Inside round",
         "Ham steak"
-       ]
+       ],
+       "model": "pork_ham",
+       "form": "roast"
       }
      ],
      "tip": "Seam the leg into inside, outside, eye and tip like a beef hip for boneless roasts and cutlets.",
@@ -1551,7 +1601,9 @@
        "name": "Smoked ham hock",
        "aka": [],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "model": "pork_hock",
+       "form": "steak"
       },
       {
        "name": "Fresh hock",
@@ -1560,7 +1612,9 @@
         "Knuckle"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "pork_hock",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -1708,7 +1762,9 @@
         "Trotters"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "bones",
+       "form": "pile"
       }
      ],
      "tip": ""
@@ -1737,13 +1793,17 @@
         "Pork fillet (UK)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_tenderloin",
+       "form": "whole"
       },
       {
        "name": "Medallions",
        "aka": [],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "pork_tenderloin",
+       "form": "whole"
       }
      ],
      "tip": "",
@@ -1836,13 +1896,17 @@
         "Guanciale (cured)"
        ],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_jowl",
+       "form": "roast"
       },
       {
        "name": "Pork cheeks",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "bones",
+       "form": "pile"
       },
       {
        "name": "Head cheese",
@@ -1850,7 +1914,9 @@
         "Brawn (UK)"
        ],
        "method": "Slow cook",
-       "note": ""
+       "note": "",
+       "model": "bones",
+       "form": "pile"
       }
      ],
      "tip": ""
@@ -2256,7 +2322,9 @@
         "Boston butt (US)"
        ],
        "method": "Roast",
-       "note": "Shoulder meat — not ribs."
+       "note": "Shoulder meat — not ribs.",
+       "model": "pork_butt",
+       "form": "roast"
       },
       {
        "name": "Pork collar",
@@ -2264,13 +2332,17 @@
         "Coppa"
        ],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_coppa",
+       "form": "roast"
       },
       {
        "name": "Shoulder steaks",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "pork_butt",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2390,7 +2462,9 @@
         "Picnic shoulder (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_picnic",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -2507,7 +2581,9 @@
        "name": "Loin chops",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "pork_loin_chop",
+       "form": "steak"
       },
       {
        "name": "Rack of pork",
@@ -2517,7 +2593,9 @@
        "made": [
         "Loin chops",
         "Rib bones"
-       ]
+       ],
+       "model": "pork_rib_chop",
+       "form": "steak"
       },
       {
        "name": "Back bacon",
@@ -2525,7 +2603,9 @@
         "Peameal bacon (CA)"
        ],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_back_bacon",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2675,7 +2755,9 @@
         "Pork side (CA)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_belly",
+       "form": "roast"
       },
       {
        "name": "Streaky bacon",
@@ -2683,7 +2765,9 @@
         "Side bacon (CA)"
        ],
        "method": "Cure",
-       "note": ""
+       "note": "",
+       "model": "pork_bacon",
+       "form": "steak"
       },
       {
        "name": "Belly ribs",
@@ -2692,7 +2776,9 @@
         "Spareribs (US)"
        ],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "model": "pork_ribs",
+       "form": "rack"
       }
      ],
      "tip": "",
@@ -2842,7 +2928,9 @@
         "Sirloin chops (CA/US)"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "pork_sirloin_chop",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2932,7 +3020,9 @@
         "Fresh ham (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_ham",
+       "form": "roast"
       },
       {
        "name": "Gammon",
@@ -2940,7 +3030,9 @@
         "Cured ham"
        ],
        "method": "Cure",
-       "note": "Raw cured leg — cook before eating."
+       "note": "Raw cured leg — cook before eating.",
+       "model": "pork_ham",
+       "form": "roast"
       },
       {
        "name": "Escalopes",
@@ -2948,7 +3040,9 @@
         "Schnitzel"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "pork_ham_steak",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -3233,7 +3327,9 @@
         "Pork knuckle"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "pork_hock",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -3379,7 +3475,9 @@
         "Pig's feet"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "bones",
+       "form": "pile"
       }
      ],
      "tip": ""
@@ -3406,7 +3504,9 @@
         "Pork tenderloin (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "pork_tenderloin",
+       "form": "whole"
       }
      ],
      "tip": "",
@@ -3463,7 +3563,9 @@
        "name": "Pig cheeks",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "bones",
+       "form": "pile"
       },
       {
        "name": "Brawn",
@@ -3471,7 +3573,9 @@
         "Head cheese (CA/US)"
        ],
        "method": "Slow cook",
-       "note": ""
+       "note": "",
+       "model": "bones",
+       "form": "pile"
       }
      ],
      "tip": ""

@@ -152,6 +152,13 @@ def main():
     wool("hide_lamb", 73)
     hair("hide_deer", (102, 70, 44), (170, 128, 88), 74, length=(0.12, 2.8))
     feathers("hide_chicken", 75)
+    # Butcher block (end-grain-ish maple)
+    yy, xx = np.mgrid[0:N, 0:N] / N
+    rings = noise(2, 6, 81, aniso=(0.15, 3.0))
+    grain = np.sin((xx * 3 + rings * 1.5) * 2 * np.pi * 6) * 0.5 + 0.5
+    fine = noise(40, 160, 82, aniso=(0.1, 4.0))
+    wood = mix(col((170, 120, 70)), col((222, 180, 128)), np.clip(grain * 0.5 + fine * 0.5, 0, 1))
+    save("wood", wood)
     print("textures written to", os.path.abspath(OUT))
 
 

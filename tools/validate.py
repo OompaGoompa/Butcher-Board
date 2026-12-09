@@ -13,6 +13,8 @@ METHODS = {"Grill", "Pan-sear", "Roast", "Braise", "Stew", "Smoke", "Slow cook",
 KINDS = {"meat", "bone", "fat", "trim"}
 
 errors = []
+_cm_path = os.path.join(ROOT, "cutmodels.json")
+CUT_MODELS = json.load(open(_cm_path))["models"] if os.path.exists(_cm_path) else {}
 
 
 def err(msg):
@@ -88,6 +90,10 @@ def check_animal(a):
             for r in p.get("retail", []):
                 if r.get("method") and r["method"] not in METHODS:
                     err(f"{mid}: retail {r['name']} unknown method {r['method']}")
+                if not r.get("model"):
+                    err(f"{mid}: retail {r['name']} has no close-up model")
+                elif r["model"] not in CUT_MODELS:
+                    err(f"{mid}: retail {r['name']} close-up model {r['model']} missing from cutmodels.json")
         # every loft fully covered by exactly one region
         for lf in lofts:
             regs = [r for r in m["regions"] if r["loft"] == lf]

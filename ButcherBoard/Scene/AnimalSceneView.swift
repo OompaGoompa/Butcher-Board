@@ -135,7 +135,8 @@ struct AnimalSceneView: UIViewRepresentable {
             if let cached = pieceCache[partId] { return cached }
             guard let b = built, let part = map?.part(partId), part.hasPieces else { return [] }
             let (lo, hi) = b.partBounds[partId] ?? (b.center, b.center)
-            let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2)
+            let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2,
+                                                 capT: SceneBuilder.capThickness(animalId))
             for n in nodes {
                 n.basePos = n.simdPosition
                 n.isHidden = true

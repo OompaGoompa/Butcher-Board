@@ -35,14 +35,18 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
-          shot 01-beef-real -look real -openAnimal beef
-          shot 02-beef-live -look live -openAnimal beef
-          shot 03-lamb-live -look live -openAnimal lamb
-          shot 04-rib-eye -look real -openAnimal beef -retail rib -cut "Rib eye steak"
-          shot 05-tbone -look real -openAnimal beef -retail loin -cut "T-bone steak"
-          shot 06-pork-real -look real -openAnimal pork -selectPart loin
-          shot 07-hip -look real -openAnimal beef -retail hip
-          shot 08-deer-real -look real -openAnimal deer
+          shot 01-topsirloin -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak" -closeup
+          shot 02-topsirloin-roast -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak" -closeup -closeupForm roast
+          shot 03-ribeye -look real -openAnimal beef -retail rib -cut "Rib eye steak" -closeup -closeupLayer "Rib cap"
+          shot 04-tbone -look real -openAnimal beef -retail loin -cut "T-bone steak" -closeup
+          shot 05-porkchop -look real -openAnimal pork -retail loin -cut "Loin chops" -closeup
+          shot 06-drumstick -look real -openAnimal chicken -retail drumstick -cut "Drumsticks" -closeup
+          shot 07-bacon -look real -openAnimal pork -retail belly -cut "Pork belly" -closeup -closeupForm roast
+          shot 08-brisket -look real -openAnimal beef -retail brisket -cut "Whole brisket" -closeup
+          shot 09-breast -look real -openAnimal chicken -retail breast -cut "Boneless skinless breast" -closeup
+          shot 10-lamb-rack -look real -openAnimal lamb -retail rack -cut "Frenched rack of lamb" -closeup
+          shot 11-sirloin-3d -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak"
+          shot 12-beef-real -look real -openAnimal beef
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-screenshots branch
         run: |

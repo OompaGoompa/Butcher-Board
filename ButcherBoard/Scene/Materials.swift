@@ -117,7 +117,7 @@ enum Painter {
             if look == .chart && style.dim && style.flash == nil {
                 for (i, m) in mats.enumerated() {
                     let c = node.baseColor.mixed(with: UIColor(white: 0.68, alpha: 1), amount: 0.8)
-                    m.diffuse.contents = i == 0 ? c : SceneBuilder.cutFaceColor(c)
+                    m.diffuse.contents = i == 0 ? c : i == 2 ? c.mixed(with: .white, amount: 0.5) : SceneBuilder.cutFaceColor(c)
                 }
             }
             if let f = style.flash, look == .chart {
@@ -148,7 +148,9 @@ enum Painter {
         let skinScale: Float = primitive ? 3 : 6
 
         if look == .chart {
-            m.diffuse.contents = i == 0 ? node.baseColor : SceneBuilder.cutFaceColor(node.baseColor)
+            m.diffuse.contents = i == 0 ? node.baseColor
+                : i == 2 ? node.baseColor.mixed(with: UIColor(red: 1, green: 0.96, blue: 0.86, alpha: 1), amount: 0.6)
+                : SceneBuilder.cutFaceColor(node.baseColor)
             m.diffuse.contentsTransform = SCNMatrix4Identity
             m.specular.contents = UIColor(white: i == 0 ? 0.25 : 0.1, alpha: 1)
             m.shininess = 0.25
@@ -166,6 +168,19 @@ enum Painter {
         // wet meat sheen
         m.specular.contents = UIColor(white: 0.32, alpha: 1)
         m.shininess = 0.45
+
+        // fat cap / skin band on cut faces
+        if i == 2 {
+            if look == .live && node.role != .piece {
+                setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
+            } else if animalId == "deer" {
+                setTexture(m, TextureLibrary.image("silverskin"), scale: skinScale, fallback: Palette.fat)
+            } else {
+                setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat)
+            }
+            m.specular.contents = UIColor(white: 0.2, alpha: 1)
+            return
+        }
 
         switch node.role {
         case .piece:

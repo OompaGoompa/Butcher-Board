@@ -327,13 +327,17 @@
        "made": [
         "Neck meat for grind",
         "Neck vertebrae"
-       ]
+       ],
+       "model": "ground_lean",
+       "form": "pile"
       },
       {
        "name": "Neck meat for grind",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -425,7 +429,9 @@
         "Bone-in shoulder"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "ven_roast",
+       "form": "roast"
       },
       {
        "name": "Flat iron",
@@ -433,19 +439,25 @@
         "Top blade"
        ],
        "method": "Grill",
-       "note": "Small on deer, but tender."
+       "note": "Small on deer, but tender.",
+       "model": "ven_roast",
+       "form": "roast"
       },
       {
        "name": "Stew meat",
        "aka": [],
        "method": "Stew",
-       "note": ""
+       "note": "",
+       "model": "cubes",
+       "form": "pile"
       },
       {
        "name": "Ground venison & sausage",
        "aka": [],
        "method": "Grind",
-       "note": "Often mixed 10–20% pork or beef fat."
+       "note": "Often mixed 10–20% pork or beef fat.",
+       "model": "ven_roast",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -653,7 +665,9 @@
        "name": "Brisket trim",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -743,13 +757,17 @@
         "Loin medallions"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "ven_medallion",
+       "form": "steak"
       },
       {
        "name": "Butterfly steaks",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "ven_medallion",
+       "form": "steak"
       },
       {
        "name": "Whole backstrap",
@@ -759,7 +777,9 @@
        "made": [
         "Backstrap medallions",
         "Butterfly steaks"
-       ]
+       ],
+       "model": "ven_medallion",
+       "form": "steak"
       },
       {
        "name": "Bone-in loin chops",
@@ -772,7 +792,9 @@
         "Backstrap medallions",
         "Butterfly steaks",
         "Rib tops & vertebrae"
-       ]
+       ],
+       "model": "ven_medallion",
+       "form": "steak"
       }
      ],
      "tip": "Health Canada's safe internal temperature for deer is 74°C (165°F). Lean backstrap dries out fast, so watch it closely.",
@@ -923,13 +945,17 @@
        "name": "Venison ribs",
        "aka": [],
        "method": "Smoke",
-       "note": "Trim the fat — venison fat tastes waxy."
+       "note": "Trim the fat — venison fat tastes waxy.",
+       "model": "ven_ribs",
+       "form": "rack"
       },
       {
        "name": "Rib meat",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -1016,7 +1042,9 @@
        "name": "Belly / flank meat",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -1078,7 +1106,9 @@
         "Inside round (CA)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "ven_roast",
+       "form": "roast"
       },
       {
        "name": "Bottom round",
@@ -1086,13 +1116,17 @@
         "Outside round (CA)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "ven_roast",
+       "form": "roast"
       },
       {
        "name": "Eye of round",
        "aka": [],
        "method": "Marinate",
-       "note": "Great for jerky."
+       "note": "Great for jerky.",
+       "model": "ven_roast",
+       "form": "roast"
       },
       {
        "name": "Sirloin tip",
@@ -1100,13 +1134,17 @@
         "Knuckle"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "ven_medallion",
+       "form": "steak"
       },
       {
        "name": "Rump roast",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "ven_roast",
+       "form": "roast"
       }
      ],
      "tip": "Seam-butchering each round muscle removes most of the silverskin, which is what makes venison chewy.",
@@ -1396,13 +1434,17 @@
        "made": [
         "Osso buco",
         "Shank bone"
-       ]
+       ],
+       "model": "ven_shank",
+       "form": "steak"
       },
       {
        "name": "Osso buco",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "ven_shank",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -1553,7 +1595,9 @@
         "Tenders"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "ven_medallion",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -1970,7 +2014,9 @@
        "name": "Neck of venison",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -2057,7 +2103,9 @@
        "name": "Diced venison",
        "aka": [],
        "method": "Stew",
-       "note": ""
+       "note": "",
+       "model": "cubes",
+       "form": "pile"
       },
       {
        "name": "Venison mince",
@@ -2065,7 +2113,9 @@
         "Ground venison (CA/US)"
        ],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -2210,7 +2260,9 @@
        "name": "Rack of venison",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "ven_medallion",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2328,7 +2380,9 @@
         "Backstrap (CA/US)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "ven_medallion",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2473,7 +2527,9 @@
        "name": "Trim for mince",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -2532,13 +2588,17 @@
         "Hindquarter roast (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "ven_roast",
+       "form": "roast"
       },
       {
        "name": "Haunch steaks",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "ven_roast",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -2761,7 +2821,9 @@
        "name": "Venison shank",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "ven_shank",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2907,7 +2969,9 @@
         "Tenderloin (CA/US)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "ven_tenderloin",
+       "form": "whole"
       }
      ],
      "tip": "",

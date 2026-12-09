@@ -24,6 +24,7 @@ struct AnimalViewerView: View {
     @State private var breakPart: String?
     @State private var selectedCut: String?
     @State private var cutSheet: RetailCutRef?
+    @State private var closeup: RetailCutRef?
     @State private var debugText = ""
 
     private var map: CutMap { animal.map(for: settings.standard) }
@@ -108,6 +109,7 @@ struct AnimalViewerView: View {
         }
         .sheet(isPresented: $showInfo) { AnimalInfoSheet(animal: animal, map: map) }
         .sheet(item: $cutSheet) { ref in RetailCutSheet(ref: ref) }
+        .sheet(item: $closeup) { ref in CutCloseupSheet(ref: ref) }
         .onChange(of: settings.standard) { _ in
             selected = nil
             breakdownIndex = nil
@@ -125,7 +127,12 @@ struct AnimalViewerView: View {
             if let b = LaunchArgs.value("-breakdown"), let i = Int(b) { breakdownIndex = i }
             if let rp = LaunchArgs.value("-retail"), map.part(rp)?.hasPieces == true {
                 enterRetail(rp)
-                if let c = LaunchArgs.value("-cut") { selectedCut = c }
+                if let c = LaunchArgs.value("-cut") {
+                    selectedCut = c
+                    if LaunchArgs.has("-closeup") {
+                        closeup = RetailCutRef(route: PartRoute(animalId: animal.id, mapId: map.id, partId: rp), name: c)
+                    }
+                }
             }
         }
         .animation(.easeInOut(duration: 0.2), value: toast)
@@ -292,6 +299,15 @@ struct AnimalViewerView: View {
                     }
                     Spacer()
                     let isRetail = map.parts.contains { $0.retail.contains { $0.name == cut } }
+                    if let r = part.retail.first(where: { $0.name == cut }), r.model != nil {
+                        Button {
+                            closeup = RetailCutRef(route: PartRoute(animalId: animal.id, mapId: map.id, partId: part.id), name: cut)
+                        } label: {
+                            Label("Close-up", systemImage: "eye").font(.subheadline.weight(.semibold))
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Theme.accent)
+                    }
                     if isRetail {
                         let n = media.items(animal: animal.id, map: map.id, part: part.id).filter { $0.retailCut == cut }.count
                         Button {

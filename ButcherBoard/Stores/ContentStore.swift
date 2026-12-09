@@ -5,6 +5,7 @@ final class ContentStore: ObservableObject {
     let animals: [Animal]
     let safety: SafetyContent
     let tools: ToolsContent
+    let cutModels: [String: CutModel]
     let loadErrors: [String]
 
     static let animalFiles = ["beef", "pork", "lamb", "deer", "chicken"]
@@ -28,10 +29,16 @@ final class ContentStore: ObservableObject {
         safety = load("safety", as: SafetyContent.self)
             ?? SafetyContent(disclaimer: "", cookingTemps: [], keyTemps: [], storage: [], sections: [], sources: [])
         tools = load("tools", as: ToolsContent.self) ?? ToolsContent(tools: [], sharpening: [])
+        cutModels = load("cutmodels", as: CutModelFile.self)?.models ?? [:]
         loadErrors = errors
     }
 
     func animal(_ id: String) -> Animal? { animals.first { $0.id == id } }
+
+    /// The retail cut with this name in a part (nil for pieces that aren't sold as a cut).
+    func retail(_ route: PartRoute, name: String) -> RetailCut? {
+        part(route)?.part.retail.first { $0.name == name }
+    }
 
     func part(_ route: PartRoute) -> PartRef? {
         guard let a = animal(route.animalId), let m = a.map(id: route.mapId), let p = m.part(route.partId) else { return nil }

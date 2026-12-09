@@ -278,13 +278,17 @@
         "Neck rosettes"
        ],
        "method": "Braise",
-       "note": "Cross-cut through the bone."
+       "note": "Cross-cut through the bone.",
+       "model": "lamb_neck_slice",
+       "form": "steak"
       },
       {
        "name": "Neck fillet",
        "aka": [],
        "method": "Grill",
-       "note": "Boneless upper neck — surprisingly tender."
+       "note": "Boneless upper neck — surprisingly tender.",
+       "model": "lamb_neck_slice",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -407,7 +411,9 @@
        "name": "Bone-in shoulder roast",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
       },
       {
        "name": "Blade chops",
@@ -415,13 +421,17 @@
         "Shoulder chops"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
       },
       {
        "name": "Boneless rolled shoulder",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
       },
       {
        "name": "Ground lamb",
@@ -432,7 +442,9 @@
        "note": "",
        "made": [
         "Boneless rolled shoulder"
-       ]
+       ],
+       "model": "ground",
+       "form": "pile"
       }
      ],
      "tip": "Shoulder is more forgiving than leg — it stays juicy when slow-roasted well past medium.",
@@ -646,7 +658,9 @@
        "made": [
         "Rib chops",
         "Rib bones"
-       ]
+       ],
+       "model": "lamb_rack",
+       "form": "rack"
       },
       {
        "name": "Rib chops",
@@ -655,7 +669,9 @@
         "Lollipops"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_rib_chop",
+       "form": "steak"
       },
       {
        "name": "Crown roast",
@@ -665,7 +681,9 @@
        "made": [
         "Rib chops",
         "Rib bones"
-       ]
+       ],
+       "model": "lamb_rack",
+       "form": "rack"
       }
      ],
      "tip": "To French a rack, score the fat across the bones about 5 cm (2 in) from the tips, then scrape each bone clean.",
@@ -816,7 +834,9 @@
         "Mini T-bones"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_chop",
+       "form": "steak"
       },
       {
        "name": "Saddle of lamb",
@@ -828,7 +848,9 @@
        "made": [
         "Loin chops",
         "Backbone"
-       ]
+       ],
+       "model": "lamb_loin_chop",
+       "form": "steak"
       },
       {
        "name": "Boneless loin",
@@ -836,7 +858,9 @@
         "Noisettes (UK)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -987,7 +1011,9 @@
         "Shank half / sirloin half"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "lamb_leg",
+       "form": "whole"
       },
       {
        "name": "Butterflied leg",
@@ -995,7 +1021,9 @@
         "Boneless leg"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_leg",
+       "form": "whole"
       },
       {
        "name": "Sirloin chops",
@@ -1003,13 +1031,17 @@
         "Chump chops (UK)"
        ],
        "method": "Grill",
-       "note": "From the front of the leg."
+       "note": "From the front of the leg.",
+       "model": "lamb_loin_chop",
+       "form": "steak"
       },
       {
        "name": "Leg steaks & kebab cubes",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_leg_steak",
+       "form": "steak"
       }
      ],
      "tip": "Remove the popliteal lymph node (a grey gland in a pocket of fat behind the knee) when boning a leg.",
@@ -1325,7 +1357,9 @@
        "name": "Breast of lamb",
        "aka": [],
        "method": "Slow cook",
-       "note": "Stuff and roll."
+       "note": "Stuff and roll.",
+       "model": "lamb_breast",
+       "form": "roast"
       },
       {
        "name": "Riblets",
@@ -1333,7 +1367,9 @@
         "Denver ribs"
        ],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "model": "lamb_breast",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -1458,7 +1494,9 @@
        "name": "Flank trim",
        "aka": [],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "model": "ground",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -1516,7 +1554,9 @@
        "name": "Lamb shank",
        "aka": [],
        "method": "Braise",
-       "note": "Hind shanks are meatier."
+       "note": "Hind shanks are meatier.",
+       "model": "lamb_shank",
+       "form": "whole"
       }
      ],
      "tip": "",
@@ -1663,7 +1703,9 @@
         "Lamb fillet (UK)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -2088,13 +2130,17 @@
        "name": "Middle neck chops",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "lamb_neck_slice",
+       "form": "steak"
       },
       {
        "name": "Neck fillet",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_neck_slice",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2214,7 +2260,9 @@
        "name": "Shoulder of lamb",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
       },
       {
        "name": "Lamb mince",
@@ -2225,7 +2273,9 @@
        "note": "",
        "made": [
         "Shoulder of lamb"
-       ]
+       ],
+       "model": "ground",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -2343,7 +2393,9 @@
         "Frenched rack (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "lamb_rack",
+       "form": "rack"
       },
       {
        "name": "Cutlets",
@@ -2351,7 +2403,9 @@
         "Rib chops (CA/US)"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_rib_chop",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2497,7 +2551,9 @@
        "name": "Loin chops",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_chop",
+       "form": "steak"
       },
       {
        "name": "Noisettes",
@@ -2505,7 +2561,9 @@
         "Boneless loin"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -2653,7 +2711,9 @@
         "Sirloin chops (CA/US)"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_chop",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2740,13 +2800,17 @@
        "name": "Leg of lamb",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "lamb_leg",
+       "form": "whole"
       },
       {
        "name": "Leg steaks",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "lamb_leg_steak",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -2970,7 +3034,9 @@
        "name": "Breast of lamb",
        "aka": [],
        "method": "Slow cook",
-       "note": ""
+       "note": "",
+       "model": "lamb_breast",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -3055,7 +3121,9 @@
        "name": "Lamb shank",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "lamb_shank",
+       "form": "whole"
       }
      ],
      "tip": "",
@@ -3201,7 +3269,9 @@
         "Tenderloin (CA/US)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
       }
      ],
      "tip": "",

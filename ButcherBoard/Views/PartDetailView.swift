@@ -27,6 +27,7 @@ private struct PartDetailContent: View {
     @State private var selectedCut: String?
     @State private var showPieces = true
     @State private var cutSheet: RetailCutRef?
+    @State private var closeup: RetailCutRef?
 
     private var std: CutStandard {
         map.standardList.contains(settings.standard) ? settings.standard : (map.standardList.first ?? settings.standard)
@@ -108,6 +109,7 @@ private struct PartDetailContent: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $openMedia) { item in MediaViewer(item: item) }
         .sheet(item: $cutSheet) { ref in RetailCutSheet(ref: ref) }
+        .sheet(item: $closeup) { ref in CutCloseupSheet(ref: ref) }
         .animation(.easeInOut(duration: 0.2), value: selectedCut)
     }
 
@@ -190,6 +192,11 @@ private struct PartDetailContent: View {
                         Text(n).font(.caption)
                     }
                     HStack(spacing: 12) {
+                        if r.model != nil {
+                            Button {
+                                closeup = RetailCutRef(route: route, name: r.name)
+                            } label: { Label("Close-up", systemImage: "eye") }
+                        }
                         if part.pieceNames.contains(r.name) || r.made != nil {
                             Button {
                                 showPieces = true
@@ -246,6 +253,10 @@ struct RetailCutSheet: View {
             ScrollView {
                 if let r = content.part(ref.route) {
                     VStack(alignment: .leading, spacing: 14) {
+                        if let cut = r.part.retail.first(where: { $0.name == ref.name }), let mid = cut.model,
+                           let model = content.cutModels[mid] {
+                            CutCloseupPanel(model: model, modelId: mid, animalId: r.animal.id, initialForm: cut.form, height: 300)
+                        }
                         RetailCutSummary(animal: r.animal, map: r.map, part: r.part, name: ref.name,
                                          standard: settings.standard, compact: false)
                         Text("From the \(r.name(preferring: settings.standard)) • \(r.animal.icon) \(r.animal.name)")

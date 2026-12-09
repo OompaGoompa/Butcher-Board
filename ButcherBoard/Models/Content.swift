@@ -264,6 +264,9 @@ struct RetailCut: Codable, Hashable, Identifiable {
     let note: String?
     /// For cuts made from several pieces (e.g. a T-bone), the pieces it's made from.
     let made: [String]?
+    /// Close-up model id (cutmodels.json) and how to show it: steak, roast, rack, whole or pile.
+    let model: String?
+    let form: String?
     var id: String { name }
 }
 

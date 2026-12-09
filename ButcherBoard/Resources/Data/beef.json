@@ -337,7 +337,9 @@
         "7-bone roast (bone-in, US)"
        ],
        "method": "Braise",
-       "note": "Classic pot roast."
+       "note": "Classic pot roast.",
+       "model": "beef_chuck_blade",
+       "form": "steak"
       },
       {
        "name": "Cross rib roast",
@@ -346,7 +348,9 @@
         "Thick rib (UK)"
        ],
        "method": "Braise",
-       "note": "Canadian name — from the lower chuck between the blade and brisket."
+       "note": "Canadian name — from the lower chuck between the blade and brisket.",
+       "model": "beef_cross_rib",
+       "form": "roast"
       },
       {
        "name": "Flat iron steak",
@@ -356,7 +360,9 @@
         "Oyster blade (AU)"
        ],
        "method": "Grill",
-       "note": "Very tender. Cut out the thick sinew that runs down the middle."
+       "note": "Very tender. Cut out the thick sinew that runs down the middle.",
+       "model": "beef_flat_iron",
+       "form": "whole"
       },
       {
        "name": "Chuck eye steak",
@@ -364,7 +370,9 @@
         "Poor man's rib eye"
        ],
        "method": "Grill",
-       "note": "The rib eye muscle continues into the chuck at the 5th rib."
+       "note": "The rib eye muscle continues into the chuck at the 5th rib.",
+       "model": "beef_chuck_eye",
+       "form": "steak"
       },
       {
        "name": "Denver steak",
@@ -372,7 +380,9 @@
         "Chuck under-blade steak"
        ],
        "method": "Grill",
-       "note": "From the serratus ventralis under the blade."
+       "note": "From the serratus ventralis under the blade.",
+       "model": "beef_denver",
+       "form": "steak"
       },
       {
        "name": "Shoulder pot roast",
@@ -381,7 +391,9 @@
         "Arm roast"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_clod",
+       "form": "roast"
       },
       {
        "name": "Chuck short ribs",
@@ -389,7 +401,9 @@
         "Braising ribs"
        ],
        "method": "Braise",
-       "note": "From ribs 2–5."
+       "note": "From ribs 2–5.",
+       "model": "beef_short_rib",
+       "form": "roast"
       },
       {
        "name": "Stewing beef & ground chuck",
@@ -397,7 +411,9 @@
         "Medium ground beef"
        ],
        "method": "Stew",
-       "note": "Trim and neck meat."
+       "note": "Trim and neck meat.",
+       "model": "ground_lean",
+       "form": "pile"
       },
       {
        "name": "Mock tender",
@@ -406,7 +422,9 @@
         "Scotch tender"
        ],
        "method": "Braise",
-       "note": "Looks like a small tenderloin but it's a working muscle."
+       "note": "Looks like a small tenderloin but it's a working muscle.",
+       "model": "beef_mock_tender",
+       "form": "whole"
       },
       {
        "name": "Petite tender",
@@ -415,7 +433,9 @@
         "Shoulder tender"
        ],
        "method": "Grill",
-       "note": "Second most tender muscle on the steer; about 250–350 g."
+       "note": "Second most tender muscle on the steer; about 250–350 g.",
+       "model": "beef_petite_tender",
+       "form": "whole"
       },
       {
        "name": "Ranch steak",
@@ -424,7 +444,9 @@
         "Clod heart steak"
        ],
        "method": "Grill",
-       "note": "Lean steak from the centre of the clod."
+       "note": "Lean steak from the centre of the clod.",
+       "model": "beef_ranch",
+       "form": "steak"
       },
       {
        "name": "Chuck flap (boneless short rib)",
@@ -433,7 +455,9 @@
         "Boneless short ribs (US)"
        ],
        "method": "Braise",
-       "note": "Well-marbled flap — braise, smoke or grill thin."
+       "note": "Well-marbled flap — braise, smoke or grill thin.",
+       "model": "beef_chuck_flap",
+       "form": "steak"
       }
      ],
      "tip": "Follow the seams: the chuck roll, the blade (flat iron) and the shoulder clod all come apart along natural seams with very little knife work.",
@@ -973,7 +997,9 @@
         "Rib cap",
         "Back ribs",
         "Chine & feather bones"
-       ]
+       ],
+       "model": "beef_ribeye_bone",
+       "form": "roast"
       },
       {
        "name": "Rib eye steak",
@@ -983,7 +1009,9 @@
         "Delmonico"
        ],
        "method": "Grill",
-       "note": "Boneless."
+       "note": "Boneless.",
+       "model": "beef_ribeye",
+       "form": "steak"
       },
       {
        "name": "Bone-in rib steak",
@@ -998,7 +1026,9 @@
         "Rib eye steak",
         "Rib cap",
         "Back ribs"
-       ]
+       ],
+       "model": "beef_ribeye_bone",
+       "form": "roast"
       },
       {
        "name": "Rib cap",
@@ -1008,7 +1038,9 @@
         "Deckle"
        ],
        "method": "Grill",
-       "note": "The richest muscle on the steer — roll and tie or cut into pinwheels."
+       "note": "The richest muscle on the steer — roll and tie or cut into pinwheels.",
+       "model": "beef_ribeye",
+       "form": "steak"
       },
       {
        "name": "Back ribs",
@@ -1017,7 +1049,9 @@
         "Dino ribs (plate)"
        ],
        "method": "Smoke",
-       "note": "Left over after boning a rib roast."
+       "note": "Left over after boning a rib roast.",
+       "model": "beef_back_ribs",
+       "form": "rack"
       },
       {
        "name": "Lifter meat & rib trim",
@@ -1025,7 +1059,9 @@
         "Blade meat"
        ],
        "method": "Grind",
-       "note": "Muscles over the lower ribs."
+       "note": "Muscles over the lower ribs.",
+       "model": "cubes",
+       "form": "pile"
       }
      ],
      "tip": "Count ribs from the front. The 6th rib is where the rib eye gets its spinalis cap; by the 12th the eye is larger and leaner.",
@@ -1242,7 +1278,9 @@
         "Striploin"
        ],
        "method": "Grill",
-       "note": "The UK calls this 'sirloin' — a common naming trap."
+       "note": "The UK calls this 'sirloin' — a common naming trap.",
+       "model": "beef_strip",
+       "form": "steak"
       },
       {
        "name": "T-bone steak",
@@ -1252,7 +1290,9 @@
        "made": [
         "Strip loin steak",
         "Lumbar vertebrae (the T in a T-bone)"
-       ]
+       ],
+       "model": "beef_tbone",
+       "form": "steak"
       },
       {
        "name": "Porterhouse steak",
@@ -1262,7 +1302,9 @@
        "made": [
         "Strip loin steak",
         "Lumbar vertebrae (the T in a T-bone)"
-       ]
+       ],
+       "model": "beef_porterhouse",
+       "form": "steak"
       },
       {
        "name": "Wing steak",
@@ -1271,7 +1313,9 @@
         "Bone-in strip (front end)"
        ],
        "method": "Grill",
-       "note": "Canadian term for the first steaks off the front of the loin, with little or no tenderloin."
+       "note": "Canadian term for the first steaks off the front of the loin, with little or no tenderloin.",
+       "model": "beef_strip",
+       "form": "steak"
       },
       {
        "name": "Strip loin roast",
@@ -1282,7 +1326,9 @@
        "note": "",
        "made": [
         "Strip loin steak"
-       ]
+       ],
+       "model": "beef_strip",
+       "form": "steak"
       }
      ],
      "tip": "Decide early: if you want a whole tenderloin you give up T-bones and porterhouses — the tenderloin is pulled out before steaks are cut.",
@@ -1471,7 +1517,9 @@
         "Sirloin steak (CA/US)"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "beef_top_sirloin",
+       "form": "steak"
       },
       {
        "name": "Top sirloin cap",
@@ -1481,7 +1529,9 @@
         "Rump cap (UK)"
        ],
        "method": "Roast",
-       "note": "Keep the fat cap on; slice across the grain."
+       "note": "Keep the fat cap on; slice across the grain.",
+       "model": "beef_picanha",
+       "form": "steak"
       },
       {
        "name": "Tri-tip",
@@ -1490,13 +1540,17 @@
         "Triangle roast"
        ],
        "method": "Smoke",
-       "note": "The grain changes direction halfway — slice in two directions."
+       "note": "The grain changes direction halfway — slice in two directions.",
+       "model": "beef_tritip",
+       "form": "roast"
       },
       {
        "name": "Bottom sirloin ball tip",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_ball_tip",
+       "form": "roast"
       },
       {
        "name": "Sirloin kebabs",
@@ -1507,7 +1561,9 @@
        "note": "",
        "made": [
         "Top sirloin steak"
-       ]
+       ],
+       "model": "cubes_med",
+       "form": "pile"
       },
       {
        "name": "Bottom sirloin flap",
@@ -1517,7 +1573,9 @@
         "Bavette (sirloin)"
        ],
        "method": "Grill",
-       "note": "Coarse-grained, flavourful; marinate and slice thin."
+       "note": "Coarse-grained, flavourful; marinate and slice thin.",
+       "model": "beef_flap",
+       "form": "steak"
       }
      ],
      "tip": "Bone in, the sirloin is cut on a band saw. Boneless, it's easier to separate top sirloin, cap, tri-tip and ball tip by seam.",
@@ -1796,7 +1854,9 @@
         "Topside (UK)"
        ],
        "method": "Roast",
-       "note": "The most tender of the round muscles."
+       "note": "The most tender of the round muscles.",
+       "model": "beef_inside_round",
+       "form": "roast"
       },
       {
        "name": "Outside round",
@@ -1805,7 +1865,9 @@
         "Silverside (UK)"
        ],
        "method": "Roast",
-       "note": "Roast to medium-rare and slice thin, or braise."
+       "note": "Roast to medium-rare and slice thin, or braise.",
+       "model": "beef_outside_round",
+       "form": "roast"
       },
       {
        "name": "Eye of round",
@@ -1813,7 +1875,9 @@
         "Eye round"
        ],
        "method": "Roast",
-       "note": "Very lean — good for roast beef and jerky."
+       "note": "Very lean — good for roast beef and jerky.",
+       "model": "beef_eye_round",
+       "form": "roast"
       },
       {
        "name": "Sirloin tip",
@@ -1822,7 +1886,9 @@
         "Thick flank (UK)"
        ],
        "method": "Roast",
-       "note": "Despite the name it's in the hip/round, not the sirloin."
+       "note": "Despite the name it's in the hip/round, not the sirloin.",
+       "model": "beef_sirloin_tip",
+       "form": "roast"
       },
       {
        "name": "Rump roast",
@@ -1830,7 +1896,9 @@
         "Round rump"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_rump",
+       "form": "roast"
       },
       {
        "name": "Marinating steak & jerky strips",
@@ -1843,7 +1911,9 @@
         "Inside round",
         "Outside round",
         "Eye of round"
-       ]
+       ],
+       "model": "beef_inside_round",
+       "form": "steak"
       },
       {
        "name": "Heel of round",
@@ -1852,7 +1922,9 @@
         "Horseshoe"
        ],
        "method": "Braise",
-       "note": "Many small muscles and connective tissue."
+       "note": "Many small muscles and connective tissue.",
+       "model": "beef_heel",
+       "form": "roast"
       }
      ],
      "tip": "Break the hip into its four main muscles (inside, outside, eye, sirloin tip) along the seams before cutting steaks — each muscle cooks differently.",
@@ -2214,7 +2286,9 @@
        "made": [
         "Brisket point",
         "Brisket flat"
-       ]
+       ],
+       "model": "beef_brisket_whole",
+       "form": "roast"
       },
       {
        "name": "Brisket flat",
@@ -2223,7 +2297,9 @@
         "Brisket plate (CA)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_brisket_flat",
+       "form": "roast"
       },
       {
        "name": "Brisket point",
@@ -2232,7 +2308,9 @@
         "Second cut"
        ],
        "method": "Smoke",
-       "note": "Burnt ends come from the point."
+       "note": "Burnt ends come from the point.",
+       "model": "beef_brisket_whole",
+       "form": "roast"
       },
       {
        "name": "Corned beef",
@@ -2243,7 +2321,9 @@
        "note": "",
        "made": [
         "Brisket flat"
-       ]
+       ],
+       "model": "beef_brisket_flat",
+       "form": "roast"
       }
      ],
      "tip": "Leave about 6 mm (¼ in) of fat on a smoking brisket; trim the hard fat between the point and flat.",
@@ -2404,7 +2484,9 @@
         "Jacob's ladder (UK)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_short_rib",
+       "form": "roast"
       },
       {
        "name": "Outside skirt steak",
@@ -2413,13 +2495,17 @@
         "Fajita steak"
        ],
        "method": "Grill",
-       "note": "Very hot and fast, slice across the grain."
+       "note": "Very hot and fast, slice across the grain.",
+       "model": "beef_skirt",
+       "form": "whole"
       },
       {
        "name": "Inside skirt",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "beef_skirt",
+       "form": "whole"
       },
       {
        "name": "Hanger steak",
@@ -2429,7 +2515,9 @@
         "Onglet (UK/FR)"
        ],
        "method": "Grill",
-       "note": "One per animal, hangs from the diaphragm. Remove the centre sinew."
+       "note": "One per animal, hangs from the diaphragm. Remove the centre sinew.",
+       "model": "beef_hanger",
+       "form": "whole"
       },
       {
        "name": "Plate ribs",
@@ -2437,7 +2525,9 @@
         "Dino ribs"
        ],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "model": "beef_plate_rib",
+       "form": "roast"
       }
      ],
      "tip": "The skirt is part of the diaphragm — peel the tough membrane before cooking.",
@@ -2702,19 +2792,25 @@
         "Flank marinating steak (CA)"
        ],
        "method": "Grill",
-       "note": "One per side."
+       "note": "One per side.",
+       "model": "beef_flank",
+       "form": "whole"
       },
       {
        "name": "Stir-fry strips",
        "aka": [],
        "method": "Stir-fry",
-       "note": ""
+       "note": "",
+       "model": "strips",
+       "form": "pile"
       },
       {
        "name": "Lean ground beef",
        "aka": [],
        "method": "Grind",
-       "note": "Flank trim."
+       "note": "Flank trim.",
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "Score both sides lightly in a cross-hatch before marinating — it helps the marinade and shortens the fibres.",
@@ -2871,7 +2967,9 @@
         "Osso buco"
        ],
        "method": "Braise",
-       "note": "Cut on a band saw, about 4 cm (1½ in) thick."
+       "note": "Cut on a band saw, about 4 cm (1½ in) thick.",
+       "model": "beef_shank",
+       "form": "steak"
       },
       {
        "name": "Shank centre cut",
@@ -2882,7 +2980,9 @@
        "note": "",
        "made": [
         "Shank cross-cut"
-       ]
+       ],
+       "model": "beef_shank",
+       "form": "steak"
       },
       {
        "name": "Stewing beef",
@@ -2891,13 +2991,17 @@
        "note": "",
        "made": [
         "Shank cross-cut"
-       ]
+       ],
+       "model": "cubes",
+       "form": "pile"
       },
       {
        "name": "Marrow bones",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_marrow_bone",
+       "form": "steak"
       }
      ],
      "tip": "Shank collagen turns to gelatin after a few hours of low, moist heat — perfect for rich stocks.",
@@ -2989,7 +3093,9 @@
         "Osso buco"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_shank",
+       "form": "steak"
       },
       {
        "name": "Shin meat",
@@ -3000,7 +3106,9 @@
        "note": "Great for consommé.",
        "made": [
         "Hind shank cross-cut"
-       ]
+       ],
+       "model": "beef_shank",
+       "form": "steak"
       }
      ],
      "tip": "Tie a cross-cut shank around its edge with butcher's twine so it holds together while braising.",
@@ -3098,7 +3206,9 @@
         "Filet mignon",
         "Chateaubriand",
         "Tenderloin butt"
-       ]
+       ],
+       "model": "beef_tenderloin_whole",
+       "form": "whole"
       },
       {
        "name": "Filet mignon",
@@ -3108,7 +3218,9 @@
         "Tournedos"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "beef_filet",
+       "form": "steak"
       },
       {
        "name": "Chateaubriand",
@@ -3116,13 +3228,17 @@
         "Centre-cut tenderloin roast"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_filet",
+       "form": "steak"
       },
       {
        "name": "Tenderloin tips",
        "aka": [],
        "method": "Stir-fry",
-       "note": "From the thin tail end."
+       "note": "From the thin tail end.",
+       "model": "beef_tenderloin_whole",
+       "form": "whole"
       },
       {
        "name": "Tenderloin butt",
@@ -3130,7 +3246,9 @@
         "Head of tenderloin"
        ],
        "method": "Roast",
-       "note": "The thick rear end of the tenderloin."
+       "note": "The thick rear end of the tenderloin.",
+       "model": "beef_tenderloin_whole",
+       "form": "whole"
       }
      ],
      "tip": "Tuck the thin tail under and tie the roast so it cooks evenly.",
@@ -3285,7 +3403,9 @@
         "Ox cheek (UK)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_cheek",
+       "form": "whole"
       },
       {
        "name": "Beef tongue",
@@ -3293,7 +3413,9 @@
         "Ox tongue (UK)"
        ],
        "method": "Slow cook",
-       "note": ""
+       "note": "",
+       "model": "beef_tongue_sec",
+       "form": "roast"
       }
      ],
      "tip": ""
@@ -3319,7 +3441,9 @@
        "name": "Oxtail segments",
        "aka": [],
        "method": "Braise",
-       "note": "Cut through the soft cartilage between bones — feel for the gap with your knife tip."
+       "note": "Cut through the soft cartilage between bones — feel for the gap with your knife tip.",
+       "model": "beef_oxtail",
+       "form": "steak"
       }
      ],
      "tip": ""
@@ -3781,7 +3905,9 @@
         "Stewing beef (CA/US)"
        ],
        "method": "Stew",
-       "note": ""
+       "note": "",
+       "model": "beef_strip",
+       "form": "steak"
       },
       {
        "name": "Beef mince",
@@ -3792,7 +3918,9 @@
        "note": "",
        "made": [
         "Diced stewing steak"
-       ]
+       ],
+       "model": "ground_lean",
+       "form": "pile"
       }
      ],
      "tip": "",
@@ -3913,7 +4041,9 @@
         "Blade steak (CA/US)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_chuck_blade",
+       "form": "steak"
       },
       {
        "name": "Feather blade",
@@ -3922,7 +4052,9 @@
         "Top blade (US)"
        ],
        "method": "Grill",
-       "note": "Remove the centre sinew to get two flat iron steaks."
+       "note": "Remove the centre sinew to get two flat iron steaks.",
+       "model": "beef_flat_iron",
+       "form": "whole"
       },
       {
        "name": "Blade pot roast",
@@ -3930,7 +4062,9 @@
         "Chuck roast (CA/US)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_chuck_blade",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -4113,7 +4247,9 @@
         "Cross rib roast (CA)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_cross_rib",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -4172,7 +4308,9 @@
        "name": "Rolled brisket",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_brisket_whole",
+       "form": "roast"
       },
       {
        "name": "Salt beef",
@@ -4183,7 +4321,9 @@
        "note": "",
        "made": [
         "Rolled brisket"
-       ]
+       ],
+       "model": "beef_brisket_flat",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -4273,13 +4413,17 @@
         "Prime rib / Standing rib roast (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_ribeye_bone",
+       "form": "roast"
       },
       {
        "name": "Rib-eye steak",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "beef_ribeye",
+       "form": "steak"
       },
       {
        "name": "Côte de boeuf",
@@ -4292,7 +4436,9 @@
        "made": [
         "Rib-eye steak",
         "Rib bones"
-       ]
+       ],
+       "model": "beef_ribeye_bone",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -4443,7 +4589,9 @@
         "Plate short ribs (CA/US)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_short_rib",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -4535,7 +4683,9 @@
         "New York strip (US)"
        ],
        "method": "Grill",
-       "note": "UK 'sirloin steak' = North American strip loin."
+       "note": "UK 'sirloin steak' = North American strip loin.",
+       "model": "beef_strip",
+       "form": "steak"
       },
       {
        "name": "T-bone & Porterhouse",
@@ -4545,7 +4695,9 @@
        "made": [
         "Sirloin steak",
         "Backbone"
-       ]
+       ],
+       "model": "beef_porterhouse",
+       "form": "steak"
       },
       {
        "name": "Sirloin joint",
@@ -4553,7 +4705,9 @@
         "Strip loin roast (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_strip",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -4703,13 +4857,17 @@
         "Flank steak (CA/US)"
        ],
        "method": "Grill",
-       "note": "Slice across the grain."
+       "note": "Slice across the grain.",
+       "model": "beef_flank",
+       "form": "whole"
       },
       {
        "name": "Skirt",
        "aka": [],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "beef_skirt",
+       "form": "whole"
       }
      ],
      "tip": "",
@@ -4830,7 +4988,9 @@
         "Top sirloin (CA/US)"
        ],
        "method": "Grill",
-       "note": ""
+       "note": "",
+       "model": "beef_top_sirloin",
+       "form": "steak"
       },
       {
        "name": "Picanha",
@@ -4839,7 +4999,9 @@
         "Top sirloin cap (CA/US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_picanha",
+       "form": "steak"
       },
       {
        "name": "Tri-tip",
@@ -4847,7 +5009,9 @@
         "Bottom sirloin (US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_tritip",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -5028,7 +5192,9 @@
         "Top round (US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_inside_round",
+       "form": "roast"
       },
       {
        "name": "Silverside",
@@ -5037,13 +5203,17 @@
         "Bottom round (US)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_outside_round",
+       "form": "roast"
       },
       {
        "name": "Minute steaks",
        "aka": [],
        "method": "Pan-sear",
-       "note": "Thin, quick-fried."
+       "note": "Thin, quick-fried.",
+       "model": "beef_inside_round",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -5299,7 +5469,9 @@
         "Knuckle (US)"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_sirloin_tip",
+       "form": "roast"
       }
      ],
      "tip": "",
@@ -5359,7 +5531,9 @@
         "Osso buco"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_shank",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -5448,7 +5622,9 @@
         "Hind shank (CA/US)"
        ],
        "method": "Stew",
-       "note": ""
+       "note": "",
+       "model": "beef_shank",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -5538,13 +5714,17 @@
         "Tenderloin steak (CA/US)"
        ],
        "method": "Pan-sear",
-       "note": ""
+       "note": "",
+       "model": "beef_filet",
+       "form": "steak"
       },
       {
        "name": "Chateaubriand",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "model": "beef_filet",
+       "form": "steak"
       }
      ],
      "tip": "",
@@ -5663,7 +5843,9 @@
         "Beef cheeks (CA/US)"
        ],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_cheek",
+       "form": "whole"
       }
      ],
      "tip": ""
@@ -5688,7 +5870,9 @@
        "name": "Oxtail",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "model": "beef_oxtail",
+       "form": "steak"
       }
      ],
      "tip": ""
