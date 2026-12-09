@@ -3,7 +3,7 @@ import UIKit
 import simd
 
 /// A selectable (or decorative) piece of the animal model.
-final class PartNode: SCNNode {
+class PartNode: SCNNode {
     var partId: String?
     var slot: String = ""
     var explodeDir = SIMD3<Float>(0, 0, 0)
@@ -20,6 +20,14 @@ final class PartNode: SCNNode {
     }
 }
 
+/// A retail cut (or bone / fat / trim) inside a primal, shown when the primal is broken down.
+final class PieceNode: PartNode {
+    var pieceName = ""
+    var kind = "meat"
+    /// Slab children for sliced cuts (steaks/chops), with the direction they spread apart.
+    var slabs: [(node: SCNNode, dir: SIMD3<Float>, index: Float)] = []
+}
+
 struct BuiltScene {
     let scene: SCNScene
     let parts: [PartNode]
@@ -31,6 +39,7 @@ struct BuiltScene {
     let colors: [String: UIColor]
     let bboxMin: SIMD3<Float>
     let bboxMax: SIMD3<Float>
+    let surfaces: [String: CutSurface]
 }
 
 enum Palette {
@@ -40,9 +49,16 @@ enum Palette {
         "#F4A261", "#3D5A80", "#E9C46A", "#2A9D8F", "#C06C84", "#6C5B7B"
     ].map { UIColor(hex: $0) }
 
+    /// Colours for retail cuts inside a primal.
+    static let pieces: [UIColor] = [
+        "#E4572E", "#F3A712", "#4CB944", "#3F88C5", "#A23B72", "#F18F01",
+        "#2EC4B6", "#9C6ADE", "#E71D36", "#7FB069", "#FF9F1C", "#5C80BC"
+    ].map { UIColor(hex: $0) }
+
     static let core = UIColor(hex: "#6B1E1E")
     static let fat = UIColor(hex: "#F5E9CC")
-    static let bone = UIColor(hex: "#F1EBDD")
+    static let bone = UIColor(hex: "#EEE6D3")
+    static let trim = UIColor(hex: "#C9A39A")
     static let unmapped = UIColor(hex: "#A39B92")
 
     static func decor(_ slot: String) -> UIColor {
@@ -57,6 +73,15 @@ enum Palette {
     }
 
     static func color(forPartIndex i: Int) -> UIColor { colors[i % colors.count] }
+
+    static func pieceColor(kind: String, index: Int) -> UIColor {
+        switch kind {
+        case "bone": return bone
+        case "fat": return fat
+        case "trim": return trim
+        default: return pieces[index % pieces.count]
+        }
+    }
 }
 
 extension UIColor {
@@ -85,46 +110,163 @@ extension UIColor {
     }
 }
 
+// MARK: - Mesh building
+
+struct MeshAccumulator {
+    var verts: [SCNVector3] = []
+    var norms: [SCNVector3] = []
+    var outer: [UInt32] = []
+    var cut: [UInt32] = []
+    var sum = SIMD3<Float>(0, 0, 0)
+    var count: Float = 0
+
+    mutating func add(_ p: SIMD3<Float>, _ n: SIMD3<Float>) -> UInt32 {
+        verts.append(SCNVector3(p.x, p.y, p.z))
+        norms.append(SCNVector3(n.x, n.y, n.z))
+        return UInt32(verts.count - 1)
+    }
+
+    var centroid: SIMD3<Float> { count > 0 ? sum / count : .zero }
+
+    func geometry() -> SCNGeometry? {
+        guard !verts.isEmpty else { return nil }
+        var elements: [SCNGeometryElement] = []
+        if !outer.isEmpty { elements.append(SCNGeometryElement(indices: outer, primitiveType: .triangles)) }
+        if !cut.isEmpty { elements.append(SCNGeometryElement(indices: cut, primitiveType: .triangles)) }
+        guard !elements.isEmpty else { return nil }
+        return SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms)],
+                           elements: elements)
+    }
+}
+
+enum Solid {
+    /// Adds a solid (outer skin + cut faces) for convex polygons in (t, a) between radii r0 and r1.
+    static func build(surface: CutSurface, polys: [[P2]], r0 rawR0: Double, r1 rawR1: Double, side: Float,
+                      inset: Double, radialGap: Double, into acc: inout MeshAccumulator) {
+        let r0 = rawR0 > 0.001 ? rawR0 + radialGap : 0
+        let r1 = rawR1 < 0.999 ? rawR1 - radialGap : 1
+        guard r1 > r0 else { return }
+        let (nt, na) = surface.resolution
+        let dt = 1.0 / Double(nt), da = 1.0 / Double(na)
+
+        for raw in polys {
+            let poly = inset > 0 ? Poly2.inset(raw, by: inset, wrapsA: surface.wrapsA) : Poly2.ccw(raw)
+            guard poly.count >= 3 else { continue }
+            let ts = poly.map { $0.x }, as_ = poly.map { $0.y }
+            let tmin = ts.min() ?? 0, tmax = ts.max() ?? 1
+            let amin = as_.min() ?? 0, amax = as_.max() ?? 1
+            let i0 = max(0, Int(floor(tmin / dt))), i1 = min(nt, Int(ceil(tmax / dt)))
+            let j0 = max(0, Int(floor(amin / da))), j1 = min(na, Int(ceil(amax / da)))
+
+            // Skin surfaces (outer, and inner when the piece doesn't reach the centre line)
+            if i1 > i0 && j1 > j0 {
+                for i in i0..<i1 {
+                    for j in j0..<j1 {
+                        let frag = Poly2.clip(poly, t0: Double(i) * dt, t1: Double(i + 1) * dt,
+                                              a0: Double(j) * da, a1: Double(j + 1) * da)
+                        guard frag.count >= 3 else { continue }
+                        var idx: [UInt32] = []
+                        for q in frag {
+                            let p = surface.point(q.x, q.y, r1, side: side)
+                            idx.append(acc.add(p, surface.normal(q.x, q.y, r1, side: side)))
+                            acc.sum += p
+                            acc.count += 1
+                        }
+                        for k in 1..<(idx.count - 1) { acc.outer += [idx[0], idx[k], idx[k + 1]] }
+                        if r0 > 0 {
+                            var inner: [UInt32] = []
+                            for q in frag {
+                                let p = surface.point(q.x, q.y, r0, side: side)
+                                inner.append(acc.add(p, surface.normal(q.x, q.y, r0, side: side, inward: true)))
+                            }
+                            for k in 1..<(inner.count - 1) { acc.cut += [inner[0], inner[k + 1], inner[k]] }
+                        }
+                    }
+                }
+            }
+
+            // Walls along each edge, from r0 to r1
+            let c = Poly2.centroid(poly)
+            let ref = surface.point(c.x, c.y, (r0 + r1) / 2, side: side)
+            for e in 0..<poly.count {
+                let a = poly[e], b = poly[(e + 1) % poly.count]
+                let steps = max(1, Int(ceil(abs(b.x - a.x) * Double(nt) + abs(b.y - a.y) * Double(na))))
+                var prevO: SIMD3<Float>?
+                var prevI: SIMD3<Float>?
+                for k in 0...steps {
+                    let u = a + (b - a) * (Double(k) / Double(steps))
+                    let o = surface.point(u.x, u.y, r1, side: side)
+                    let iP = surface.point(u.x, u.y, r0, side: side)
+                    if let po = prevO, let pi = prevI {
+                        var n = simd_cross(o - po, po - pi)
+                        if simd_length(n) < 1e-10 { n = simd_cross(o - po, o - iP) }
+                        n = simd_length(n) > 1e-10 ? simd_normalize(n) : SIMD3<Float>(0, 1, 0)
+                        let mid = (po + o + pi + iP) / 4
+                        if simd_dot(n, mid - ref) < 0 { n = -n }
+                        let v0 = acc.add(po, n), v1 = acc.add(o, n), v2 = acc.add(pi, n), v3 = acc.add(iP, n)
+                        acc.cut += [v0, v1, v2, v2, v1, v3]
+                    }
+                    prevO = o
+                    prevI = iP
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Scene
+
 enum SceneBuilder {
+
+    static func surfaces(for animal: Animal) -> [String: CutSurface] {
+        var s: [String: CutSurface] = ["torso": TorsoSurface(body: animal.body)]
+        for (k, v) in animal.lofts { s[k] = LimbSurface(spec: v) }
+        return s
+    }
 
     static func build(animal: Animal, map: CutMap) -> BuiltScene {
         let scene = SCNScene()
         let body = animal.body
+        let surf = surfaces(for: animal)
         var parts: [PartNode] = []
         var colors: [String: UIColor] = [:]
         for (i, p) in map.parts.enumerated() { colors[p.id] = Palette.color(forPartIndex: i) }
 
-        // Body centre for explode directions
-        let midT = 0.5
-        let mid = body.sample(midT)
+        let mid = body.sample(0.5)
         let center = SIMD3<Float>(Float(body.midX), Float(mid.cy) * 0.85, 0)
         let size = Float(body.length)
 
-        // --- Torso patches
-        let gapT = 0.0045, gapA = 0.009
-        for region in map.torso {
+        // --- Primal cuts (regions)
+        for region in map.regions {
+            guard let s = surf[region.loft] else { continue }
+            let internalLoft = (animal.lofts[region.loft]?.isInternal) ?? false
+            let flat = region.polys.flatMap { $0 }
+            let tMid = flat.map { $0[0] }.reduce(0, +) / Double(max(1, flat.count))
             for side: Float in [1, -1] {
-                var t0 = region.t[0], t1 = region.t[1], a0 = region.a[0], a1 = region.a[1]
-                if t0 > 0 { t0 += gapT }
-                if t1 < 1 { t1 -= gapT }
-                if a0 > 0 { a0 += gapA }
-                if a1 < 1 { a1 -= gapA }
-                let (geo, centroid) = solidPatch(body: body, t0: t0, t1: t1, a0: a0, a1: a1, side: side)
+                var acc = MeshAccumulator()
+                Solid.build(surface: s, polys: region.polys.map(Poly2.from), r0: region.r0, r1: region.r1, side: side,
+                            inset: region.loft == "torso" ? 0.0035 : 0.004, radialGap: 0.012, into: &acc)
+                guard let geo = acc.geometry() else { continue }
                 let node = PartNode()
                 node.geometry = geo
                 node.partId = region.part
-                node.slot = "torso"
+                node.slot = region.loft
+                node.isInternalPart = internalLoft
                 node.baseColor = colors[region.part] ?? Palette.unmapped
-                let tMid = (region.t[0] + region.t[1]) / 2
-                let s = body.sample(tMid)
-                var dir = centroid - SIMD3<Float>(centroid.x, Float(s.cy), 0)
-                dir.x += (centroid.x - center.x) * 0.6
+                let c = acc.centroid
+                var dir = c - center
+                if region.loft == "torso" {
+                    let ss = body.sample(tMid)
+                    dir = c - SIMD3<Float>(c.x, Float(ss.cy), 0)
+                    dir.x += (c.x - center.x) * 0.6
+                }
+                if internalLoft { dir.y -= 0.4 }
                 node.explodeDir = simd_length(dir) > 0.0001 ? simd_normalize(dir) : SIMD3<Float>(0, 1, 0)
                 parts.append(node)
             }
         }
 
-        // --- Shapes (head, legs, tail, internal muscles)
+        // --- Shapes (head, lower legs, tail, wings, decorations)
         for shape in animal.shapes {
             let sides: [Float] = (shape.mirror ?? false) ? [1, -1] : [1]
             for side in sides {
@@ -137,8 +279,7 @@ enum SceneBuilder {
                 buildShape(shape, side: side, into: node)
                 let c = shape.center
                 let cv = SIMD3<Float>(Float(c[0]), Float(c[1]), Float(c[2]) * side)
-                var dir = cv - center
-                if node.isInternalPart { dir.y -= 0.4 }
+                let dir = cv - center
                 node.explodeDir = simd_length(dir) > 0.0001 ? simd_normalize(dir) : SIMD3<Float>(0, -1, 0)
                 parts.append(node)
             }
@@ -146,59 +287,37 @@ enum SceneBuilder {
 
         // --- Materials
         for p in parts {
-            for g in p.geometryNodes {
-                let count = max(g.geometry?.elements.count ?? 1, 1)
-                var mats: [SCNMaterial] = []
-                for i in 0..<count {
-                    let m = SCNMaterial()
-                    m.lightingModel = .blinn
-                    m.diffuse.contents = i == 0 ? p.baseColor : cutFaceColor(p.baseColor)
-                    m.specular.contents = UIColor(white: i == 0 ? 0.25 : 0.1, alpha: 1)
-                    m.shininess = 0.25
-                    m.isDoubleSided = true
-                    mats.append(m)
-                }
-                g.geometry?.materials = mats
-            }
+            applyMaterials(to: p, base: p.baseColor)
             p.basePos = p.simdPosition
             scene.rootNode.addChildNode(p)
         }
 
         // Bounding box of the visible model (for camera framing)
-        var bmin = SIMD3<Float>(repeating: .greatestFiniteMagnitude)
-        var bmax = SIMD3<Float>(repeating: -.greatestFiniteMagnitude)
-        for p in parts where !p.isInternalPart {
-            for g in p.geometryNodes {
-                let (lo, hi) = g.boundingBox
-                let m = g.simdWorldTransform
-                for cx in [lo.x, hi.x] { for cy in [lo.y, hi.y] { for cz in [lo.z, hi.z] {
-                    let w = m * SIMD4<Float>(Float(cx), Float(cy), Float(cz), 1)
-                    bmin = simd_min(bmin, SIMD3<Float>(w.x, w.y, w.z))
-                    bmax = simd_max(bmax, SIMD3<Float>(w.x, w.y, w.z))
-                } } }
-            }
-        }
-        if bmin.x > bmax.x { bmin = center - 1; bmax = center + 1 }
+        let (bmin, bmax) = bounds(of: parts.filter { !$0.isInternalPart }, fallback: center)
 
         // --- Inner core (dark meat showing through seams)
         let core = SCNNode()
-        let (coreGeoR, _) = patch(body: body, t0: 0, t1: 1, a0: 0, a1: 1, side: 1, scale: 0.975)
-        let (coreGeoL, _) = patch(body: body, t0: 0, t1: 1, a0: 0, a1: 1, side: -1, scale: 0.975)
-        for g in [coreGeoR, coreGeoL] {
-            let m = SCNMaterial()
-            m.lightingModel = .lambert
-            m.diffuse.contents = Palette.core
-            m.isDoubleSided = true
-            g.materials = [m]
-            core.addChildNode(SCNNode(geometry: g))
+        if let ts = surf["torso"] {
+            for side: Float in [1, -1] {
+                var acc = MeshAccumulator()
+                Solid.build(surface: ts, polys: [[P2(0, 0), P2(1, 0), P2(1, 1), P2(0, 1)]], r0: 0, r1: 0.975, side: side,
+                            inset: 0, radialGap: 0, into: &acc)
+                if let g = acc.geometry() {
+                    let m = SCNMaterial()
+                    m.lightingModel = .lambert
+                    m.diffuse.contents = Palette.core
+                    m.isDoubleSided = true
+                    g.materials = [m, m]
+                    core.addChildNode(SCNNode(geometry: g))
+                }
+            }
         }
         scene.rootNode.addChildNode(core)
 
         // --- Fat cap layer
         let fat = SCNNode()
-        let (fatR, _) = patch(body: body, t0: 0.03, t1: 0.995, a0: 0, a1: 0.82, side: 1, scale: 1.03)
-        let (fatL, _) = patch(body: body, t0: 0.03, t1: 0.995, a0: 0, a1: 0.82, side: -1, scale: 1.03)
-        for g in [fatR, fatL] {
+        for side: Float in [1, -1] {
+            let g = shell(body: body, t0: 0.03, t1: 0.995, a0: 0, a1: 0.82, side: side, scale: 1.03)
             let m = SCNMaterial()
             m.lightingModel = .blinn
             m.diffuse.contents = Palette.fat
@@ -232,62 +351,174 @@ enum SceneBuilder {
         let ambient = SCNNode()
         ambient.light = SCNLight()
         ambient.light?.type = .ambient
-        ambient.light?.intensity = 420
+        ambient.light?.intensity = 430
         scene.rootNode.addChildNode(ambient)
         let key = SCNNode()
         key.light = SCNLight()
         key.light?.type = .directional
-        key.light?.intensity = 750
+        key.light?.intensity = 760
         key.simdEulerAngles = SIMD3<Float>(-0.9, 0.5, 0)
         scene.rootNode.addChildNode(key)
         let fill = SCNNode()
         fill.light = SCNLight()
         fill.light?.type = .directional
-        fill.light?.intensity = 380
+        fill.light?.intensity = 400
         fill.simdEulerAngles = SIMD3<Float>(-0.3, -2.4, 0)
         scene.rootNode.addChildNode(fill)
 
         return BuiltScene(scene: scene, parts: parts, bones: bones, fat: fat, core: core,
-                          center: center, size: size, colors: colors, bboxMin: bmin, bboxMax: bmax)
+                          center: center, size: size, colors: colors, bboxMin: bmin, bboxMax: bmax, surfaces: surf)
     }
 
-    // MARK: - Torso geometry
+    // MARK: Retail pieces
 
-    static func point(_ body: BodySpec, t: Double, a: Double, side: Float, scale: Double) -> SIMD3<Float> {
-        let s = body.sample(t)
-        let phi = Double.pi * a
-        return SIMD3<Float>(Float(body.x(t)),
-                            Float(s.cy + s.h * scale * cos(phi)),
-                            side * Float(s.w * scale * sin(phi)))
+    /// Colour index for each distinct meat/trim piece name in a primal.
+    static func pieceColorIndex(_ part: Part) -> [String: Int] {
+        var out: [String: Int] = [:]
+        var k = 0
+        for n in part.pieceNames {
+            if let p = part.pieces?.first(where: { $0.name == n }), p.kindValue == "meat" {
+                out[n] = k
+                k += 1
+            }
+        }
+        return out
     }
 
-    static func patch(body: BodySpec, t0: Double, t1: Double, a0: Double, a1: Double,
-                      side: Float, scale: Double) -> (SCNGeometry, SIMD3<Float>) {
+    static func pieceColor(_ part: Part, name: String) -> UIColor {
+        let kind = part.pieces?.first(where: { $0.name == name })?.kindValue ?? "meat"
+        return Palette.pieceColor(kind: kind, index: pieceColorIndex(part)[name] ?? 0)
+    }
+
+    /// Builds the retail-cut pieces of one primal (both sides). Returned nodes are not yet added to the scene.
+    static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>) -> [PieceNode] {
+        let colorIndex = pieceColorIndex(part)
+        var out: [PieceNode] = []
+        for piece in part.pieces ?? [] {
+            guard let s = surfaces[piece.loft] else { continue }
+            for side: Float in [1, -1] {
+                let node = PieceNode()
+                node.partId = part.id
+                node.pieceName = piece.name
+                node.kind = piece.kindValue
+                node.slot = "piece"
+                node.baseColor = Palette.pieceColor(kind: piece.kindValue, index: colorIndex[piece.name] ?? 0)
+                let raw = piece.polys.map(Poly2.from)
+                let inset = 0.0028
+                var all = SIMD3<Float>(0, 0, 0)
+                var n: Float = 0
+
+                if let st = piece.sliceT, st > 0 {
+                    let flat = raw.flatMap { $0 }
+                    let tmin = flat.map { $0.x }.min() ?? 0
+                    let tmax = flat.map { $0.x }.max() ?? 1
+                    let count = max(1, Int(((tmax - tmin) / st).rounded()))
+                    let pre = raw.map { Poly2.inset($0, by: inset, wrapsA: s.wrapsA) }
+                    let g = 0.0016
+                    var slabCenters: [SIMD3<Float>] = []
+                    var slabNodes: [SCNNode] = []
+                    for i in 0..<count {
+                        let ts = tmin + (tmax - tmin) * Double(i) / Double(count)
+                        let te = tmin + (tmax - tmin) * Double(i + 1) / Double(count)
+                        let clipped = pre.map {
+                            Poly2.clip($0, t0: i == 0 ? -1 : ts + g, t1: i == count - 1 ? 2 : te - g, a0: -1, a1: 2)
+                        }.filter { $0.count >= 3 }
+                        var acc = MeshAccumulator()
+                        Solid.build(surface: s, polys: clipped, r0: piece.r[0], r1: piece.r[1], side: side,
+                                    inset: 0, radialGap: 0.012, into: &acc)
+                        guard let geo = acc.geometry() else { continue }
+                        let child = SCNNode(geometry: geo)
+                        node.addChildNode(child)
+                        slabNodes.append(child)
+                        slabCenters.append(acc.centroid)
+                        all += acc.centroid
+                        n += 1
+                    }
+                    if let first = slabCenters.first, let last = slabCenters.last, slabCenters.count > 1 {
+                        let along = simd_length(last - first) > 1e-5 ? simd_normalize(last - first) : SIMD3<Float>(1, 0, 0)
+                        let midIndex = Float(slabNodes.count - 1) / 2
+                        for (i, sn) in slabNodes.enumerated() {
+                            node.slabs.append((node: sn, dir: along, index: Float(i) - midIndex))
+                        }
+                    }
+                } else {
+                    var acc = MeshAccumulator()
+                    Solid.build(surface: s, polys: raw, r0: piece.r[0], r1: piece.r[1], side: side,
+                                inset: inset, radialGap: 0.012, into: &acc)
+                    guard let geo = acc.geometry() else { continue }
+                    node.geometry = geo
+                    all = acc.centroid
+                    n = 1
+                }
+                guard n > 0 else { continue }
+                let c = all / n
+                var dir = c - primalCenter
+                if simd_length(dir) < 1e-4 { dir = SIMD3<Float>(0, 0, side) }
+                node.explodeDir = simd_normalize(dir)
+                applyMaterials(to: node, base: node.baseColor)
+                out.append(node)
+            }
+        }
+        return out
+    }
+
+    static func applyMaterials(to p: PartNode, base: UIColor) {
+        for g in p.geometryNodes {
+            let count = max(g.geometry?.elements.count ?? 1, 1)
+            var mats: [SCNMaterial] = []
+            for i in 0..<count {
+                let m = SCNMaterial()
+                m.lightingModel = .blinn
+                m.diffuse.contents = i == 0 ? base : cutFaceColor(base)
+                m.specular.contents = UIColor(white: i == 0 ? 0.25 : 0.1, alpha: 1)
+                m.shininess = 0.25
+                m.isDoubleSided = true
+                mats.append(m)
+            }
+            g.geometry?.materials = mats
+        }
+    }
+
+    static func bounds(of nodes: [PartNode], fallback: SIMD3<Float>) -> (SIMD3<Float>, SIMD3<Float>) {
+        var bmin = SIMD3<Float>(repeating: .greatestFiniteMagnitude)
+        var bmax = SIMD3<Float>(repeating: -.greatestFiniteMagnitude)
+        for p in nodes {
+            for g in p.geometryNodes {
+                let (lo, hi) = g.boundingBox
+                let m = g.simdWorldTransform
+                for cx in [lo.x, hi.x] { for cy in [lo.y, hi.y] { for cz in [lo.z, hi.z] {
+                    let w = m * SIMD4<Float>(Float(cx), Float(cy), Float(cz), 1)
+                    bmin = simd_min(bmin, SIMD3<Float>(w.x, w.y, w.z))
+                    bmax = simd_max(bmax, SIMD3<Float>(w.x, w.y, w.z))
+                } } }
+            }
+        }
+        if bmin.x > bmax.x { return (fallback - 1, fallback + 1) }
+        return (bmin, bmax)
+    }
+
+    static func cutFaceColor(_ c: UIColor) -> UIColor {
+        c.mixed(with: UIColor(hex: "#8E2A2A"), amount: 0.55).scaled(0.9)
+    }
+
+    // MARK: - Simple shell (fat layer)
+
+    static func shell(body: BodySpec, t0: Double, t1: Double, a0: Double, a1: Double,
+                      side: Float, scale: Double) -> SCNGeometry {
+        let ts = TorsoSurface(body: body)
         let nt = max(3, Int(ceil((t1 - t0) * 80)))
         let na = max(3, Int(ceil((a1 - a0) * 32)))
         var verts: [SCNVector3] = []
         var norms: [SCNVector3] = []
         var idx: [UInt32] = []
-        var sum = SIMD3<Float>(0, 0, 0)
-        let d = 0.002
         for i in 0...nt {
             let t = t0 + (t1 - t0) * Double(i) / Double(nt)
-            let s = body.sample(t)
             for j in 0...na {
                 let a = a0 + (a1 - a0) * Double(j) / Double(na)
-                let p = point(body, t: t, a: a, side: side, scale: scale)
-                let pt = point(body, t: min(1, t + d), a: a, side: side, scale: scale) - point(body, t: max(0, t - d), a: a, side: side, scale: scale)
-                let pa = point(body, t: t, a: min(1, a + d), side: side, scale: scale) - point(body, t: t, a: max(0, a - d), side: side, scale: scale)
-                let radial = SIMD3<Float>(0, p.y - Float(s.cy), p.z)
-                var n = simd_cross(pt, pa)
-                if simd_length(n) < 1e-7 {
-                    n = simd_length(radial) > 1e-6 ? radial : SIMD3<Float>(0, 1, 0)
-                }
-                n = simd_normalize(n)
-                if simd_dot(n, radial) < 0 { n = -n }
+                let p = ts.point(t, a, scale, side: side)
+                let n = ts.normal(t, a, scale, side: side)
                 verts.append(SCNVector3(p.x, p.y, p.z))
                 norms.append(SCNVector3(n.x, n.y, n.z))
-                sum += p
             }
         }
         let row = UInt32(na + 1)
@@ -298,116 +529,6 @@ enum SceneBuilder {
                 idx += [r0, r1, r0 + 1, r0 + 1, r1, r1 + 1]
             }
         }
-        let geo = SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms)],
-                              elements: [SCNGeometryElement(indices: idx, primitiveType: .triangles)])
-        return (geo, sum / Float(verts.count))
-    }
-
-    static func cutFaceColor(_ c: UIColor) -> UIColor {
-        c.mixed(with: UIColor(hex: "#8E2A2A"), amount: 0.55).scaled(0.9)
-    }
-
-    /// A solid wedge: outer skin (element 0) plus cut faces running to the body axis (element 1).
-    static func solidPatch(body: BodySpec, t0: Double, t1: Double, a0: Double, a1: Double,
-                           side: Float) -> (SCNGeometry, SIMD3<Float>) {
-        let nt = max(3, Int(ceil((t1 - t0) * 80)))
-        let na = max(3, Int(ceil((a1 - a0) * 32)))
-        var verts: [SCNVector3] = []
-        var norms: [SCNVector3] = []
-        var outer: [UInt32] = []
-        var cut: [UInt32] = []
-        var sum = SIMD3<Float>(0, 0, 0)
-        let d = 0.002
-        func P(_ t: Double, _ a: Double) -> SIMD3<Float> { point(body, t: t, a: a, side: side, scale: 1) }
-        func axis(_ t: Double) -> SIMD3<Float> { SIMD3<Float>(Float(body.x(t)), Float(body.sample(t).cy), 0) }
-        func push(_ p: SIMD3<Float>, _ n: SIMD3<Float>) -> UInt32 {
-            verts.append(SCNVector3(p.x, p.y, p.z))
-            norms.append(SCNVector3(n.x, n.y, n.z))
-            return UInt32(verts.count - 1)
-        }
-
-        // Outer skin
-        for i in 0...nt {
-            let t = t0 + (t1 - t0) * Double(i) / Double(nt)
-            let cy = Float(body.sample(t).cy)
-            for j in 0...na {
-                let a = a0 + (a1 - a0) * Double(j) / Double(na)
-                let p = P(t, a)
-                let pt = P(min(1, t + d), a) - P(max(0, t - d), a)
-                let pa = P(t, min(1, a + d)) - P(t, max(0, a - d))
-                let radial = SIMD3<Float>(0, p.y - cy, p.z)
-                var n = simd_cross(pt, pa)
-                if simd_length(n) < 1e-7 { n = simd_length(radial) > 1e-6 ? radial : SIMD3<Float>(0, 1, 0) }
-                n = simd_normalize(n)
-                if simd_dot(n, radial) < 0 { n = -n }
-                _ = push(p, n)
-                sum += p
-            }
-        }
-        let row = UInt32(na + 1)
-        for i in 0..<nt {
-            for j in 0..<na {
-                let r0 = UInt32(i) * row + UInt32(j)
-                let r1 = r0 + row
-                outer += [r0, r1, r0 + 1, r0 + 1, r1, r1 + 1]
-            }
-        }
-        let centroid = sum / Float((nt + 1) * (na + 1))
-
-        // End walls (sector from the axis to the rim) at t0 and t1
-        for (t, nx) in [(t0, Float(1)), (t1, Float(-1))] {
-            let n = SIMD3<Float>(nx, 0, 0)
-            let c = push(axis(t), n)
-            var prev: UInt32?
-            for j in 0...na {
-                let a = a0 + (a1 - a0) * Double(j) / Double(na)
-                let v = push(P(t, a), n)
-                if let prev { cut += [c, prev, v] }
-                prev = v
-            }
-        }
-
-        // Side walls at a0 and a1 (axis line to the rim line along t)
-        for (a, inward) in [(a0, 1.0), (a1, -1.0)] {
-            let tm = (t0 + t1) / 2
-            let probe = P(tm, min(1, max(0, a + inward * 0.05))) - P(tm, a)
-            let e1 = P(t1, a) - P(t0, a)
-            let e2 = axis(tm) - P(tm, a)
-            var n = simd_cross(e1, e2)
-            n = simd_length(n) > 1e-7 ? simd_normalize(n) : SIMD3<Float>(0, 1, 0)
-            if simd_dot(n, probe) > 0 { n = -n }
-            var prevA: UInt32?
-            var prevR: UInt32?
-            for i in 0...nt {
-                let t = t0 + (t1 - t0) * Double(i) / Double(nt)
-                let va = push(axis(t), n)
-                let vr = push(P(t, a), n)
-                if let pa = prevA, let pr = prevR { cut += [pa, pr, va, va, pr, vr] }
-                prevA = va
-                prevR = vr
-            }
-        }
-
-        let geo = SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms)],
-                              elements: [SCNGeometryElement(indices: outer, primitiveType: .triangles),
-                                         SCNGeometryElement(indices: cut, primitiveType: .triangles)])
-        return (geo, centroid)
-    }
-
-    static func cap(body: BodySpec, t: Double, scale: Double) -> SCNGeometry {
-        let s = body.sample(t)
-        let x = Float(body.x(t))
-        let nx: Float = t == 0 ? 1 : -1
-        var verts = [SCNVector3(x, Float(s.cy), 0)]
-        var norms = [SCNVector3(nx, 0, 0)]
-        var idx: [UInt32] = []
-        let n = 40
-        for k in 0...n {
-            let phi = 2 * Double.pi * Double(k) / Double(n)
-            verts.append(SCNVector3(x, Float(s.cy + s.h * scale * cos(phi)), Float(s.w * scale * sin(phi))))
-            norms.append(SCNVector3(nx, 0, 0))
-        }
-        for k in 1...n { idx += [0, UInt32(k), UInt32(k + 1)] }
         return SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms)],
                            elements: [SCNGeometryElement(indices: idx, primitiveType: .triangles)])
     }
@@ -520,10 +641,31 @@ enum SceneBuilder {
             add(sc)
         }
 
-        // Limb bones + femur/humerus links
+        // Limb bones along the limb lofts
+        for (name, spec) in animal.lofts where !spec.isInternal {
+            let limb = LimbSurface(spec: spec)
+            let line = limb.centreLine
+            let r = CGFloat(limb.minRadius * 0.38)
+            for side: Float in [1, -1] {
+                let pts = line.map { SIMD3<Float>($0.x, $0.y, $0.z * side) }
+                if pts.count > 1 {
+                    for i in 1..<pts.count { add(tube(from: pts[i - 1], to: pts[i], ra: r, rb: r)) }
+                }
+                guard let top = pts.first else { continue }
+                if name.contains("hind") || name == "thigh" {
+                    let hip = SIMD3<Float>(Float(body.x(animal.bones.pelvisT)), Float(ps.cy), side * Float(ps.w * 0.55))
+                    add(tube(from: hip, to: top, ra: r * 1.3, rb: r * 1.1))
+                } else if name.contains("fore") {
+                    let sh = SIMD3<Float>(Float(body.x(animal.bones.scapulaT)) + Float(len * 0.03),
+                                          Float(ss.cy - ss.h * 0.25), side * Float(ss.w * 0.65))
+                    add(tube(from: sh, to: top, ra: r * 1.2, rb: r))
+                }
+            }
+        }
+
+        // Lower legs, wings and feet from shapes
         for shape in animal.shapes where shape.kind == "tube" && !(shape.isInternal ?? false) {
-            guard shape.slot.contains("leg") || shape.slot.contains("wing") || shape.slot == "drumstick"
-                    || shape.slot == "thigh_upper" || shape.slot == "foot",
+            guard shape.slot.contains("leg") || shape.slot.contains("wing") || shape.slot == "foot",
                   let a = shape.a, let b = shape.b else { continue }
             let r = CGFloat(min(shape.ra ?? 0.05, shape.rb ?? 0.05) * 0.38)
             let sides: [Float] = (shape.mirror ?? false) ? [1, -1] : [1]
@@ -531,15 +673,6 @@ enum SceneBuilder {
                 let pa = SIMD3<Float>(Float(a[0]), Float(a[1]), Float(a[2]) * side)
                 let pb = SIMD3<Float>(Float(b[0]), Float(b[1]), Float(b[2]) * side)
                 add(tube(from: pa, to: pb, ra: r, rb: r))
-                if shape.slot == "hindleg_upper" || shape.slot == "thigh_upper" {
-                    let hip = SIMD3<Float>(Float(body.x(animal.bones.pelvisT)), Float(ps.cy), side * Float(ps.w * 0.55))
-                    add(tube(from: hip, to: pa, ra: r * 1.3, rb: r * 1.1))
-                }
-                if shape.slot == "foreleg_upper" {
-                    let sh = SIMD3<Float>(Float(body.x(animal.bones.scapulaT)) + Float(len * 0.03),
-                                          Float(ss.cy - ss.h * 0.25), side * Float(ss.w * 0.65))
-                    add(tube(from: sh, to: pa, ra: r * 1.2, rb: r))
-                }
             }
         }
 

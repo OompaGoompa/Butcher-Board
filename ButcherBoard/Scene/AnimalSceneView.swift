@@ -16,6 +16,11 @@ struct SceneState: Equatable {
     var flash: String? = nil
     var flashGood = true
     var resetToken = 0
+    /// Primal currently broken down into retail cuts.
+    var breakPart: String? = nil
+    /// Retail cut (piece name) highlighted inside the broken-down primal.
+    var selectedCut: String? = nil
+    var flashCut: String? = nil
 }
 
 final class FitSCNView: SCNView {
@@ -29,6 +34,7 @@ final class FitSCNView: SCNView {
 struct TapResult {
     let partId: String?
     let slot: String
+    var pieceName: String? = nil
 }
 
 struct AnimalSceneView: UIViewRepresentable {
@@ -76,22 +82,28 @@ struct AnimalSceneView: UIViewRepresentable {
         var mapId = ""
         var lastState: SceneState?
         var onTap: ((TapResult?) -> Void)?
+        private var map: CutMap?
         private var cameraNode = SCNNode()
         private var needsFit = true
         private var fittedAspect: CGFloat = 0
+        private var pieceCache: [String: [PieceNode]] = [:]
+        private var focusedPart: String?
 
         func rebuild(animal: Animal, map: CutMap) {
             guard let view else { return }
             let keepCamera = animalId == animal.id ? view.pointOfView?.simdTransform : nil
             let b = SceneBuilder.build(animal: animal, map: map)
             built = b
+            self.map = map
             animalId = animal.id
             mapId = map.id
             lastState = nil
+            pieceCache = [:]
+            focusedPart = nil
 
             let cam = SCNCamera()
             cam.fieldOfView = 45
-            cam.zNear = 0.05
+            cam.zNear = 0.02
             cam.zFar = 50
             cameraNode = SCNNode()
             cameraNode.camera = cam
@@ -106,96 +118,157 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             view.pointOfView = cameraNode
             view.defaultCameraController.interactionMode = .orbitTurntable
-            let t = target
+            let t = fullTarget
             view.defaultCameraController.target = SCNVector3(t.x, t.y, t.z)
             view.defaultCameraController.maximumVerticalAngle = 85
             view.defaultCameraController.minimumVerticalAngle = -20
         }
 
+        // MARK: Pieces
+
+        private func pieces(for partId: String) -> [PieceNode] {
+            if let cached = pieceCache[partId] { return cached }
+            guard let b = built, let part = map?.part(partId), part.hasPieces else { return [] }
+            let primalNodes = b.parts.filter { $0.partId == partId }
+            let (lo, hi) = SceneBuilder.bounds(of: primalNodes, fallback: b.center)
+            let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2)
+            for n in nodes {
+                n.basePos = n.simdPosition
+                n.isHidden = true
+                b.scene.rootNode.addChildNode(n)
+            }
+            pieceCache[partId] = nodes
+            return nodes
+        }
+
+        // MARK: Camera
+
         /// Re-frame once the view has a real size (and when its shape changes a lot).
         func fitIfNeeded() {
             guard let view, view.bounds.width > 10, view.bounds.height > 10 else { return }
             let aspect = view.bounds.width / view.bounds.height
-            if needsFit || (fittedAspect > 0 && abs(aspect - fittedAspect) > 0.3 && (aspect < 1) != (fittedAspect < 1)) {
+            if needsFit || (fittedAspect > 0 && (aspect < 1) != (fittedAspect < 1)) {
                 needsFit = false
-                placeCamera(animated: false)
+                if let fp = focusedPart { focus(on: fp, animated: false) } else { placeCamera(animated: false) }
             }
         }
 
-        private var target: SIMD3<Float> {
+        private var fullTarget: SIMD3<Float> {
             guard let b = built else { return .zero }
             let ext = b.bboxMax - b.bboxMin
             return (b.bboxMin + b.bboxMax) / 2 - SIMD3<Float>(0, ext.y * 0.12, 0)
         }
 
-        func placeCamera(animated: Bool) {
-            guard let b = built, let view else { return }
-            let ext = b.bboxMax - b.bboxMin
+        private func distance(for ext: SIMD3<Float>, margin: Float) -> Float {
+            guard let view else { return 3 }
             let size = view.bounds.size
             let aspect = size.height > 10 ? Float(size.width / size.height) : 0.5
             fittedAspect = CGFloat(aspect)
             let cam = cameraNode.camera
-            // A 3/4 view: the visible width of the animal is roughly its length.
-            let span = max(ext.x, ext.z) * 1.08
-            var dist: Float
+            let span = max(ext.x, ext.z) * margin
             if aspect < 1 {
                 cam?.projectionDirection = .horizontal
                 cam?.fieldOfView = 52
-                let half = tan(Float(52.0 / 2 * Double.pi / 180))
-                dist = span * 1.15 / (2 * half)
-                dist = max(dist, ext.y * 1.4 / (2 * half / aspect))
+                let half = tan(Float(26.0 * Double.pi / 180))
+                return max(span * 1.15 / (2 * half), ext.y * margin * 1.3 / (2 * half / aspect))
             } else {
                 cam?.projectionDirection = .vertical
                 cam?.fieldOfView = 38
-                let half = tan(Float(38.0 / 2 * Double.pi / 180))
-                dist = max(ext.y * 1.45 / (2 * half), span * 1.15 / (2 * half * aspect))
+                let half = tan(Float(19.0 * Double.pi / 180))
+                return max(ext.y * margin * 1.35 / (2 * half), span * 1.15 / (2 * half * aspect))
             }
-            let look = target
-            // Face the selected cut if there is one (e.g. look from behind for rear cuts).
-            var side: Float = 1
-            if let sel = lastState?.selected {
-                let xs = b.parts.filter { $0.partId == sel }.flatMap { p in
-                    p.geometryNodes.map { g -> Float in
-                        let (lo, hi) = g.boundingBox
-                        let c = g.simdWorldTransform * SIMD4<Float>((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, (lo.z + hi.z) / 2, 1)
-                        return c.x
-                    }
-                }
-                if !xs.isEmpty, xs.reduce(0, +) / Float(xs.count) < look.x - ext.x * 0.12 { side = -1 }
-            }
-            let dir = simd_normalize(SIMD3<Float>(0.42 * side, 0.30, 0.86))
-            let pos = look + dir * dist
-            let apply = {
-                self.cameraNode.simdPosition = pos
-                self.cameraNode.simdLook(at: look)
-            }
+        }
+
+        private func move(to pos: SIMD3<Float>, look: SIMD3<Float>, animated: Bool) {
+            guard let view else { return }
             if animated {
                 SCNTransaction.begin()
-                SCNTransaction.animationDuration = 0.5
-                view.pointOfView = cameraNode
-                apply()
-                SCNTransaction.commit()
-            } else {
-                apply()
+                SCNTransaction.animationDuration = 0.55
             }
+            view.pointOfView = cameraNode
+            cameraNode.simdPosition = pos
+            cameraNode.simdLook(at: look)
+            if animated { SCNTransaction.commit() }
             view.defaultCameraController.target = SCNVector3(look.x, look.y, look.z)
         }
+
+        func placeCamera(animated: Bool) {
+            guard let b = built else { return }
+            let ext = b.bboxMax - b.bboxMin
+            let dist = distance(for: ext, margin: 1.08)
+            let look = fullTarget
+            // Face the selected cut if there is one (look from behind for rear cuts).
+            var side: Float = 1
+            if let sel = lastState?.selected {
+                let nodes = b.parts.filter { $0.partId == sel }
+                if !nodes.isEmpty {
+                    let (lo, hi) = SceneBuilder.bounds(of: nodes, fallback: look)
+                    if (lo.x + hi.x) / 2 < look.x - ext.x * 0.12 { side = -1 }
+                }
+            }
+            let dir = simd_normalize(SIMD3<Float>(0.42 * side, 0.30, 0.86))
+            move(to: look + dir * dist, look: look, animated: animated)
+        }
+
+        private func focus(on partId: String, animated: Bool) {
+            guard let b = built else { return }
+            let nodes = b.parts.filter { $0.partId == partId }
+            guard !nodes.isEmpty else { return }
+            let (lo, hi) = SceneBuilder.bounds(of: nodes, fallback: b.center)
+            let look = (lo + hi) / 2
+            let ext = hi - lo
+            let full = b.bboxMax - b.bboxMin
+            var dist = distance(for: ext, margin: 1.9)
+            dist = max(dist, full.x * 0.35)
+            // keep viewing from the animal's right side, front or back depending on where the primal is
+            let side: Float = look.x < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
+            let dir = simd_normalize(SIMD3<Float>(0.45 * side, 0.4, 0.8))
+            move(to: look + dir * dist, look: look, animated: animated)
+        }
+
+        // MARK: Apply state
 
         func apply(_ st: SceneState, animated: Bool) {
             guard let b = built else { return }
             if let last = lastState, last.resetToken != st.resetToken {
-                placeCamera(animated: true)
+                if let bp = st.breakPart { focus(on: bp, animated: true) } else { placeCamera(animated: true) }
             }
+            if st.breakPart != focusedPart {
+                focusedPart = st.breakPart
+                if let bp = st.breakPart {
+                    _ = pieces(for: bp)
+                    focus(on: bp, animated: lastState != nil)
+                } else if lastState != nil {
+                    placeCamera(animated: true)
+                }
+            }
+
             SCNTransaction.begin()
             SCNTransaction.animationDuration = animated ? 0.45 : 0
 
-            b.core.isHidden = st.xray || st.explode > 0.01 || !st.removedPast.isEmpty || !st.removedNow.isEmpty
-            b.fat.isHidden = !st.fat
+            let breaking = st.breakPart != nil
+            b.core.isHidden = breaking || st.xray || st.explode > 0.01 || !st.removedPast.isEmpty || !st.removedNow.isEmpty
+            b.fat.isHidden = !st.fat || breaking
             b.bones.isHidden = !st.bones
 
             let hasFocus = st.selected != nil || !st.highlighted.isEmpty
             for node in b.parts {
                 let pid = node.partId
+
+                if let bp = st.breakPart {
+                    // Breakdown into retail cuts: hide this primal, ghost the rest
+                    if pid == bp {
+                        node.isHidden = true
+                        continue
+                    }
+                    node.isHidden = node.isInternalPart
+                    let ghost = node.baseColor.mixed(with: UIColor(white: 0.7, alpha: 1), amount: 0.85)
+                    setColor(node, ghost, emission: .black, transparency: 0.18)
+                    node.simdPosition = node.basePos
+                    node.opacity = 0.18
+                    continue
+                }
+
                 node.isHidden = node.isInternalPart && !st.xray
                 let isSel = pid != nil && pid == st.selected
                 let isHi = pid.map { st.highlighted.contains($0) || st.removedNow.contains($0) } ?? false
@@ -213,15 +286,7 @@ struct AnimalSceneView: UIViewRepresentable {
                     emission = node.baseColor.scaled(0.35)
                 }
                 let seeThrough = st.xray && !node.isInternalPart
-                for g in node.geometryNodes {
-                    guard let mats = g.geometry?.materials else { continue }
-                    for (i, m) in mats.enumerated() {
-                        m.diffuse.contents = i == 0 ? color : SceneBuilder.cutFaceColor(color)
-                        m.emission.contents = emission
-                        m.transparency = seeThrough ? (i == 0 ? 0.16 : 0.06) : 1
-                        m.writesToDepthBuffer = !seeThrough
-                    }
-                }
+                setColor(node, color, emission: emission, transparency: seeThrough ? 0.16 : 1)
 
                 var offset = node.explodeDir * Float(st.explode) * 0.35
                 var opacity: CGFloat = 1
@@ -234,9 +299,52 @@ struct AnimalSceneView: UIViewRepresentable {
                 node.simdPosition = node.basePos + offset
                 node.opacity = opacity
             }
+
+            // Retail pieces
+            let scale = max(b.size, 0.6)
+            for (pid, nodes) in pieceCache {
+                let active = pid == st.breakPart
+                for n in nodes {
+                    n.isHidden = !active
+                    guard active else { continue }
+                    let isSel = st.selectedCut == n.pieceName
+                    let isFlash = st.flashCut == n.pieceName
+                    var color = n.baseColor
+                    var emission = UIColor.black
+                    if isFlash {
+                        color = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C")
+                        emission = color.scaled(0.5)
+                    } else if st.selectedCut != nil && !isSel {
+                        color = color.mixed(with: UIColor(white: 0.7, alpha: 1), amount: 0.75)
+                    } else if isSel {
+                        emission = n.baseColor.scaled(0.35)
+                    }
+                    setColor(n, color, emission: emission, transparency: 1)
+                    let e = Float(st.explode)
+                    n.simdPosition = n.basePos + n.explodeDir * scale * (0.012 + e * 0.12)
+                    n.opacity = 1
+                    for slab in n.slabs {
+                        slab.node.simdPosition = slab.dir * slab.index * scale * e * 0.012
+                    }
+                }
+            }
             SCNTransaction.commit()
             lastState = st
         }
+
+        private func setColor(_ node: PartNode, _ color: UIColor, emission: UIColor, transparency: CGFloat) {
+            for g in node.geometryNodes {
+                guard let mats = g.geometry?.materials else { continue }
+                for (i, m) in mats.enumerated() {
+                    m.diffuse.contents = i == 0 ? color : SceneBuilder.cutFaceColor(color)
+                    m.emission.contents = emission
+                    m.transparency = transparency < 1 ? (i == 0 ? transparency : transparency * 0.4) : 1
+                    m.writesToDepthBuffer = transparency >= 1
+                }
+            }
+        }
+
+        // MARK: Taps
 
         @objc func handleTap(_ g: UITapGestureRecognizer) {
             guard let view else { return }
@@ -249,9 +357,17 @@ struct AnimalSceneView: UIViewRepresentable {
             for h in hits {
                 var n: SCNNode? = h.node
                 while let cur = n, !(cur is PartNode) { n = cur.parent }
-                if let pn = n as? PartNode, pn.opacity > 0.2, !candidates.contains(where: { $0 === pn }) {
+                if let pn = n as? PartNode, pn.opacity > 0.3, !candidates.contains(where: { $0 === pn }) {
                     candidates.append(pn)
                 }
+            }
+            if lastState?.breakPart != nil {
+                if let piece = candidates.first(where: { $0 is PieceNode }) as? PieceNode {
+                    onTap?(TapResult(partId: piece.partId, slot: "piece", pieceName: piece.pieceName))
+                } else {
+                    onTap?(nil)
+                }
+                return
             }
             let xray = lastState?.xray ?? false
             let chosen = (xray ? candidates.first(where: { $0.isInternalPart }) : nil) ?? candidates.first

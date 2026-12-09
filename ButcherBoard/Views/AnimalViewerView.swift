@@ -19,12 +19,16 @@ struct AnimalViewerView: View {
     @State private var showInfo = false
     @State private var quiz: TapQuiz?
     @State private var flash: String?
+    @State private var flashCut: String?
     @State private var flashGood = true
+    @State private var breakPart: String?
+    @State private var selectedCut: String?
+    @State private var cutSheet: RetailCutRef?
 
     private var map: CutMap { animal.map(for: settings.standard) }
 
     private var internalParts: Set<String> {
-        Set(animal.shapes.filter { $0.isInternal ?? false }.compactMap { map.slots[$0.slot] })
+        Set(map.regions.filter { animal.lofts[$0.loft]?.isInternal ?? false }.map(\.part))
     }
 
     private var sceneState: SceneState {
@@ -36,7 +40,10 @@ struct AnimalViewerView: View {
         st.explode = explode
         st.resetToken = resetToken
         st.flash = flash
+        st.flashCut = flashCut
         st.flashGood = flashGood
+        st.breakPart = breakPart
+        st.selectedCut = selectedCut
         if let i = breakdownIndex, i < map.breakdown.count {
             var past = Set<String>()
             for k in 0..<i { past.formUnion(map.breakdown[k].remove) }
@@ -44,7 +51,9 @@ struct AnimalViewerView: View {
             st.removedNow = Set(map.breakdown[i].remove)
             st.highlighted = Set(map.breakdown[i].highlight)
         }
-        if let q = quiz, let t = q.revealTarget { st.highlighted = [t] }
+        if let q = quiz, let t = q.revealTarget {
+            if q.byCut { st.selectedCut = t } else { st.highlighted = [t] }
+        }
         return st
     }
 
@@ -89,10 +98,12 @@ struct AnimalViewerView: View {
             }
         }
         .sheet(isPresented: $showInfo) { AnimalInfoSheet(animal: animal, map: map) }
+        .sheet(item: $cutSheet) { ref in RetailCutSheet(ref: ref) }
         .onChange(of: settings.standard) { _ in
             selected = nil
             breakdownIndex = nil
             quiz = nil
+            exitRetail()
         }
         .onAppear {
             if startQuiz && quiz == nil { beginQuiz() }
@@ -102,6 +113,10 @@ struct AnimalViewerView: View {
             if LaunchArgs.has("-fat") { fat = true }
             if LaunchArgs.has("-explode") { showExplode = true; explode = 0.7 }
             if let b = LaunchArgs.value("-breakdown"), let i = Int(b) { breakdownIndex = i }
+            if let rp = LaunchArgs.value("-retail"), map.part(rp)?.hasPieces == true {
+                enterRetail(rp)
+                if let c = LaunchArgs.value("-cut") { selectedCut = c }
+            }
         }
         .animation(.easeInOut(duration: 0.2), value: toast)
         .animation(.easeInOut(duration: 0.2), value: showExplode)
@@ -112,25 +127,31 @@ struct AnimalViewerView: View {
     private var controls: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                PillToggle(title: "X-ray", icon: "eye", isOn: xray) { xray.toggle() }
-                PillToggle(title: "Bones", icon: "figure.stand", isOn: bones) { bones.toggle() }
-                PillToggle(title: "Fat cap", icon: "square.3.layers.3d.top.filled", isOn: fat) { fat.toggle() }
-                PillToggle(title: "Explode", icon: "arrow.up.left.and.arrow.down.right", isOn: showExplode) {
+                if breakPart == nil {
+                    PillToggle(title: "X-ray", icon: "eye", isOn: xray) { xray.toggle() }
+                    PillToggle(title: "Bones", icon: "figure.stand", isOn: bones) { bones.toggle() }
+                    PillToggle(title: "Fat cap", icon: "square.3.layers.3d.top.filled", isOn: fat) { fat.toggle() }
+                }
+                PillToggle(title: breakPart == nil ? "Explode" : "Spread", icon: "arrow.up.left.and.arrow.down.right", isOn: showExplode) {
                     showExplode.toggle()
                     if !showExplode { explode = 0 } else if explode == 0 { explode = 0.6 }
                 }
-                PillToggle(title: "Breakdown", icon: "list.number", isOn: breakdownIndex != nil) {
-                    quiz = nil
-                    breakdownIndex = breakdownIndex == nil ? 0 : nil
-                    selected = nil
+                if breakPart == nil {
+                    PillToggle(title: "Breakdown", icon: "list.number", isOn: breakdownIndex != nil) {
+                        quiz = nil
+                        breakdownIndex = breakdownIndex == nil ? 0 : nil
+                        selected = nil
+                    }
                 }
                 PillToggle(title: "Quiz", icon: "questionmark.circle", isOn: quiz != nil) {
-                    if quiz == nil { beginQuiz() } else { quiz = nil }
+                    if quiz == nil { beginQuiz() } else { endQuiz() }
                 }
                 PillToggle(title: "Reset", icon: "arrow.counterclockwise", isOn: false) {
                     resetToken += 1
-                    explode = 0
-                    showExplode = false
+                    if breakPart == nil {
+                        explode = 0
+                        showExplode = false
+                    }
                 }
             }
             .padding(.horizontal)
@@ -142,6 +163,8 @@ struct AnimalViewerView: View {
         Group {
             if let q = quiz {
                 quizPanel(q)
+            } else if let bp = breakPart, let part = map.part(bp) {
+                retailPanel(part)
             } else if let i = breakdownIndex {
                 breakdownPanel(i)
             } else if let pid = selected, let part = map.part(pid) {
@@ -193,10 +216,21 @@ struct AnimalViewerView: View {
             }
             TendernessView(value: part.tenderness)
             Text(part.location).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
-            HStack {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) { ForEach(part.methods, id: \.self) { MethodChip(method: $0) } }
+            HStack(spacing: 8) {
+                if part.hasPieces {
+                    Button {
+                        enterRetail(part.id)
+                    } label: {
+                        Label("Retail cuts", systemImage: "square.split.diagonal.2x2")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(Theme.accent.opacity(0.14), in: Capsule())
+                            .foregroundStyle(Theme.accent)
+                    }
+                    .buttonStyle(.plain)
                 }
+                Spacer()
                 NavigationLink(value: PartRoute(animalId: animal.id, mapId: map.id, partId: part.id)) {
                     HStack(spacing: 4) {
                         if count > 0 { Label("\(count)", systemImage: "photo").labelStyle(.titleAndIcon) }
@@ -209,6 +243,63 @@ struct AnimalViewerView: View {
                     .background(Theme.accent, in: Capsule())
                     .foregroundStyle(.white)
                 }
+            }
+        }
+    }
+
+    private func retailPanel(_ part: Part) -> some View {
+        let names = part.pieceNames
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("\(part.name(settings.standard)) → retail cuts")
+                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
+                Spacer()
+                Button("Done") { exitRetail() }.font(.caption.weight(.semibold))
+            }
+            if let cut = selectedCut, let i = names.firstIndex(of: cut) {
+                RetailCutSummary(animal: animal, map: map, part: part, name: cut, standard: settings.standard)
+                HStack {
+                    Button { selectedCut = names[(i - 1 + names.count) % names.count] } label: { Image(systemName: "chevron.left") }
+                    Text("\(i + 1) of \(names.count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    Button { selectedCut = names[(i + 1) % names.count] } label: { Image(systemName: "chevron.right") }
+                    Spacer()
+                    let isRetail = part.pieces?.first(where: { $0.name == cut })?.isRetail ?? false
+                    if isRetail {
+                        let n = media.items(animal: animal.id, map: map.id, part: part.id).filter { $0.retailCut == cut }.count
+                        Button {
+                            cutSheet = RetailCutRef(route: PartRoute(animalId: animal.id, mapId: map.id, partId: part.id), name: cut)
+                        } label: {
+                            Label(n > 0 ? "Photos (\(n))" : "Photos", systemImage: "photo.on.rectangle")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+            } else {
+                Text("Tap a piece to learn it, or step through the breakdown in cutting order.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(names, id: \.self) { n in
+                            Button { selectedCut = n } label: {
+                                HStack(spacing: 5) {
+                                    ColorDot(color: SceneBuilder.pieceColor(part, name: n), size: 10)
+                                    Text(n).font(.caption.weight(.medium))
+                                }
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Color(.systemBackground).opacity(0.8), in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                Button {
+                    selectedCut = names.first
+                } label: {
+                    Label("Step through", systemImage: "play.fill").font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.borderedProminent)
             }
         }
     }
@@ -250,18 +341,18 @@ struct AnimalViewerView: View {
     private func quizPanel(_ q: TapQuiz) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Quiz • \(min(q.round + 1, q.targets.count)) of \(q.targets.count)")
+                Text("\(q.byCut ? "Retail-cut quiz" : "Quiz") • \(min(q.round + 1, q.targets.count)) of \(q.targets.count)")
                     .font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
                 Spacer()
                 Text("Score \(q.score)").font(.caption.weight(.semibold))
-                Button("End") { quiz = nil }.font(.caption.weight(.semibold))
+                Button("End") { endQuiz() }.font(.caption.weight(.semibold))
             }
             if q.finished {
                 Text("Done! \(q.score) / \(q.targets.count)").font(.title3.weight(.bold))
                 Button("Play again") { beginQuiz() }.buttonStyle(.borderedProminent)
-            } else if let t = map.part(q.currentTarget) {
-                Text("Tap the \(t.name(settings.standard))").font(.title3.weight(.bold))
-                if internalParts.contains(t.id) {
+            } else {
+                Text("Tap the \(targetName(q))").font(.title3.weight(.bold))
+                if !q.byCut && internalParts.contains(q.currentTarget) {
                     Text("Hint: it's inside — X-ray is on.").font(.caption).foregroundStyle(.secondary)
                 }
                 if let msg = q.message {
@@ -271,13 +362,44 @@ struct AnimalViewerView: View {
         }
     }
 
+    private func targetName(_ q: TapQuiz) -> String {
+        q.byCut ? q.currentTarget : (map.part(q.currentTarget)?.name(settings.standard) ?? q.currentTarget)
+    }
+
     // MARK: Actions
 
     private func select(_ id: String) {
         selected = (selected == id) ? nil : id
     }
 
+    private func enterRetail(_ partId: String) {
+        quiz = nil
+        breakdownIndex = nil
+        xray = false
+        fat = false
+        breakPart = partId
+        selectedCut = nil
+        showExplode = true
+        explode = 0.45
+    }
+
+    private func exitRetail() {
+        if quiz?.byCut == true { quiz = nil }
+        breakPart = nil
+        selectedCut = nil
+        explode = 0
+        showExplode = false
+    }
+
     private func handleTap(_ result: TapResult?) {
+        if breakPart != nil {
+            guard let name = result?.pieceName else {
+                if quiz == nil { selectedCut = nil }
+                return
+            }
+            if quiz != nil { answerQuiz(name) } else { selectedCut = (selectedCut == name) ? nil : name }
+            return
+        }
         guard let result else {
             if quiz == nil { selected = nil }
             return
@@ -286,43 +408,59 @@ struct AnimalViewerView: View {
             showToast(Self.unmappedText(result.slot))
             return
         }
-        if var q = quiz {
-            guard !q.finished, !q.locked else { return }
-            let target = q.currentTarget
-            q.locked = true
-            if pid == target {
-                q.score += 1
-                q.lastCorrect = true
-                q.message = "Correct!"
-                flashGood = true
-                flash = pid
-            } else {
-                q.lastCorrect = false
-                q.message = "That's the \(map.part(pid)?.name(settings.standard) ?? "wrong part"). Here's the right one."
-                flashGood = false
-                flash = pid
-                q.revealTarget = target
-            }
-            quiz = q
-            DispatchQueue.main.asyncAfter(deadline: .now() + (q.lastCorrect ? 0.9 : 1.8)) {
-                advanceQuiz()
-            }
+        if quiz != nil {
+            answerQuiz(pid)
             return
         }
         select(pid)
     }
 
+    private func answerQuiz(_ answer: String) {
+        guard var q = quiz, !q.finished, !q.locked else { return }
+        let target = q.currentTarget
+        q.locked = true
+        if answer == target {
+            q.score += 1
+            q.lastCorrect = true
+            q.message = "Correct!"
+        } else {
+            q.lastCorrect = false
+            let wrong = q.byCut ? answer : (map.part(answer)?.name(settings.standard) ?? "wrong part")
+            q.message = "That's the \(wrong). Here's the right one."
+            q.revealTarget = target
+        }
+        flashGood = q.lastCorrect
+        if q.byCut { flashCut = answer } else { flash = answer }
+        quiz = q
+        DispatchQueue.main.asyncAfter(deadline: .now() + (q.lastCorrect ? 0.9 : 1.8)) {
+            advanceQuiz()
+        }
+    }
+
     private func beginQuiz() {
         breakdownIndex = nil
         selected = nil
-        let ids = map.parts.map(\.id).shuffled()
-        quiz = TapQuiz(targets: Array(ids.prefix(8)))
-        syncQuizXray()
+        selectedCut = nil
+        if let bp = breakPart, let part = map.part(bp) {
+            let meat = part.pieceNames.filter { n in part.pieces?.first(where: { $0.name == n })?.isRetail == true }
+            quiz = TapQuiz(targets: Array(meat.shuffled().prefix(8)), byCut: true)
+        } else {
+            let ids = map.parts.map(\.id).shuffled()
+            quiz = TapQuiz(targets: Array(ids.prefix(8)))
+            syncQuizXray()
+        }
+    }
+
+    private func endQuiz() {
+        quiz = nil
+        flash = nil
+        flashCut = nil
     }
 
     private func advanceQuiz() {
         guard var q = quiz else { return }
         flash = nil
+        flashCut = nil
         q.revealTarget = nil
         q.message = nil
         q.locked = false
@@ -336,7 +474,7 @@ struct AnimalViewerView: View {
     }
 
     private func syncQuizXray() {
-        guard let q = quiz, !q.finished else { return }
+        guard let q = quiz, !q.finished, !q.byCut else { return }
         xray = internalParts.contains(q.currentTarget)
     }
 
@@ -362,6 +500,7 @@ struct AnimalViewerView: View {
 
 struct TapQuiz {
     var targets: [String]
+    var byCut = false
     var round = 0
     var score = 0
     var message: String?
@@ -369,12 +508,72 @@ struct TapQuiz {
     var locked = false
     var finished = false
     var revealTarget: String?
-    var currentTarget: String { targets[min(round, targets.count - 1)] }
+    var currentTarget: String { targets.isEmpty ? "" : targets[min(round, targets.count - 1)] }
 }
 
 struct TrailingIconLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 4) { configuration.title; configuration.icon }
+    }
+}
+
+struct RetailCutRef: Identifiable, Hashable {
+    let route: PartRoute
+    let name: String
+    var id: String { "\(route.animalId)/\(route.mapId)/\(route.partId)/\(name)" }
+}
+
+/// Compact description of one piece inside a primal (used in the viewer panel and detail view).
+struct RetailCutSummary: View {
+    let animal: Animal
+    let map: CutMap
+    let part: Part
+    let name: String
+    let standard: CutStandard
+    var compact = true
+
+    var body: some View {
+        let info = part.pieceInfo(name)
+        let retail = info?.retail ?? map.parts.flatMap(\.retail).first { $0.name == name }
+        let kind = info?.piece.kindValue ?? "meat"
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(alignment: .firstTextBaseline) {
+                ColorDot(color: SceneBuilder.pieceColor(part, name: name), size: 12)
+                Text(name).font(compact ? .headline : .title3.weight(.bold))
+                Spacer()
+                if kind != "meat" {
+                    Text(kind.capitalized)
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 7).padding(.vertical, 3)
+                        .background(Color.secondary.opacity(0.15), in: Capsule())
+                }
+                if let m = retail?.method, !m.isEmpty {
+                    Label(m, systemImage: methodIcon(m)).font(.caption).foregroundStyle(Theme.accent)
+                }
+            }
+            if let r = retail, !r.aka.isEmpty {
+                Text("Also: " + r.aka.joined(separator: " • ")).font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(compact ? 2 : nil)
+            }
+            if let how = info?.piece.how {
+                Label(how, systemImage: "scissors").font(.footnote).lineLimit(compact ? 3 : nil)
+            } else if let note = retail?.note, !note.isEmpty {
+                Text(note).font(.footnote).lineLimit(compact ? 3 : nil)
+            }
+            if let p = info?.piece, let st = p.sliceT {
+                let slices = sliceCount(p, st)
+                if slices > 1 {
+                    Text("Shown as \(slices) \(p.loft == "torso" ? "steaks/chops" : "slices") per side")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func sliceCount(_ p: Piece, _ st: Double) -> Int {
+        let ts = p.polys.flatMap { $0 }.map { $0[0] }
+        guard let lo = ts.min(), let hi = ts.max() else { return 1 }
+        return max(1, Int(((hi - lo) / st).rounded()))
     }
 }
 
@@ -397,11 +596,12 @@ struct AnimalInfoSheet: View {
                 }
                 Section("How to use the 3D view") {
                     Label("Drag to spin 360°, pinch to zoom, two fingers to pan.", systemImage: "hand.draw")
-                    Label("Tap a section to select it; tap Details for everything about it.", systemImage: "hand.tap")
-                    Label("X-ray reveals internal muscles like the tenderloin.", systemImage: "eye")
+                    Label("Tap a primal, then Retail cuts to break it into steaks, roasts, bones and trim.", systemImage: "square.split.diagonal.2x2")
+                    Label("Spread pulls the pieces apart; sliced cuts fan out into steaks.", systemImage: "arrow.up.left.and.arrow.down.right")
+                    Label("X-ray reveals internal muscles like the tenderloin and the ribs under the belly.", systemImage: "eye")
                     Label("Bones shows the skeleton landmarks used to make cuts.", systemImage: "figure.stand")
-                    Label("Explode spreads the cuts apart so you can see where they separate.", systemImage: "arrow.up.left.and.arrow.down.right")
-                    Label("Breakdown walks through the cutting order step by step.", systemImage: "list.number")
+                    Label("Breakdown walks through the carcass cutting order step by step.", systemImage: "list.number")
+                    Label("Quiz works on the whole animal, or inside a primal for retail cuts.", systemImage: "questionmark.circle")
                 }
             }
             .navigationTitle("\(animal.icon) \(animal.name)")

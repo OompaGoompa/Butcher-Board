@@ -5,8 +5,6 @@ import UniformTypeIdentifiers
 struct PartDetailView: View {
     let route: PartRoute
     @EnvironmentObject var content: ContentStore
-    @EnvironmentObject var settings: AppSettings
-    @EnvironmentObject var media: MediaStore
 
     var body: some View {
         if let ref = content.part(route) {
@@ -26,47 +24,90 @@ private struct PartDetailContent: View {
     @EnvironmentObject var media: MediaStore
 
     @State private var openMedia: MediaItem?
+    @State private var selectedCut: String?
+    @State private var showPieces = true
+    @State private var cutSheet: RetailCutRef?
 
     private var std: CutStandard {
         map.standardList.contains(settings.standard) ? settings.standard : (map.standardList.first ?? settings.standard)
     }
     private var route: PartRoute { PartRoute(animalId: animal.id, mapId: map.id, partId: part.id) }
 
+    private var isInternal: Bool {
+        map.regions.contains { $0.part == part.id && (animal.lofts[$0.loft]?.isInternal ?? false) }
+    }
+
+    private var sceneState: SceneState {
+        var st = SceneState(animalId: animal.id, mapId: map.id)
+        if part.hasPieces && showPieces {
+            st.breakPart = part.id
+            st.selectedCut = selectedCut
+            st.explode = 0.4
+        } else {
+            st.selected = part.id
+            st.xray = isInternal
+        }
+        return st
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                AnimalSceneView(animal: animal, map: map,
-                                state: SceneState(animalId: animal.id, mapId: map.id, selected: part.id,
-                                                  xray: isInternal)) { _ in }
-                    .frame(height: 230)
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
-
-                header
-
-                InfoBlock(title: "Where it is", icon: "mappin.and.ellipse", text: part.location)
-                InfoBlock(title: "How it separates", icon: "scissors", text: part.separation)
-                InfoBlock(title: "Bones & landmarks", icon: "figure.stand", text: part.bones)
-                InfoBlock(title: "Best uses", icon: "fork.knife", text: part.uses)
-                if let tip = part.tip, !tip.isEmpty {
-                    InfoBlock(title: "Cutter's tip", icon: "lightbulb", text: tip)
+        VStack(spacing: 0) {
+            ZStack(alignment: .topTrailing) {
+                AnimalSceneView(animal: animal, map: map, state: sceneState) { r in
+                    if let n = r?.pieceName { selectedCut = (selectedCut == n) ? nil : n } else { selectedCut = nil }
                 }
-
-                retailSection
-                MediaSection(route: route, retailOptions: part.retail.map(\.name), openMedia: $openMedia)
-                equivalentsSection
-                if !map.note.isEmpty {
-                    Text(map.note).font(.caption).foregroundStyle(.secondary)
+                if part.hasPieces {
+                    Picker("View", selection: $showPieces) {
+                        Text("Retail cuts").tag(true)
+                        Text("On the animal").tag(false)
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 230)
+                    .padding(8)
                 }
             }
-            .padding()
+            .frame(height: 260)
+            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .padding(.horizontal)
+            .padding(.top, 6)
+
+            if let cut = selectedCut, part.hasPieces, showPieces {
+                RetailCutSummary(animal: animal, map: map, part: part, name: cut, standard: std)
+                    .padding(12)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+            }
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    header
+
+                    if part.hasPieces { breakdownSection }
+
+                    InfoBlock(title: "Where it is", icon: "mappin.and.ellipse", text: part.location)
+                    InfoBlock(title: "How it separates", icon: "scissors", text: part.separation)
+                    InfoBlock(title: "Bones & landmarks", icon: "figure.stand", text: part.bones)
+                    InfoBlock(title: "Best uses", icon: "fork.knife", text: part.uses)
+                    if let tip = part.tip, !tip.isEmpty {
+                        InfoBlock(title: "Cutter's tip", icon: "lightbulb", text: tip)
+                    }
+
+                    retailSection
+                    MediaSection(route: route, retailOptions: part.retail.map(\.name), openMedia: $openMedia)
+                    equivalentsSection
+                    if !map.note.isEmpty {
+                        Text(map.note).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .padding()
+            }
         }
         .navigationTitle(part.name(std))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $openMedia) { item in MediaViewer(item: item) }
-    }
-
-    private var isInternal: Bool {
-        animal.shapes.contains { ($0.isInternal ?? false) && map.slots[$0.slot] == part.id }
+        .sheet(item: $cutSheet) { ref in RetailCutSheet(ref: ref) }
+        .animation(.easeInOut(duration: 0.2), value: selectedCut)
     }
 
     private var header: some View {
@@ -91,6 +132,44 @@ private struct PartDetailContent: View {
         }
     }
 
+    /// Ordered list of everything that comes out of this primal.
+    private var breakdownSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("How it breaks down").font(.headline)
+            Text("In cutting order. Tap a step to highlight it in 3D.").font(.caption).foregroundStyle(.secondary)
+            ForEach(Array(part.pieceNames.enumerated()), id: \.element) { i, n in
+                let info = part.pieceInfo(n)
+                Button {
+                    showPieces = true
+                    selectedCut = (selectedCut == n) ? nil : n
+                } label: {
+                    HStack(alignment: .top, spacing: 10) {
+                        Text("\(i + 1)")
+                            .font(.caption.weight(.bold).monospacedDigit())
+                            .frame(width: 22, height: 22)
+                            .background(Color(SceneBuilder.pieceColor(part, name: n)).opacity(0.85), in: Circle())
+                            .foregroundStyle(.white)
+                        VStack(alignment: .leading, spacing: 3) {
+                            HStack {
+                                Text(n).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+                                if let k = info?.piece.kindValue, k != "meat" {
+                                    Text(k.capitalized).font(.caption2).foregroundStyle(.secondary)
+                                }
+                            }
+                            if let how = info?.piece.how {
+                                Text(how).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                            }
+                        }
+                        Spacer()
+                    }
+                    .padding(10)
+                    .background(selectedCut == n ? Theme.accent.opacity(0.12) : Theme.card, in: RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
     private var retailSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Retail cuts").font(.headline)
@@ -109,10 +188,20 @@ private struct PartDetailContent: View {
                     if let n = r.note, !n.isEmpty {
                         Text(n).font(.caption)
                     }
-                    let c = media.items(animal: animal.id, map: map.id, part: part.id).filter { $0.retailCut == r.name }.count
-                    if c > 0 {
-                        Label("\(c) of your photos/videos", systemImage: "photo").font(.caption2).foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        if part.pieceNames.contains(r.name) {
+                            Button {
+                                showPieces = true
+                                selectedCut = r.name
+                            } label: { Label("Show in 3D", systemImage: "cube") }
+                        }
+                        let c = media.items(animal: animal.id, map: map.id, part: part.id).filter { $0.retailCut == r.name }.count
+                        Button {
+                            cutSheet = RetailCutRef(route: route, name: r.name)
+                        } label: { Label(c > 0 ? "Photos (\(c))" : "Add photos", systemImage: "photo") }
                     }
+                    .font(.caption.weight(.semibold))
+                    .padding(.top, 2)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,11 +232,42 @@ private struct PartDetailContent: View {
     }
 }
 
+/// One retail cut: what it is, how to cut it, and your photos/videos of it.
+struct RetailCutSheet: View {
+    let ref: RetailCutRef
+    @EnvironmentObject var content: ContentStore
+    @EnvironmentObject var settings: AppSettings
+    @Environment(\.dismiss) var dismiss
+    @State private var openMedia: MediaItem?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                if let r = content.part(ref.route) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        RetailCutSummary(animal: r.animal, map: r.map, part: r.part, name: ref.name,
+                                         standard: settings.standard, compact: false)
+                        Text("From the \(r.name(preferring: settings.standard)) • \(r.animal.icon) \(r.animal.name)")
+                            .font(.caption).foregroundStyle(.secondary)
+                        MediaSection(route: ref.route, retailOptions: [], openMedia: $openMedia, fixedTag: ref.name)
+                    }
+                    .padding()
+                }
+            }
+            .navigationTitle(ref.name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .sheet(item: $openMedia) { MediaViewer(item: $0) }
+        }
+    }
+}
+
 /// Photos & videos attached to one cut, plus add buttons.
 struct MediaSection: View {
     let route: PartRoute
     let retailOptions: [String]
     @Binding var openMedia: MediaItem?
+    var fixedTag: String? = nil
     @EnvironmentObject var media: MediaStore
 
     @State private var pickerItems: [PhotosPickerItem] = []
@@ -155,15 +275,18 @@ struct MediaSection: View {
     @State private var showCamera = false
     @State private var importing = false
 
+    private var activeTag: String? { fixedTag ?? (tag.isEmpty ? nil : tag) }
+
     var body: some View {
-        let items = media.items(animal: route.animalId, map: route.mapId, part: route.partId)
+        let all = media.items(animal: route.animalId, map: route.mapId, part: route.partId)
+        let items = fixedTag == nil ? all : all.filter { $0.retailCut == fixedTag }
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("My photos & videos").font(.headline)
+                Text(fixedTag == nil ? "My photos & videos" : "My photos & videos of this cut").font(.headline)
                 Spacer()
                 if importing { ProgressView() }
             }
-            if !retailOptions.isEmpty {
+            if fixedTag == nil && !retailOptions.isEmpty {
                 Picker("Tag new media with", selection: $tag) {
                     Text("Whole cut (no tag)").tag("")
                     ForEach(retailOptions, id: \.self) { Text($0).tag($0) }
@@ -185,7 +308,7 @@ struct MediaSection: View {
                 .disabled(!CameraPicker.isAvailable)
             }
             if items.isEmpty {
-                Text("No photos yet. Add your own pictures or videos of this cut to build a personal reference.")
+                Text("No photos yet. Add your own pictures or videos to build a personal reference.")
                     .font(.caption).foregroundStyle(.secondary)
             } else {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
@@ -193,7 +316,7 @@ struct MediaSection: View {
                         Button { openMedia = item } label: {
                             MediaThumb(item: item)
                                 .overlay(alignment: .topTrailing) {
-                                    if item.retailCut != nil {
+                                    if item.retailCut != nil && fixedTag == nil {
                                         Image(systemName: "tag.fill").font(.caption2).padding(4)
                                             .background(.ultraThinMaterial, in: Circle()).padding(4)
                                     }
@@ -216,8 +339,8 @@ struct MediaSection: View {
             CameraPicker { result in
                 showCamera = false
                 switch result {
-                case .photo(let data): media.addPhoto(data: data, route: route, retailCut: tag.isEmpty ? nil : tag, note: "")
-                case .video(let url): media.addVideo(fileURL: url, route: route, retailCut: tag.isEmpty ? nil : tag, note: "")
+                case .photo(let data): media.addPhoto(data: data, route: route, retailCut: activeTag, note: "")
+                case .video(let url): media.addVideo(fileURL: url, route: route, retailCut: activeTag, note: "")
                 case .cancelled: break
                 }
             }
@@ -227,7 +350,7 @@ struct MediaSection: View {
 
     private func importItems(_ items: [PhotosPickerItem]) {
         importing = true
-        let retail = tag.isEmpty ? nil : tag
+        let retail = activeTag
         Task {
             for item in items {
                 let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }

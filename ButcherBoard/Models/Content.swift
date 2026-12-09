@@ -49,6 +49,7 @@ struct Animal: Codable, Identifiable, Hashable {
     let body: BodySpec
     let bones: BoneSpec
     let shapes: [ShapeSpec]
+    let lofts: [String: LoftSpec]
     let yieldInfo: YieldSpec
     let maps: [CutMap]
 
@@ -128,6 +129,13 @@ struct ShapeSpec: Codable {
     }
 }
 
+struct LoftSpec: Codable {
+    /// [x, y, z, halfWidth (sideways), halfDepth (front-back)] for the right side of the animal
+    let knots: [[Double]]
+    let `internal`: Bool?
+    var isInternal: Bool { `internal` ?? false }
+}
+
 struct YieldSpec: Codable {
     let start: String
     let stages: [YieldStage]
@@ -143,7 +151,7 @@ struct CutMap: Codable, Identifiable {
     let id: String
     let standards: [String]
     let note: String
-    let torso: [Region]
+    let regions: [Region]
     let slots: [String: String]
     let parts: [Part]
     let breakdown: [BreakdownStep]
@@ -162,8 +170,26 @@ struct CutMap: Codable, Identifiable {
 
 struct Region: Codable {
     let part: String
-    let t: [Double]
-    let a: [Double]
+    let loft: String
+    let polys: [[[Double]]]
+    let r: [Double]?
+    var r0: Double { r?.first ?? 0 }
+    var r1: Double { r?.last ?? 1 }
+}
+
+struct Piece: Codable, Hashable {
+    let cut: String?
+    let label: String?
+    let kind: String?
+    let loft: String
+    let polys: [[[Double]]]
+    let r: [Double]
+    let sliceT: Double?
+    let how: String?
+
+    var name: String { cut ?? label ?? "" }
+    var kindValue: String { kind ?? "meat" }
+    var isRetail: Bool { cut != nil }
 }
 
 struct Part: Codable, Identifiable, Hashable {
@@ -178,6 +204,22 @@ struct Part: Codable, Identifiable, Hashable {
     let methods: [String]
     let retail: [RetailCut]
     let tip: String?
+    let pieces: [Piece]?
+
+    var hasPieces: Bool { !(pieces ?? []).isEmpty }
+
+    /// Distinct piece names in cutting order.
+    var pieceNames: [String] {
+        var seen: [String] = []
+        for p in pieces ?? [] where !seen.contains(p.name) { seen.append(p.name) }
+        return seen
+    }
+
+    func pieceInfo(_ name: String) -> (piece: Piece, retail: RetailCut?)? {
+        guard let p = (pieces ?? []).first(where: { $0.name == name && $0.how != nil })
+                ?? (pieces ?? []).first(where: { $0.name == name }) else { return nil }
+        return (p, retail.first { $0.name == name })
+    }
 
     func name(_ s: CutStandard) -> String {
         names[s.rawValue] ?? names.values.sorted().first ?? id
