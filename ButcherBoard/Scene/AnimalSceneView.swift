@@ -18,6 +18,14 @@ struct SceneState: Equatable {
     var resetToken = 0
 }
 
+final class FitSCNView: SCNView {
+    var onLayout: (() -> Void)?
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        onLayout?()
+    }
+}
+
 struct TapResult {
     let partId: String?
     let slot: String
@@ -32,7 +40,8 @@ struct AnimalSceneView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> SCNView {
-        let view = SCNView()
+        let view = FitSCNView()
+        view.onLayout = { [weak coordinator = context.coordinator] in coordinator?.fitIfNeeded() }
         view.backgroundColor = UIColor { tc in
             tc.userInterfaceStyle == .dark ? UIColor(hex: "#17171A") : UIColor(hex: "#F3EEE8")
         }
@@ -68,7 +77,8 @@ struct AnimalSceneView: UIViewRepresentable {
         var lastState: SceneState?
         var onTap: ((TapResult?) -> Void)?
         private var cameraNode = SCNNode()
-        private var flashTimer: Timer?
+        private var needsFit = true
+        private var fittedAspect: CGFloat = 0
 
         func rebuild(animal: Animal, map: CutMap) {
             guard let view else { return }
@@ -80,7 +90,7 @@ struct AnimalSceneView: UIViewRepresentable {
             lastState = nil
 
             let cam = SCNCamera()
-            cam.fieldOfView = 40
+            cam.fieldOfView = 45
             cam.zNear = 0.05
             cam.zFar = 50
             cameraNode = SCNNode()
@@ -89,23 +99,63 @@ struct AnimalSceneView: UIViewRepresentable {
             view.scene = b.scene
             if let keepCamera {
                 cameraNode.simdTransform = keepCamera
+                needsFit = false
             } else {
+                needsFit = true
                 placeCamera(animated: false)
             }
             view.pointOfView = cameraNode
             view.defaultCameraController.interactionMode = .orbitTurntable
-            view.defaultCameraController.target = SCNVector3(b.center.x, b.center.y, b.center.z)
+            let t = target
+            view.defaultCameraController.target = SCNVector3(t.x, t.y, t.z)
             view.defaultCameraController.maximumVerticalAngle = 85
             view.defaultCameraController.minimumVerticalAngle = -20
         }
 
+        /// Re-frame once the view has a real size (and when its shape changes a lot).
+        func fitIfNeeded() {
+            guard let view, view.bounds.width > 10, view.bounds.height > 10 else { return }
+            let aspect = view.bounds.width / view.bounds.height
+            if needsFit || (fittedAspect > 0 && abs(aspect - fittedAspect) > 0.3 && (aspect < 1) != (fittedAspect < 1)) {
+                needsFit = false
+                placeCamera(animated: false)
+            }
+        }
+
+        private var target: SIMD3<Float> {
+            guard let b = built else { return .zero }
+            let ext = b.bboxMax - b.bboxMin
+            return (b.bboxMin + b.bboxMax) / 2 - SIMD3<Float>(0, ext.y * 0.12, 0)
+        }
+
         func placeCamera(animated: Bool) {
             guard let b = built, let view else { return }
-            let dist = b.size * 1.9 + 0.8
-            let pos = b.center + SIMD3<Float>(dist * 0.45, dist * 0.32, dist * 0.85)
+            let ext = b.bboxMax - b.bboxMin
+            let size = view.bounds.size
+            let aspect = size.height > 10 ? Float(size.width / size.height) : 0.5
+            fittedAspect = CGFloat(aspect)
+            let cam = cameraNode.camera
+            // A 3/4 view: the visible width of the animal is roughly its length.
+            let span = max(ext.x, ext.z) * 1.08
+            var dist: Float
+            if aspect < 1 {
+                cam?.projectionDirection = .horizontal
+                cam?.fieldOfView = 52
+                let half = tan(Float(52.0 / 2 * Double.pi / 180))
+                dist = span * 1.15 / (2 * half)
+                dist = max(dist, ext.y * 1.4 / (2 * half / aspect))
+            } else {
+                cam?.projectionDirection = .vertical
+                cam?.fieldOfView = 38
+                let half = tan(Float(38.0 / 2 * Double.pi / 180))
+                dist = max(ext.y * 1.45 / (2 * half), span * 1.15 / (2 * half * aspect))
+            }
+            let look = target
+            let dir = simd_normalize(SIMD3<Float>(0.42, 0.30, 0.86))
+            let pos = look + dir * dist
             let apply = {
                 self.cameraNode.simdPosition = pos
-                self.cameraNode.simdLook(at: b.center)
+                self.cameraNode.simdLook(at: look)
             }
             if animated {
                 SCNTransaction.begin()
@@ -116,7 +166,7 @@ struct AnimalSceneView: UIViewRepresentable {
             } else {
                 apply()
             }
-            view.defaultCameraController.target = SCNVector3(b.center.x, b.center.y, b.center.z)
+            view.defaultCameraController.target = SCNVector3(look.x, look.y, look.z)
         }
 
         func apply(_ st: SceneState, animated: Bool) {
@@ -127,7 +177,7 @@ struct AnimalSceneView: UIViewRepresentable {
             SCNTransaction.begin()
             SCNTransaction.animationDuration = animated ? 0.45 : 0
 
-            b.core.isHidden = st.xray
+            b.core.isHidden = st.xray || st.explode > 0.01 || !st.removedPast.isEmpty || !st.removedNow.isEmpty
             b.fat.isHidden = !st.fat
             b.bones.isHidden = !st.bones
 
@@ -150,13 +200,15 @@ struct AnimalSceneView: UIViewRepresentable {
                 } else if isSel || isHi {
                     emission = node.baseColor.scaled(0.35)
                 }
+                let seeThrough = st.xray && !node.isInternalPart
                 for g in node.geometryNodes {
-                    guard let m = g.geometry?.firstMaterial else { continue }
-                    m.diffuse.contents = color
-                    m.emission.contents = emission
-                    let seeThrough = st.xray && !node.isInternalPart
-                    m.transparency = seeThrough ? 0.16 : 1
-                    m.writesToDepthBuffer = !seeThrough
+                    guard let mats = g.geometry?.materials else { continue }
+                    for (i, m) in mats.enumerated() {
+                        m.diffuse.contents = i == 0 ? color : SceneBuilder.cutFaceColor(color)
+                        m.emission.contents = emission
+                        m.transparency = seeThrough ? (i == 0 ? 0.16 : 0.06) : 1
+                        m.writesToDepthBuffer = !seeThrough
+                    }
                 }
 
                 var offset = node.explodeDir * Float(st.explode) * 0.35
