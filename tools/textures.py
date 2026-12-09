@@ -74,6 +74,49 @@ def meat(name, dark, light, fat_col, marbling, seed, grain=True):
     save(name, rgb)
 
 
+def cells(npts, seed):
+    """Periodic Voronoi edge distance (F2 - F1), 0 on cell borders. Looks like muscle fibre bundles."""
+    rng = np.random.default_rng(seed)
+    pts = rng.random((npts, 2))
+    yy, xx = np.mgrid[0:N, 0:N] / N
+    out = np.empty((N, N))
+    for r0 in range(0, N, 32):
+        px = xx[r0:r0 + 32].reshape(-1, 1)
+        py = yy[r0:r0 + 32].reshape(-1, 1)
+        dx = np.abs(px - pts[None, :, 0]); dx = np.minimum(dx, 1 - dx)
+        dy = np.abs(py - pts[None, :, 1]); dy = np.minimum(dy, 1 - dy)
+        d = np.sqrt(dx * dx + dy * dy)
+        part = np.partition(d, 1, axis=1)
+        out[r0:r0 + 32] = (part[:, 1] - part[:, 0]).reshape(-1, N)
+    return out / out.max()
+
+
+def cut_face(name, dark, light, fat_col, marbling, seed, bundles=900, fibres=False):
+    """Close-up cut face: muscle bundles, thin connective lines and fine marbling flecks at steak scale."""
+    base = noise(2, 8, seed)
+    rgb = mix(col(dark), col(light), np.clip(base * 1.1 - 0.05, 0, 1))
+    if fibres:
+        f = noise(30, 120, seed + 1, aniso=(0.12, 2.8))
+        rgb *= (0.86 + 0.2 * f)[..., None]
+    else:
+        e = cells(bundles, seed + 1)
+        border = 1 - smooth(0.0, 0.06, e)
+        rgb = mix(rgb, rgb * 1.18 + 8, border * 0.55)
+        rgb *= (0.9 + 0.14 * smooth(0.05, 0.6, e))[..., None]
+    rgb *= (0.94 + 0.1 * noise(90, 220, seed + 2))[..., None]
+    if marbling > 0:
+        n1 = noise(6, 20, seed + 3)
+        n1 = warp(n1, noise(3, 9, seed + 4), noise(3, 9, seed + 5), 40)
+        ridge = 1 - np.abs(2 * n1 - 1)
+        veins = smooth(1 - marbling * 0.06, 1 - marbling * 0.06 + 0.012, ridge)
+        gate = smooth(0.45, 0.6, noise(3, 8, seed + 7))      # marbling comes in patches
+        fl = 1 - np.abs(2 * noise(40, 110, seed + 6) - 1)
+        flecks = smooth(1 - marbling * 0.03, 1 - marbling * 0.03 + 0.01, fl)
+        m = np.clip(veins * (0.35 + 0.65 * gate) + flecks * gate, 0, 1)
+        rgb = mix(rgb, col(fat_col), m * 0.95)
+    save(name, rgb)
+
+
 def belly(name, meat_dark, meat_light, fat_col, seed):
     yy = np.mgrid[0:N, 0:N][0] / N
     n = noise(2, 6, seed)
@@ -152,6 +195,18 @@ def main():
     wool("hide_lamb", 73)
     hair("hide_deer", (102, 70, 44), (170, 128, 88), 74, length=(0.12, 2.8))
     feathers("hide_chicken", 75)
+    # Close-up cut faces (steak scale)
+    cut_face("cu_beef_hi", (128, 18, 26), (176, 38, 42), (244, 232, 214), 1.0, 301)
+    cut_face("cu_beef_med", (122, 16, 24), (168, 34, 38), (242, 230, 212), 0.55, 302)
+    cut_face("cu_beef_lean", (112, 14, 22), (156, 30, 34), (238, 226, 208), 0.2, 303)
+    cut_face("cu_pork_med", (196, 112, 108), (226, 150, 142), (246, 238, 226), 0.35, 304, bundles=700)
+    cut_face("cu_pork_lean", (190, 104, 102), (222, 142, 136), (246, 238, 226), 0.12, 305, bundles=700)
+    cut_face("cu_lamb_med", (138, 26, 34), (182, 54, 56), (246, 240, 228), 0.4, 306, bundles=800)
+    cut_face("cu_lamb_lean", (128, 22, 30), (170, 46, 48), (246, 240, 228), 0.15, 307, bundles=800)
+    cut_face("cu_venison_lean", (88, 12, 20), (122, 22, 28), (230, 220, 205), 0.05, 308, bundles=1100)
+    cut_face("cu_chicken_white", (226, 176, 166), (244, 206, 194), (250, 240, 228), 0.0, 309, fibres=True)
+    cut_face("cu_chicken_dark", (176, 92, 86), (208, 128, 116), (246, 226, 200), 0.15, 310, fibres=True)
+
     # Butcher block (end-grain-ish maple)
     yy, xx = np.mgrid[0:N, 0:N] / N
     rings = noise(2, 6, 81, aniso=(0.15, 3.0))

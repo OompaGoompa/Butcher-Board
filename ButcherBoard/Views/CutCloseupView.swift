@@ -115,7 +115,7 @@ struct CutCloseup3D: UIViewRepresentable {
                         let key = ObjectIdentifier(m)
                         if baseTint[key] == nil { baseTint[key] = m.multiply.contents as? UIColor ?? UIColor.white }
                         let b0 = baseTint[key] ?? .white
-                        m.multiply.contents = (sel != nil && !on) ? b0.scaled(0.55) : b0
+                        m.multiply.contents = (sel != nil && !on) ? b0.scaled(0.68) : b0
                     }
                 }
             }

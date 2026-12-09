@@ -35,6 +35,21 @@ enum TextureLibrary {
         return nil
     }
 
+    /// Steak-scale cut face (fine bundles and marbling) for close-ups.
+    static func closeup(_ animalId: String, _ level: String?) -> UIImage? {
+        let lv = level ?? "med"
+        let name: String
+        switch animalId {
+        case "beef": name = "cu_beef_" + (["hi", "med", "lean"].contains(lv) ? lv : "med")
+        case "pork": name = (lv == "lean" || lv == "white") ? "cu_pork_lean" : "cu_pork_med"
+        case "lamb": name = (lv == "lean") ? "cu_lamb_lean" : "cu_lamb_med"
+        case "deer": name = "cu_venison_lean"
+        case "chicken": name = lv == "white" ? "cu_chicken_white" : "cu_chicken_dark"
+        default: name = ""
+        }
+        return image(name) ?? meat(animalId, level)
+    }
+
     /// What the outside of a dressed carcass looks like.
     static func carcassOuter(_ animalId: String) -> UIImage? {
         switch animalId {

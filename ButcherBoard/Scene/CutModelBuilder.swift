@@ -85,7 +85,7 @@ enum CutModelBuilder {
             fallback = UIColor(red: 0.93, green: 0.8, blue: 0.7, alpha: 1)
             spec = 0.2
         default:
-            img = TextureLibrary.meat(animalId, grade)
+            img = TextureLibrary.closeup(animalId, grade)
             if !face { m.multiply.contents = UIColor(white: 0.86, alpha: 1) }
         }
         if let img {
