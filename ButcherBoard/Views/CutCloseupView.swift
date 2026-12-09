@@ -150,12 +150,13 @@ struct CutCloseupPanel: View {
     @State private var selected: String?
     @State private var didInit = false
 
-    private var legend: [(name: String, mat: String, grade: String?, note: String?)] {
-        let order = ["meat": 0, "fat": 1, "silver": 2, "skin": 3, "bone": 4, "marrow": 5]
-        return model.legend.enumerated().sorted {
-            let a = order[$0.element.mat] ?? 9, b = order[$1.element.mat] ?? 9
-            return a == b ? $0.offset < $1.offset : a < b
-        }.map { $0.element }
+    private var legend: [LegendItem] {
+        let order: [String: Int] = ["meat": 0, "fat": 1, "silver": 2, "skin": 3, "bone": 4, "marrow": 5]
+        let items = model.legend
+        var keyed: [(Int, Int, LegendItem)] = []
+        for (i, it) in items.enumerated() { keyed.append((order[it.mat] ?? 9, i, it)) }
+        keyed.sort { a, b in a.0 == b.0 ? a.1 < b.1 : a.0 < b.0 }
+        return keyed.map { $0.2 }
     }
 
     var body: some View {
@@ -184,7 +185,7 @@ struct CutCloseupPanel: View {
                 .pickerStyle(.segmented)
             }
             VStack(spacing: 6) {
-                ForEach(legend, id: \.name) { l in
+                ForEach(legend) { l in
                     Button {
                         selected = selected == l.name ? nil : l.name
                     } label: {

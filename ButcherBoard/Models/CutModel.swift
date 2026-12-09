@@ -100,23 +100,31 @@ extension CutModel {
     }
 
     /// Unique layer names, in drawing order (several polygons can share a name).
-    var legend: [(name: String, mat: String, grade: String?, note: String?)] {
+    var legend: [LegendItem] {
         var seen = Set<String>()
-        var out: [(String, String, String?, String?)] = []
+        var out: [LegendItem] = []
         if let layers {
             for l in layers where !seen.contains(l.name) {
                 seen.insert(l.name)
                 let note = l.note ?? layers.first { $0.name == l.name && $0.note != nil }?.note
-                out.append((l.name, l.mat, l.grade, note))
+                out.append(LegendItem(name: l.name, mat: l.mat, grade: l.grade, note: note))
             }
         } else if let lathe {
             for l in lathe where !seen.contains(l.name) {
                 seen.insert(l.name)
-                out.append((l.name, l.mat, l.grade, l.note))
+                out.append(LegendItem(name: l.name, mat: l.mat, grade: l.grade, note: l.note))
             }
         } else if kind == "pile" {
-            out.append((title, mat ?? "meat", grade, nil))
+            out.append(LegendItem(name: title, mat: mat ?? "meat", grade: grade, note: nil))
         }
-        return out.map { (name: $0.0, mat: $0.1, grade: $0.2, note: $0.3) }
+        return out
     }
+}
+
+struct LegendItem: Identifiable, Hashable {
+    let name: String
+    let mat: String
+    let grade: String?
+    let note: String?
+    var id: String { name }
 }

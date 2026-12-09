@@ -158,18 +158,23 @@ enum CutModelBuilder {
         content.simdPosition = SIMD3<Float>(-cx, 0, -cz)
         scene.rootNode.addChildNode(content)
 
-        let w = Float(hi.x - lo.x), d = Float(hi.z - lo.z), ht = Float(hi.y - lo.y)
-        let radius = max(0.06, sqrt(w * w + d * d + ht * ht) / 2)
+        let w: Float = Float(hi.x - lo.x)
+        let d: Float = Float(hi.z - lo.z)
+        let ht: Float = Float(hi.y - lo.y)
+        let diag: Float = sqrt(w * w + d * d + ht * ht)
+        let radius: Float = max(0.06, diag / 2)
 
         // butcher block
-        let bw = CGFloat(max(w, d) * 1.35 + 0.06), bd = CGFloat(max(d * 1.35 + 0.06, bw * 0.7))
+        let bwF: Float = max(w, d) * 1.35 + 0.06
+        let bdF: Float = max(d * 1.35 + 0.06, bwF * 0.7)
+        let bw = CGFloat(bwF), bd = CGFloat(bdF)
         let block = SCNBox(width: bw, height: 0.05, length: bd, chamferRadius: 0.006)
         let wood = SCNMaterial()
         wood.lightingModel = .blinn
         wood.diffuse.contents = TextureLibrary.image("wood") ?? UIColor(red: 0.78, green: 0.6, blue: 0.4, alpha: 1)
         wood.diffuse.wrapS = .repeat
         wood.diffuse.wrapT = .repeat
-        wood.diffuse.contentsTransform = SCNMatrix4MakeScale(Float(bw) * 2.5, Float(bd) * 2.5, 1)
+        wood.diffuse.contentsTransform = SCNMatrix4MakeScale(bwF * 2.5, bdF * 2.5, 1)
         wood.specular.contents = UIColor(white: 0.08, alpha: 1)
         let side = SCNMaterial()
         side.lightingModel = .blinn
@@ -191,6 +196,7 @@ enum CutModelBuilder {
         key.light?.shadowSampleCount = 8
         key.light?.shadowColor = UIColor(white: 0, alpha: 0.45)
         key.light?.orthographicScale = CGFloat(radius * 3)
+        key.light?.automaticallyAdjustsShadowProjection = true
         key.simdEulerAngles = SIMD3<Float>(-1.0, 0.5, 0)
         scene.rootNode.addChildNode(key)
         let fill = SCNNode()
@@ -463,7 +469,9 @@ enum CutModelBuilder {
         }
         // exposed bone end
         if let tip = model.boneTip, let bone = layers.first(where: { $0.mat == "bone" }) {
-            let r = max(0.35, rs[0] * 0.9, maxR * Float(bone.r[1]) * 0.45)
+            let r0: Float = rs[0] * 0.9
+            let r1: Float = maxR * Float(bone.r[1]) * 0.45
+            let r: Float = max(0.35, max(r0, r1))
             let cyl = SCNCylinder(radius: CGFloat(r * cm), height: CGFloat(Float(tip) * cm))
             cyl.materials = [material(mat: "bone", grade: nil, animalId: animalId, face: false)]
             let n = SCNNode(geometry: cyl)
@@ -523,7 +531,9 @@ enum CutModelBuilder {
             // mound: denser and higher in the middle
             let a = rng.range(0, 2 * .pi)
             let rr = spread * sqrt(rng.next())
-            let hgt = (spread - rr) * (kind == "ground" ? 0.9 : 0.6) * rng.next() + size * 0.4
+            let lift: Float = kind == "ground" ? 0.9 : 0.6
+            let jitter: Float = rng.next()
+            let hgt: Float = (spread - rr) * lift * jitter + size * 0.4
             n.simdPosition = SIMD3<Float>(rr * cos(a), hgt, rr * sin(a))
             n.simdEulerAngles = SIMD3<Float>(rng.range(0, 3), rng.range(0, 3), rng.range(0, 3))
             n.castsShadow = true
