@@ -42,6 +42,7 @@ struct AnimalSceneView: UIViewRepresentable {
     let map: CutMap
     var state: SceneState
     var onTap: (TapResult?) -> Void
+    var onDebug: ((String) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -59,6 +60,7 @@ struct AnimalSceneView: UIViewRepresentable {
         view.addGestureRecognizer(tap)
         context.coordinator.view = view
         context.coordinator.onTap = onTap
+        context.coordinator.onDebug = onDebug
         context.coordinator.rebuild(animal: animal, map: map)
         context.coordinator.apply(state, animated: false)
         return view
@@ -67,6 +69,7 @@ struct AnimalSceneView: UIViewRepresentable {
     func updateUIView(_ view: SCNView, context: Context) {
         let c = context.coordinator
         c.onTap = onTap
+        c.onDebug = onDebug
         if c.animalId != animal.id || c.mapId != map.id {
             c.rebuild(animal: animal, map: map)
             c.apply(state, animated: false)
@@ -82,6 +85,7 @@ struct AnimalSceneView: UIViewRepresentable {
         var mapId = ""
         var lastState: SceneState?
         var onTap: ((TapResult?) -> Void)?
+        var onDebug: ((String) -> Void)?
         private var map: CutMap?
         private var cameraNode = SCNNode()
         private var needsFit = true
@@ -224,6 +228,13 @@ struct AnimalSceneView: UIViewRepresentable {
             let side: Float = look.x < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
             let dir = simd_normalize(SIMD3<Float>(0.45 * side, 0.4, 0.8))
             move(to: look + dir * dist, look: look, animated: animated)
+            if let onDebug {
+                let pcs = pieceCache[partId] ?? []
+                let (plo, phi) = SceneBuilder.bounds(of: pcs, fallback: .zero)
+                func f(_ v: SIMD3<Float>) -> String { String(format: "(%.2f,%.2f,%.2f)", v.x, v.y, v.z) }
+                let msg = "focus \(partId) nodes=\(nodes.count) lo=\(f(lo)) hi=\(f(hi)) look=\(f(look)) dist=\(String(format: "%.2f", dist)) bounds=\(view?.bounds.size ?? .zero) pieces=\(pcs.count) plo=\(f(plo)) phi=\(f(phi)) cam=\(f(cameraNode.simdPosition))"
+                DispatchQueue.main.async { onDebug(msg) }
+            }
         }
 
         // MARK: Apply state

@@ -37,7 +37,7 @@ jobs:
           }
           shot 01-home
           shot 02-beef -openAnimal beef -selectPart rib
-          shot 03-beef-rib-retail -openAnimal beef -retail rib
+          shot 03-beef-rib-retail -openAnimal beef -retail rib -debug
           shot 04-beef-rib-eye -openAnimal beef -retail rib -cut "Rib eye steak"
           shot 05-beef-chuck-retail -openAnimal beef -retail chuck -cut "Flat iron steak"
           shot 06-beef-hip-retail -openAnimal beef -retail hip
@@ -47,7 +47,7 @@ jobs:
           shot 10-pork-xray -openAnimal pork -xray -bones
           shot 11-lamb-rack -openAnimal lamb -retail rack -cut "Rib chops"
           shot 12-deer-backstrap -openAnimal deer -retail backstrap
-          shot 13-chicken-breast -openAnimal chicken -retail breast
+          shot 13-chicken-breast -openAnimal chicken -retail breast -debug
           shot 14-beef-tenderloin -openAnimal beef -retail tenderloin
           shot 15-detail-chuck -openAnimal beef -openPart chuck
           shot 16-detail-hip -openAnimal beef -openPart hip

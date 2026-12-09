@@ -24,6 +24,7 @@ struct AnimalViewerView: View {
     @State private var breakPart: String?
     @State private var selectedCut: String?
     @State private var cutSheet: RetailCutRef?
+    @State private var debugText = ""
 
     private var map: CutMap { animal.map(for: settings.standard) }
 
@@ -59,10 +60,15 @@ struct AnimalViewerView: View {
 
     var body: some View {
         ZStack {
-            AnimalSceneView(animal: animal, map: map, state: sceneState) { result in
+            AnimalSceneView(animal: animal, map: map, state: sceneState, onTap: { result in
                 handleTap(result)
-            }
+            }, onDebug: LaunchArgs.has("-debug") ? { debugText = $0 } : nil)
             .ignoresSafeArea(edges: .bottom)
+            if !debugText.isEmpty {
+                Text(debugText).font(.system(size: 10, design: .monospaced)).padding(4)
+                    .background(.yellow.opacity(0.8)).frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 120).frame(maxHeight: .infinity, alignment: .top)
+            }
 
             VStack(spacing: 8) {
                 controls
