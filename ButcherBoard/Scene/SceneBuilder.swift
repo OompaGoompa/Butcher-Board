@@ -190,7 +190,9 @@ enum Solid {
             let ref = surface.point(c.x, c.y, (r0 + r1) / 2, side: side)
             for e in 0..<poly.count {
                 let a = poly[e], b = poly[(e + 1) % poly.count]
-                let steps = max(1, Int(ceil(abs(b.x - a.x) * Double(nt) + abs(b.y - a.y) * Double(na))))
+                let spanT: Double = abs(b.x - a.x) * Double(nt)
+                let spanA: Double = abs(b.y - a.y) * Double(na)
+                let steps = max(1, Int(ceil(spanT + spanA)))
                 var prevO: SIMD3<Float>?
                 var prevI: SIMD3<Float>?
                 for k in 0...steps {
@@ -201,7 +203,9 @@ enum Solid {
                         var n = simd_cross(o - po, po - pi)
                         if simd_length(n) < 1e-10 { n = simd_cross(o - po, o - iP) }
                         n = simd_length(n) > 1e-10 ? simd_normalize(n) : SIMD3<Float>(0, 1, 0)
-                        let mid = (po + o + pi + iP) / 4
+                        let sumP: SIMD3<Float> = po + o
+                        let sumQ: SIMD3<Float> = pi + iP
+                        let mid: SIMD3<Float> = (sumP + sumQ) * 0.25
                         if simd_dot(n, mid - ref) < 0 { n = -n }
                         let v0 = acc.add(po, n), v1 = acc.add(o, n), v2 = acc.add(pi, n), v3 = acc.add(iP, n)
                         acc.cut += [v0, v1, v2, v2, v1, v3]
