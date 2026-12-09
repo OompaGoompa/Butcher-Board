@@ -239,6 +239,35 @@
     0.08,
     0.04
    ]
+  },
+  {
+   "slot": "eye",
+   "kind": "ellipsoid",
+   "c": [
+    0.93,
+    1.37,
+    0.062
+   ],
+   "r": [
+    0.02,
+    0.017,
+    0.015
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "nose",
+   "kind": "ellipsoid",
+   "c": [
+    1.075,
+    1.3,
+    0
+   ],
+   "r": [
+    0.012,
+    0.025,
+    0.03
+   ]
   }
  ],
  "yieldInfo": {
@@ -294,7 +323,11 @@
        "name": "Bone-in neck roast",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "made": [
+        "Neck meat for grind",
+        "Neck vertebrae"
+       ]
       },
       {
        "name": "Neck meat for grind",
@@ -333,7 +366,8 @@
         1
        ],
        "how": "Bone out along the vertebrae; or keep bone-in as a braising roast.",
-       "cut": "Neck meat for grind"
+       "cut": "Neck meat for grind",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -444,7 +478,8 @@
         1
        ],
        "how": "Lift the top blade off the shoulder blade.",
-       "cut": "Flat iron"
+       "cut": "Flat iron",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -499,11 +534,43 @@
         ]
        ],
        "r": [
-        0,
+        0.5,
         1
        ],
        "how": "Bone-in for braising, or bone out for stew and grind.",
-       "cut": "Shoulder roast"
+       "cut": "Shoulder roast",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.3
+         ],
+         [
+          0.4,
+          0.3
+         ],
+         [
+          0.4,
+          0.7
+         ],
+         [
+          0.18,
+          0.7
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.5
+       ],
+       "how": "Trim silverskin and cube 2.5 cm (1 in).",
+       "cut": "Stew meat",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -532,7 +599,8 @@
         0.25,
         1
        ],
-       "cut": "Ground venison & sausage"
+       "cut": "Ground venison & sausage",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -617,7 +685,8 @@
         0.35,
         1
        ],
-       "cut": "Brisket trim"
+       "cut": "Brisket trim",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -686,7 +755,11 @@
        "name": "Whole backstrap",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "made": [
+        "Backstrap medallions",
+        "Butterfly steaks"
+       ]
       },
       {
        "name": "Bone-in loin chops",
@@ -694,7 +767,12 @@
         "Venison rack chops (with ribs)"
        ],
        "method": "Grill",
-       "note": "Cut on a saw before boning."
+       "note": "Cut on a saw before boning.",
+       "made": [
+        "Backstrap medallions",
+        "Butterfly steaks",
+        "Rib tops & vertebrae"
+       ]
       }
      ],
      "tip": "Health Canada's safe internal temperature for deer is 74°C (165°F). Lean backstrap dries out fast, so watch it closely.",
@@ -757,7 +835,8 @@
        ],
        "sliceT": 0.03,
        "how": "Remove all silverskin, then cut 2.5 cm (1 in) medallions.",
-       "cut": "Backstrap medallions"
+       "cut": "Backstrap medallions",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -788,7 +867,8 @@
        ],
        "sliceT": 0.035,
        "how": "Cut 5 cm (2 in) pieces and slice almost through to open like a book.",
-       "cut": "Butterfly steaks"
+       "cut": "Butterfly steaks",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -881,7 +961,8 @@
         0.45,
         1
        ],
-       "cut": "Venison ribs"
+       "cut": "Venison ribs",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -910,7 +991,8 @@
         0,
         0.45
        ],
-       "cut": "Rib meat"
+       "cut": "Rib meat",
+       "tex": "lean"
       }
      ]
     },
@@ -966,7 +1048,8 @@
         0,
         1
        ],
-       "cut": "Belly / flank meat"
+       "cut": "Belly / flank meat",
+       "tex": "lean"
       }
      ]
     },
@@ -1055,7 +1138,8 @@
         0.3,
         1
        ],
-       "cut": "Rump roast"
+       "cut": "Rump roast",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1113,7 +1197,8 @@
         0,
         1
        ],
-       "cut": "Bottom round"
+       "cut": "Bottom round",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1160,7 +1245,8 @@
         0.25,
         1
        ],
-       "cut": "Sirloin tip"
+       "cut": "Sirloin tip",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1189,7 +1275,8 @@
         0.25,
         1
        ],
-       "cut": "Bottom round"
+       "cut": "Bottom round",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1219,7 +1306,8 @@
         1
        ],
        "how": "Seam out; perfect for jerky.",
-       "cut": "Eye of round"
+       "cut": "Eye of round",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1249,7 +1337,8 @@
         1
        ],
        "how": "Seam out from the inside of the leg — the best roast or steaks.",
-       "cut": "Top round"
+       "cut": "Top round",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1303,7 +1392,11 @@
        "name": "Whole shank",
        "aka": [],
        "method": "Braise",
-       "note": ""
+       "note": "",
+       "made": [
+        "Osso buco",
+        "Shank bone"
+       ]
       },
       {
        "name": "Osso buco",
@@ -1342,7 +1435,8 @@
         1
        ],
        "sliceT": 0.12,
-       "cut": "Osso buco"
+       "cut": "Osso buco",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1401,7 +1495,8 @@
         1
        ],
        "sliceT": 0.12,
-       "cut": "Osso buco"
+       "cut": "Osso buco",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1491,7 +1586,8 @@
         1
        ],
        "how": "Pull out by hand from inside the cavity.",
-       "cut": "Tenderloins"
+       "cut": "Tenderloins",
+       "tex": "lean"
       }
      ]
     }
@@ -1906,7 +2002,8 @@
         0.3,
         1
        ],
-       "cut": "Neck of venison"
+       "cut": "Neck of venison",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2000,7 +2097,8 @@
         0.3,
         1
        ],
-       "cut": "Diced venison"
+       "cut": "Diced venison",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2058,7 +2156,8 @@
         0.25,
         1
        ],
-       "cut": "Venison mince"
+       "cut": "Venison mince",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2173,7 +2272,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Rack of venison"
+       "cut": "Rack of venison",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2290,7 +2390,8 @@
         1
        ],
        "sliceT": 0.035,
-       "cut": "Venison loin"
+       "cut": "Venison loin",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2348,7 +2449,8 @@
         0,
         1
        ],
-       "label": "Saddle flap"
+       "label": "Saddle flap",
+       "tex": "lean"
       }
      ]
     },
@@ -2403,7 +2505,8 @@
         0,
         1
        ],
-       "cut": "Trim for mince"
+       "cut": "Trim for mince",
+       "tex": "lean"
       }
      ]
     },
@@ -2467,7 +2570,8 @@
         0,
         1
        ],
-       "cut": "Haunch joint"
+       "cut": "Haunch joint",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2514,7 +2618,8 @@
         0.25,
         1
        ],
-       "cut": "Haunch joint"
+       "cut": "Haunch joint",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2543,7 +2648,8 @@
         0.25,
         1
        ],
-       "cut": "Haunch steaks"
+       "cut": "Haunch steaks",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2572,7 +2678,8 @@
         0.25,
         1
        ],
-       "cut": "Haunch steaks"
+       "cut": "Haunch steaks",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2601,7 +2708,8 @@
         0.25,
         1
        ],
-       "cut": "Haunch joint"
+       "cut": "Haunch joint",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2685,7 +2793,8 @@
         0.25,
         1
        ],
-       "cut": "Venison shank"
+       "cut": "Venison shank",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2743,7 +2852,8 @@
         0.25,
         1
        ],
-       "cut": "Venison shank"
+       "cut": "Venison shank",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2829,7 +2939,8 @@
         0,
         1
        ],
-       "cut": "Venison fillet"
+       "cut": "Venison fillet",
+       "tex": "lean"
       }
      ]
     }

@@ -100,20 +100,6 @@
   },
   {
    "slot": "head",
-   "kind": "ellipsoid",
-   "c": [
-    1.225,
-    0.6,
-    0
-   ],
-   "r": [
-    0.02,
-    0.08,
-    0.075
-   ]
-  },
-  {
-   "slot": "head",
    "kind": "tube",
    "a": [
     0.92,
@@ -224,6 +210,35 @@
    ],
    "ra": 0.015,
    "rb": 0.01
+  },
+  {
+   "slot": "eye",
+   "kind": "ellipsoid",
+   "c": [
+    1.02,
+    0.8,
+    0.16
+   ],
+   "r": [
+    0.022,
+    0.02,
+    0.018
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "nose",
+   "kind": "ellipsoid",
+   "c": [
+    1.225,
+    0.6,
+    0
+   ],
+   "r": [
+    0.02,
+    0.08,
+    0.075
+   ]
   }
  ],
  "yieldInfo": {
@@ -318,7 +333,10 @@
        "name": "Sausage meat",
        "aka": [],
        "method": "Grind",
-       "note": "Ideal ~25–30% fat."
+       "note": "Ideal ~25–30% fat.",
+       "made": [
+        "Shoulder butt roast"
+       ]
       }
      ],
      "tip": "For bone-in butts, feel for the blade bone with your knife tip and follow it — the meat lifts off cleanly.",
@@ -351,7 +369,8 @@
         1
        ],
        "how": "Seam out the neck muscle that continues from the loin; dry-cure whole.",
-       "cut": "Coppa"
+       "cut": "Coppa",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -381,7 +400,8 @@
         0.45
        ],
        "how": "Blade-end strips cut with part of the blade bone.",
-       "cut": "Country-style ribs"
+       "cut": "Country-style ribs",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -411,7 +431,8 @@
         1
        ],
        "how": "Leave bone-in for pulled pork, or bone and tie.",
-       "cut": "Shoulder butt roast"
+       "cut": "Shoulder butt roast",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -442,7 +463,8 @@
        ],
        "sliceT": 0.045,
        "how": "Saw 2 cm (¾ in) steaks through the blade.",
-       "cut": "Shoulder blade steak"
+       "cut": "Shoulder blade steak",
+       "tex": "med"
       }
      ]
     },
@@ -477,7 +499,10 @@
        "name": "Smoked picnic",
        "aka": [],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "made": [
+        "Picnic roast"
+       ]
       },
       {
        "name": "Ground pork & cubes",
@@ -516,7 +541,8 @@
         1
        ],
        "how": "Leave the skin on for crackling.",
-       "cut": "Picnic roast"
+       "cut": "Picnic roast",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -545,7 +571,8 @@
         0,
         0.35
        ],
-       "cut": "Ground pork & cubes"
+       "cut": "Ground pork & cubes",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -574,7 +601,8 @@
         0.25,
         1
        ],
-       "cut": "Picnic roast"
+       "cut": "Picnic roast",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -666,7 +694,11 @@
         "Canadian bacon (US)"
        ],
        "method": "Cure",
-       "note": "Cured boneless loin eye."
+       "note": "Cured boneless loin eye.",
+       "made": [
+        "Rib chops",
+        "Loin chops"
+       ]
       },
       {
        "name": "Sirloin chops & roast",
@@ -737,7 +769,8 @@
        ],
        "sliceT": 0.035,
        "how": "Cut 2.5 cm (1 in) chops between the ribs.",
-       "cut": "Rib chops"
+       "cut": "Rib chops",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -768,7 +801,8 @@
        ],
        "sliceT": 0.035,
        "how": "Cut through the backbone — each chop has a piece of tenderloin.",
-       "cut": "Loin chops"
+       "cut": "Loin chops",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -797,7 +831,8 @@
         0.35,
         1
        ],
-       "cut": "Sirloin chops & roast"
+       "cut": "Sirloin chops & roast",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -886,7 +921,8 @@
         1
        ],
        "how": "Or cure the boneless eye for back bacon.",
-       "cut": "Centre-cut loin roast"
+       "cut": "Centre-cut loin roast",
+       "tex": "lean"
       }
      ]
     },
@@ -914,7 +950,11 @@
         "Spareribs (US)"
        ],
        "method": "Smoke",
-       "note": ""
+       "note": "",
+       "made": [
+        "St. Louis–style ribs",
+        "Rib tips"
+       ]
       },
       {
        "name": "St. Louis–style ribs",
@@ -959,7 +999,8 @@
         0.55
        ],
        "how": "Square the slab by cutting off the breastbone and rib tips.",
-       "cut": "St. Louis–style ribs"
+       "cut": "St. Louis–style ribs",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -989,7 +1030,8 @@
         0.55
        ],
        "how": "The cartilage strip along the bottom of the slab.",
-       "cut": "Rib tips"
+       "cut": "Rib tips",
+       "tex": "med"
       }
      ]
     },
@@ -1066,7 +1108,8 @@
         1
        ],
        "how": "Square off for roasting.",
-       "cut": "Pork belly"
+       "cut": "Pork belly",
+       "tex": "belly"
       },
       {
        "kind": "meat",
@@ -1097,7 +1140,8 @@
        ],
        "sliceT": 0.055,
        "how": "Cure, smoke, then slice.",
-       "cut": "Side bacon"
+       "cut": "Side bacon",
+       "tex": "belly"
       },
       {
        "kind": "meat",
@@ -1126,7 +1170,8 @@
         0,
         0.55
        ],
-       "cut": "Pancetta"
+       "cut": "Pancetta",
+       "tex": "belly"
       }
      ]
     },
@@ -1184,7 +1229,13 @@
         "Dry-cured ham"
        ],
        "method": "Cure",
-       "note": "Needs controlled curing conditions."
+       "note": "Needs controlled curing conditions.",
+       "made": [
+        "Fresh leg roast",
+        "Cured / smoked ham",
+        "Inside round",
+        "Ham steak"
+       ]
       }
      ],
      "tip": "Seam the leg into inside, outside, eye and tip like a beef hip for boneless roasts and cutlets.",
@@ -1216,7 +1267,8 @@
         0.3,
         1
        ],
-       "cut": "Fresh leg roast"
+       "cut": "Fresh leg roast",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1274,7 +1326,8 @@
         0,
         1
        ],
-       "cut": "Cured / smoked ham"
+       "cut": "Cured / smoked ham",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1304,7 +1357,8 @@
         1
        ],
        "how": "Seam out for schnitzel and cutlets.",
-       "cut": "Inside round"
+       "cut": "Inside round",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1351,7 +1405,8 @@
         0.25,
         1
        ],
-       "cut": "Fresh leg roast"
+       "cut": "Fresh leg roast",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1380,7 +1435,8 @@
         0.25,
         1
        ],
-       "cut": "Cured / smoked ham"
+       "cut": "Cured / smoked ham",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1409,7 +1465,8 @@
         0.25,
         1
        ],
-       "cut": "Ham steak"
+       "cut": "Ham steak",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1438,7 +1495,8 @@
         0.25,
         1
        ],
-       "cut": "Inside round"
+       "cut": "Inside round",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1534,7 +1592,8 @@
         0.25,
         1
        ],
-       "cut": "Fresh hock"
+       "cut": "Fresh hock",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1592,7 +1651,8 @@
         0.25,
         1
        ],
-       "cut": "Smoked ham hock"
+       "cut": "Smoked ham hock",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1715,7 +1775,8 @@
         0,
         1
        ],
-       "cut": "Pork tenderloin"
+       "cut": "Pork tenderloin",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1746,7 +1807,8 @@
        ],
        "sliceT": 0.08,
        "how": "Cut 2.5 cm (1 in) medallions; press flat.",
-       "cut": "Medallions"
+       "cut": "Medallions",
+       "tex": "lean"
       }
      ]
     },
@@ -2240,7 +2302,8 @@
         0.45,
         1
        ],
-       "cut": "Pork collar"
+       "cut": "Pork collar",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -2269,7 +2332,8 @@
         0.45,
         1
        ],
-       "cut": "Spare rib joint"
+       "cut": "Spare rib joint",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -2299,7 +2363,8 @@
         0.45
        ],
        "sliceT": 0.045,
-       "cut": "Shoulder steaks"
+       "cut": "Shoulder steaks",
+       "tex": "med"
       }
      ]
     },
@@ -2357,7 +2422,8 @@
         0,
         1
        ],
-       "cut": "Hand of pork"
+       "cut": "Hand of pork",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -2386,7 +2452,8 @@
         0.25,
         1
        ],
-       "cut": "Hand of pork"
+       "cut": "Hand of pork",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -2446,7 +2513,11 @@
        "name": "Rack of pork",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "made": [
+        "Loin chops",
+        "Rib bones"
+       ]
       },
       {
        "name": "Back bacon",
@@ -2516,7 +2587,8 @@
         1
        ],
        "sliceT": 0.035,
-       "cut": "Loin chops"
+       "cut": "Loin chops",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2574,7 +2646,8 @@
         0,
         1
        ],
-       "cut": "Back bacon"
+       "cut": "Back bacon",
+       "tex": "belly"
       }
      ]
     },
@@ -2652,7 +2725,8 @@
         1
        ],
        "sliceT": 0.05,
-       "cut": "Streaky bacon"
+       "cut": "Streaky bacon",
+       "tex": "belly"
       },
       {
        "kind": "meat",
@@ -2681,7 +2755,8 @@
         0.55,
         1
        ],
-       "cut": "Belly pork"
+       "cut": "Belly pork",
+       "tex": "belly"
       },
       {
        "kind": "meat",
@@ -2710,7 +2785,8 @@
         0,
         0.55
        ],
-       "cut": "Belly ribs"
+       "cut": "Belly ribs",
+       "tex": "belly"
       },
       {
        "kind": "meat",
@@ -2739,7 +2815,8 @@
         0,
         0.55
        ],
-       "cut": "Belly pork"
+       "cut": "Belly pork",
+       "tex": "belly"
       }
      ]
     },
@@ -2827,7 +2904,8 @@
         1
        ],
        "sliceT": 0.035,
-       "cut": "Chump chops"
+       "cut": "Chump chops",
+       "tex": "lean"
       }
      ]
     },
@@ -2902,7 +2980,8 @@
         0.3,
         1
        ],
-       "cut": "Leg joint"
+       "cut": "Leg joint",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2960,7 +3039,8 @@
         0,
         1
        ],
-       "cut": "Gammon"
+       "cut": "Gammon",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -3007,7 +3087,8 @@
         0.25,
         1
        ],
-       "cut": "Leg joint"
+       "cut": "Leg joint",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -3036,7 +3117,8 @@
         0.25,
         1
        ],
-       "cut": "Gammon"
+       "cut": "Gammon",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -3065,7 +3147,8 @@
         0.25,
         1
        ],
-       "cut": "Gammon"
+       "cut": "Gammon",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -3094,7 +3177,8 @@
         0.25,
         1
        ],
-       "cut": "Escalopes"
+       "cut": "Escalopes",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -3181,7 +3265,8 @@
         0.25,
         1
        ],
-       "cut": "Ham hock"
+       "cut": "Ham hock",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -3239,7 +3324,8 @@
         0.25,
         1
        ],
-       "cut": "Ham hock"
+       "cut": "Ham hock",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -3352,7 +3438,8 @@
         0,
         1
        ],
-       "cut": "Pork fillet"
+       "cut": "Pork fillet",
+       "tex": "lean"
       }
      ]
     },

@@ -93,7 +93,7 @@
    ]
   },
   {
-   "slot": "head",
+   "slot": "beak",
    "kind": "tube",
    "a": [
     0.67,
@@ -268,6 +268,21 @@
     0.07,
     0.05
    ]
+  },
+  {
+   "slot": "eye",
+   "kind": "ellipsoid",
+   "c": [
+    0.645,
+    1.18,
+    0.056
+   ],
+   "r": [
+    0.014,
+    0.014,
+    0.01
+   ],
+   "mirror": true
   }
  ],
  "yieldInfo": {
@@ -342,7 +357,12 @@
        "name": "Bone-in split breast",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "made": [
+        "Skin",
+        "Boneless skinless breast",
+        "Keel bone & rib cage"
+       ]
       },
       {
        "name": "Supreme",
@@ -351,7 +371,11 @@
         "Statler breast"
        ],
        "method": "Roast",
-       "note": "Breast with the drumette attached."
+       "note": "Breast with the drumette attached.",
+       "made": [
+        "Skin",
+        "Boneless skinless breast"
+       ]
       },
       {
        "name": "Cutlets",
@@ -359,7 +383,10 @@
         "Escalopes (UK)"
        ],
        "method": "Pan-sear",
-       "note": "Butterfly or slice horizontally and pound thin."
+       "note": "Butterfly or slice horizontally and pound thin.",
+       "made": [
+        "Boneless skinless breast"
+       ]
       }
      ],
      "tip": "Remove the wishbone first — it makes taking the breast off much cleaner.",
@@ -422,7 +449,8 @@
         0.92
        ],
        "how": "Cut down each side of the keel bone and peel the meat off the ribs.",
-       "cut": "Boneless skinless breast"
+       "cut": "Boneless skinless breast",
+       "tex": "white"
       },
       {
        "kind": "bone",
@@ -514,7 +542,8 @@
         1
        ],
        "how": "Pull from the breast and strip out the tendon.",
-       "cut": "Chicken tenders"
+       "cut": "Chicken tenders",
+       "tex": "white"
       }
      ]
     },
@@ -542,7 +571,11 @@
        "name": "Bone-in thigh",
        "aka": [],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "made": [
+        "Boneless skinless thigh",
+        "Thigh bone (femur)"
+       ]
       },
       {
        "name": "Boneless skinless thigh",
@@ -558,7 +591,12 @@
         "Whole leg"
        ],
        "method": "Roast",
-       "note": "Thigh + drumstick + part of the back."
+       "note": "Thigh + drumstick + part of the back.",
+       "made": [
+        "Boneless skinless thigh",
+        "Thigh bone (femur)",
+        "Hip joint"
+       ]
       }
      ],
      "tip": "The 'oyster' is a small round muscle on the back near the hip — keep it with the thigh.",
@@ -590,7 +628,8 @@
         0.3,
         1
        ],
-       "cut": "Boneless skinless thigh"
+       "cut": "Boneless skinless thigh",
+       "tex": "dark"
       },
       {
        "kind": "bone",
@@ -649,7 +688,8 @@
         1
        ],
        "how": "Cut along the bone on the inside of the thigh and scrape it out.",
-       "cut": "Boneless skinless thigh"
+       "cut": "Boneless skinless thigh",
+       "tex": "dark"
       },
       {
        "kind": "bone",
@@ -712,7 +752,10 @@
        "name": "Lollipop drumsticks",
        "aka": [],
        "method": "Fry",
-       "note": "Meat pushed to one end."
+       "note": "Meat pushed to one end.",
+       "made": [
+        "Drumsticks"
+       ]
       }
      ],
      "tip": "",
@@ -744,7 +787,8 @@
         0.3,
         1
        ],
-       "cut": "Drumsticks"
+       "cut": "Drumsticks",
+       "tex": "dark"
       },
       {
        "kind": "bone",
@@ -895,7 +939,10 @@
         "Butterflied chicken"
        ],
        "method": "Roast",
-       "note": "Whole bird with the backbone removed."
+       "note": "Whole bird with the backbone removed.",
+       "made": [
+        "Chicken backs"
+       ]
       },
       {
        "name": "Parson's nose",
@@ -904,7 +951,10 @@
         "Tail"
        ],
        "method": "Roast",
-       "note": ""
+       "note": "",
+       "made": [
+        "Chicken backs"
+       ]
       }
      ],
      "tip": "",

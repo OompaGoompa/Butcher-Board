@@ -192,6 +192,35 @@
    ],
    "ra": 0.04,
    "rb": 0.03
+  },
+  {
+   "slot": "eye",
+   "kind": "ellipsoid",
+   "c": [
+    0.93,
+    1.02,
+    0.075
+   ],
+   "r": [
+    0.02,
+    0.018,
+    0.015
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "nose",
+   "kind": "ellipsoid",
+   "c": [
+    1.055,
+    0.93,
+    0
+   ],
+   "r": [
+    0.012,
+    0.025,
+    0.03
+   ]
   }
  ],
  "yieldInfo": {
@@ -288,7 +317,8 @@
         1
        ],
        "how": "Bone out the top of the neck in one piece.",
-       "cut": "Neck fillet"
+       "cut": "Neck fillet",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -318,7 +348,8 @@
         0.45
        ],
        "sliceT": 0.03,
-       "cut": "Neck slices"
+       "cut": "Neck slices",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -348,7 +379,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Neck slices"
+       "cut": "Neck slices",
+       "tex": "med"
       }
      ]
     },
@@ -397,7 +429,10 @@
         "Lamb mince (UK)"
        ],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "made": [
+        "Boneless rolled shoulder"
+       ]
       }
      ],
      "tip": "Shoulder is more forgiving than leg — it stays juicy when slow-roasted well past medium.",
@@ -460,7 +495,8 @@
        ],
        "sliceT": 0.03,
        "how": "Saw 2 cm (¾ in) chops through the blade.",
-       "cut": "Blade chops"
+       "cut": "Blade chops",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -489,7 +525,8 @@
         0,
         0.35
        ],
-       "cut": "Bone-in shoulder roast"
+       "cut": "Bone-in shoulder roast",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -518,7 +555,8 @@
         0,
         1
        ],
-       "cut": "Boneless rolled shoulder"
+       "cut": "Boneless rolled shoulder",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -547,7 +585,8 @@
         0.25,
         1
        ],
-       "cut": "Bone-in shoulder roast"
+       "cut": "Bone-in shoulder roast",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -603,7 +642,11 @@
         "Best end (UK)"
        ],
        "method": "Roast",
-       "note": "Rib bones scraped clean."
+       "note": "Rib bones scraped clean.",
+       "made": [
+        "Rib chops",
+        "Rib bones"
+       ]
       },
       {
        "name": "Rib chops",
@@ -618,7 +661,11 @@
        "name": "Crown roast",
        "aka": [],
        "method": "Roast",
-       "note": "Two racks tied in a circle."
+       "note": "Two racks tied in a circle.",
+       "made": [
+        "Rib chops",
+        "Rib bones"
+       ]
       }
      ],
      "tip": "To French a rack, score the fat across the bones about 5 cm (2 in) from the tips, then scrape each bone clean.",
@@ -681,7 +728,8 @@
        ],
        "sliceT": 0.025,
        "how": "Cut between each bone for cutlets, or roast the whole rack.",
-       "cut": "Rib chops"
+       "cut": "Rib chops",
+       "tex": "med"
       },
       {
        "kind": "fat",
@@ -776,7 +824,11 @@
         "Double loin"
        ],
        "method": "Roast",
-       "note": "Both sides, unsplit."
+       "note": "Both sides, unsplit.",
+       "made": [
+        "Loin chops",
+        "Backbone"
+       ]
       },
       {
        "name": "Boneless loin",
@@ -847,7 +899,8 @@
        ],
        "sliceT": 0.03,
        "how": "Saw 2.5–3 cm chops through the backbone.",
-       "cut": "Loin chops"
+       "cut": "Loin chops",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -905,7 +958,8 @@
         0,
         1
        ],
-       "cut": "Boneless loin"
+       "cut": "Boneless loin",
+       "tex": "lean"
       }
      ]
     },
@@ -988,7 +1042,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Sirloin chops"
+       "cut": "Sirloin chops",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1017,7 +1072,8 @@
         0.3,
         1
        ],
-       "cut": "Bone-in leg of lamb"
+       "cut": "Bone-in leg of lamb",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1075,7 +1131,8 @@
         0,
         1
        ],
-       "cut": "Butterflied leg"
+       "cut": "Butterflied leg",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1122,7 +1179,8 @@
         0.25,
         1
        ],
-       "cut": "Butterflied leg"
+       "cut": "Butterflied leg",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1151,7 +1209,8 @@
         0.25,
         1
        ],
-       "cut": "Leg steaks & kebab cubes"
+       "cut": "Leg steaks & kebab cubes",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1180,7 +1239,8 @@
         0.25,
         1
        ],
-       "cut": "Leg steaks & kebab cubes"
+       "cut": "Leg steaks & kebab cubes",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -1209,7 +1269,8 @@
         0.25,
         1
        ],
-       "cut": "Bone-in leg of lamb"
+       "cut": "Bone-in leg of lamb",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1308,7 +1369,8 @@
         0.35,
         1
        ],
-       "cut": "Breast of lamb"
+       "cut": "Breast of lamb",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -1338,7 +1400,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Riblets"
+       "cut": "Riblets",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -1427,7 +1490,8 @@
         0,
         1
        ],
-       "cut": "Flank trim"
+       "cut": "Flank trim",
+       "tex": "med"
       }
      ]
     },
@@ -1484,7 +1548,8 @@
         0.25,
         1
        ],
-       "cut": "Lamb shank"
+       "cut": "Lamb shank",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1542,7 +1607,8 @@
         0.25,
         1
        ],
-       "cut": "Lamb shank"
+       "cut": "Lamb shank",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -1629,7 +1695,8 @@
         0,
         1
        ],
-       "cut": "Lamb tenderloin"
+       "cut": "Lamb tenderloin",
+       "tex": "lean"
       }
      ]
     }
@@ -2059,7 +2126,8 @@
         0.45,
         1
        ],
-       "cut": "Neck fillet"
+       "cut": "Neck fillet",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -2089,7 +2157,8 @@
         0.45
        ],
        "sliceT": 0.03,
-       "cut": "Middle neck chops"
+       "cut": "Middle neck chops",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -2119,7 +2188,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Middle neck chops"
+       "cut": "Middle neck chops",
+       "tex": "med"
       }
      ]
     },
@@ -2152,7 +2222,10 @@
         "Ground lamb (CA/US)"
        ],
        "method": "Grind",
-       "note": ""
+       "note": "",
+       "made": [
+        "Shoulder of lamb"
+       ]
       }
      ],
      "tip": "",
@@ -2184,7 +2257,8 @@
         0,
         1
        ],
-       "cut": "Shoulder of lamb"
+       "cut": "Shoulder of lamb",
+       "tex": "med"
       },
       {
        "kind": "meat",
@@ -2213,7 +2287,8 @@
         0.25,
         1
        ],
-       "cut": "Shoulder of lamb"
+       "cut": "Shoulder of lamb",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -2338,7 +2413,8 @@
         1
        ],
        "sliceT": 0.025,
-       "cut": "Cutlets"
+       "cut": "Cutlets",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -2396,7 +2472,8 @@
         0,
         1
        ],
-       "cut": "Rack of lamb"
+       "cut": "Rack of lamb",
+       "tex": "med"
       }
      ]
     },
@@ -2490,7 +2567,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Loin chops"
+       "cut": "Loin chops",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2548,7 +2626,8 @@
         0,
         1
        ],
-       "cut": "Noisettes"
+       "cut": "Noisettes",
+       "tex": "lean"
       }
      ]
     },
@@ -2636,7 +2715,8 @@
         1
        ],
        "sliceT": 0.03,
-       "cut": "Chump chops"
+       "cut": "Chump chops",
+       "tex": "lean"
       }
      ]
     },
@@ -2698,7 +2778,8 @@
         0,
         1
        ],
-       "cut": "Leg of lamb"
+       "cut": "Leg of lamb",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2745,7 +2826,8 @@
         0.25,
         1
        ],
-       "cut": "Leg of lamb"
+       "cut": "Leg of lamb",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2774,7 +2856,8 @@
         0.25,
         1
        ],
-       "cut": "Leg steaks"
+       "cut": "Leg steaks",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2803,7 +2886,8 @@
         0.25,
         1
        ],
-       "cut": "Leg steaks"
+       "cut": "Leg steaks",
+       "tex": "lean"
       },
       {
        "kind": "meat",
@@ -2832,7 +2916,8 @@
         0.25,
         1
        ],
-       "cut": "Leg of lamb"
+       "cut": "Leg of lamb",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -2917,7 +3002,8 @@
         0.35,
         1
        ],
-       "cut": "Breast of lamb"
+       "cut": "Breast of lamb",
+       "tex": "med"
       },
       {
        "kind": "bone",
@@ -3001,7 +3087,8 @@
         0.25,
         1
        ],
-       "cut": "Lamb shank"
+       "cut": "Lamb shank",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -3059,7 +3146,8 @@
         0.25,
         1
        ],
-       "cut": "Lamb shank"
+       "cut": "Lamb shank",
+       "tex": "lean"
       },
       {
        "kind": "bone",
@@ -3145,7 +3233,8 @@
         0,
         1
        ],
-       "cut": "Lamb fillet"
+       "cut": "Lamb fillet",
+       "tex": "lean"
       }
      ]
     }

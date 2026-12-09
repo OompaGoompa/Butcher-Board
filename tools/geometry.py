@@ -183,11 +183,16 @@ BEEF["na"] = {
             P("Blade roast", 0.1, 0.24, 0, 0.25, 0.35, 1, how="The chuck roll: seam it off the backbone and ribs, tie it and cut 1.5–2 kg roasts."),
             P("Chuck eye steak", 0.24, 0.33, 0, 0.25, 0.35, 1, slice=0.03, how="The last few inches of the chuck roll next to the rib — cut 2.5 cm (1 in) steaks."),
             P("Chine & feather bones", 0.1, 0.33, 0, 0.25, 0, 0.35, kind="bone"),
-            P("Flat iron steak", 0.1, 0.33, 0.25, 0.42, 0.6, 1, slice=0.035, how="Lift the top blade off the shoulder blade, split it along the centre sinew, and cut steaks."),
+            P("Mock tender", 0.1, 0.18, 0.25, 0.42, 0.6, 1, how="The supraspinatus, on top of the blade bone's ridge — looks like a tenderloin but needs braising."),
+            P("Flat iron steak", 0.18, 0.33, 0.25, 0.42, 0.6, 1, slice=0.035, how="Lift the top blade off the shoulder blade, split it along the centre sinew, and cut steaks."),
             P("Denver steak", 0.1, 0.33, 0.25, 0.42, 0.3, 0.6, how="The under-blade muscle (serratus ventralis) — trim and cut steaks across the grain."),
             P("Chuck short ribs", 0.1, 0.33, 0.25, 0.42, 0, 0.3, how="Ribs 2–5: saw into 3-bone plates or single English-cut ribs."),
-            P("Cross rib roast", 0.1, 0.33, 0.42, 0.52, how="Remove from between the blade and brisket; tie as a pot roast."),
-            P("Shoulder pot roast", 0.1, 0.33, 0.52, 1, how="The shoulder clod — seam out and cut into pot roasts."),
+            P("Cross rib roast", 0.1, 0.24, 0.42, 0.52, how="Remove from between the blade and brisket; tie as a pot roast."),
+            P("Chuck flap (boneless short rib)", 0.24, 0.33, 0.42, 0.52, 0.5, 1, how="The flap under the chuck roll near the rib — cut thick strips for boneless short ribs."),
+            P("Cross rib roast", 0.24, 0.33, 0.42, 0.52, 0, 0.5),
+            P("Petite tender", 0.1, 0.2, 0.52, 0.75, 0.5, 1, how="The teres major, a small tender muscle beside the shoulder blade — remove whole and trim silverskin."),
+            P("Ranch steak", 0.2, 0.33, 0.52, 0.75, 0.5, 1, slice=0.04, how="Cut from the shoulder clod's centre (heart of clod) across the grain."),
+            P("Shoulder pot roast", 0.1, 0.33, 0.52, 0.75, 0, 0.5, how="The shoulder clod — seam out and cut into pot roasts."),
             P("Shoulder pot roast", 0, 0.3, 0, 1, 0.25, 1, loft="foreleg"),
             P("Arm bone (humerus)", 0, 0.3, 0, 1, 0, 0.25, kind="bone", loft="foreleg"),
         ],
@@ -214,16 +219,17 @@ BEEF["na"] = {
             P("Hip bone & backbone", 0.66, 0.82, 0.08, 0.32, 0, 0.45, kind="bone"),
             P("Bottom sirloin ball tip", 0.66, 0.72, 0.32, 0.5, 0.35, 1, how="Seam out the ball tip; roast whole or cut kebabs."),
             P("Tri-tip", 0.72, 0.82, 0.32, 0.5, 0.35, 1, how="Remove the triangle muscle, trim the fat and silverskin; roast or smoke whole."),
-            P("Sirloin kebabs", 0.66, 0.82, 0.32, 0.5, 0, 0.35, how="Flap meat and trim — cube for kebabs."),
+            P("Bottom sirloin flap", 0.66, 0.82, 0.32, 0.5, 0, 0.35, how="The thin flap meat (bavette) under the sirloin — grill and slice across the grain."),
         ],
         "hip": [
             P("Rump roast", 0.76, 1, 0, 0.35, 0.3, 1, how="Cut from the top of the hip; bone out and tie."),
             P("Aitch bone & tail bones", 0.76, 1, 0, 0.35, 0, 0.3, kind="bone"),
             P("Outside round", 0.76, 1, 0.35, 0.75, how="The bottom round — seam out, remove the heel and silverskin."),
             P("Inside round", 0.76, 1, 0.75, 1, how="The top round — the most tender round muscle; roast or cut steaks."),
-        ] + leg_muscles("hindleg", 0, 0.45, "Sirloin tip", "Outside round", "Eye of round", "Inside round",
-                        "Round bone (femur)", how={"Eye of round": "Seam out between the outside round and the bone; roast or slice for jerky.",
-                                                   "Sirloin tip": "The knuckle — seam it off the front of the femur."}),
+        ] + leg_muscles("hindleg", 0, 0.45, "Sirloin tip", "Outside round", None, "Inside round",
+                        "Round bone (femur)", how={"Sirloin tip": "The knuckle — seam it off the front of the femur."})
+        + [P("Eye of round", 0, 0.3, 0.4, 0.6, 0.25, 1, loft="hindleg", how="Seam out between the outside round and the bone; roast or slice for jerky."),
+           P("Heel of round", 0.3, 0.45, 0.4, 0.6, 0.25, 1, loft="hindleg", how="The heel at the bottom of the round — lots of connective tissue; braise or grind.")],
         "brisket": [
             P("Brisket point", 0, 0.2, 0.55, 1, 0.35, 1, how="The thick, fatty end (deckle) — smoke for burnt ends."),
             P("Brisket flat", 0.2, 0.33, 0.55, 1, 0.35, 1, how="The lean end — braise, corn or smoke. Slice across the grain."),
@@ -256,6 +262,14 @@ BEEF["na"] = {
         ],
     },
     "retail_add": {
+        "chuck": [
+            {"name": "Mock tender", "aka": ["Chuck tender", "Scotch tender"], "method": "Braise", "note": "Looks like a small tenderloin but it's a working muscle."},
+            {"name": "Petite tender", "aka": ["Teres major", "Shoulder tender"], "method": "Grill", "note": "Second most tender muscle on the steer; about 250–350 g."},
+            {"name": "Ranch steak", "aka": ["Shoulder clod steak", "Clod heart steak"], "method": "Grill", "note": "Lean steak from the centre of the clod."},
+            {"name": "Chuck flap (boneless short rib)", "aka": ["Chuck flap tail", "Boneless short ribs (US)"], "method": "Braise", "note": "Well-marbled flap — braise, smoke or grill thin."},
+        ],
+        "sirloin": [{"name": "Bottom sirloin flap", "aka": ["Sirloin flap", "Flap meat", "Bavette (sirloin)"], "method": "Grill", "note": "Coarse-grained, flavourful; marinate and slice thin."}],
+        "hip": [{"name": "Heel of round", "aka": ["Pikes peak roast", "Horseshoe"], "method": "Braise", "note": "Many small muscles and connective tissue."}],
         "rib": [{"name": "Lifter meat & rib trim", "aka": ["Blade meat"], "method": "Grind", "note": "Muscles over the lower ribs."}],
         "tenderloin": [{"name": "Tenderloin butt", "aka": ["Head of tenderloin"], "method": "Roast", "note": "The thick rear end of the tenderloin."}],
     },
@@ -528,7 +542,8 @@ DEER["na"] = {
                  P("Neck vertebrae", 0, 0.18, 0, 1, 0, 0.3, kind="bone")],
         "shoulder": [P("Flat iron", 0.18, 0.4, 0, 0.3, 0.45, 1, how="Lift the top blade off the shoulder blade."),
                      P("Shoulder blade", 0.18, 0.4, 0, 0.3, 0, 0.45, kind="bone"),
-                     P("Shoulder roast", 0.18, 0.4, 0.3, 0.7, how="Bone-in for braising, or bone out for stew and grind."),
+                     P("Shoulder roast", 0.18, 0.4, 0.3, 0.7, 0.5, 1, how="Bone-in for braising, or bone out for stew and grind."),
+                     P("Stew meat", 0.18, 0.4, 0.3, 0.7, 0, 0.5, how="Trim silverskin and cube 2.5 cm (1 in)."),
                      P("Ground venison & sausage", 0, 0.35, 0, 1, 0.25, 1, loft="foreleg"),
                      P("Arm bone", 0, 0.35, 0, 1, 0, 0.25, kind="bone", loft="foreleg")],
         "brisket": [P("Brisket trim", 0.18, 0.4, 0.7, 1, 0.35, 1, kind="trim"), P("Breastbone", 0.18, 0.4, 0.7, 1, 0, 0.35, kind="bone")],
@@ -621,6 +636,107 @@ ALL = {"beef": BEEF, "pork": PORK, "lamb": LAMB, "deer": DEER, "chicken": CHICKE
 REMOVE_SLOTS = {"foreleg_upper", "hindleg_upper", "tenderloin", "thigh_upper", "drumstick"}
 
 
+
+# ----------------------------------------------------------------------------- composite retail cuts
+# Retail cuts that are made from several pieces (or are another way of portioning them).
+MADE = {
+    ("beef", "na"): {
+        "rib": {"Prime rib roast": ["Rib eye steak", "Rib cap", "Back ribs", "Chine & feather bones"],
+                "Bone-in rib steak": ["Rib eye steak", "Rib cap", "Back ribs"]},
+        "loin": {"T-bone steak": ["Strip loin steak", "Lumbar vertebrae (the T in a T-bone)"],
+                 "Porterhouse steak": ["Strip loin steak", "Lumbar vertebrae (the T in a T-bone)"],
+                 "Strip loin roast": ["Strip loin steak"]},
+        "sirloin": {"Sirloin kebabs": ["Top sirloin steak"]},
+        "hip": {"Marinating steak & jerky strips": ["Inside round", "Outside round", "Eye of round"]},
+        "brisket": {"Whole brisket": ["Brisket point", "Brisket flat"], "Corned beef": ["Brisket flat"]},
+        "foreshank": {"Shank centre cut": ["Shank cross-cut"], "Stewing beef": ["Shank cross-cut"]},
+        "hindshank": {"Shin meat": ["Hind shank cross-cut"]},
+        "tenderloin": {"Whole tenderloin": ["Tenderloin tips", "Filet mignon", "Chateaubriand", "Tenderloin butt"]},
+    },
+    ("beef", "uk"): {
+        "neck_clod": {"Beef mince": ["Diced stewing steak"]},
+        "brisket": {"Salt beef": ["Rolled brisket"]},
+        "fore_rib": {"Côte de boeuf": ["Rib-eye steak", "Rib bones"]},
+        "sirloin": {"T-bone & Porterhouse": ["Sirloin steak", "Backbone"]},
+    },
+    ("pork", "na"): {
+        "shoulder_butt": {"Sausage meat": ["Shoulder butt roast"]},
+        "picnic": {"Smoked picnic": ["Picnic roast"]},
+        "loin": {"Back bacon": ["Rib chops", "Loin chops"]},
+        "spareribs": {"Side ribs": ["St. Louis–style ribs", "Rib tips"]},
+        "ham": {"Prosciutto": ["Fresh leg roast", "Cured / smoked ham", "Inside round", "Ham steak"]},
+    },
+    ("pork", "uk"): {
+        "loin": {"Rack of pork": ["Loin chops", "Rib bones"]},
+    },
+    ("lamb", "na"): {
+        "shoulder": {"Ground lamb": ["Boneless rolled shoulder"]},
+        "rack": {"Frenched rack of lamb": ["Rib chops", "Rib bones"], "Crown roast": ["Rib chops", "Rib bones"]},
+        "loin": {"Saddle of lamb": ["Loin chops", "Backbone"]},
+    },
+    ("lamb", "uk"): {
+        "shoulder": {"Lamb mince": ["Shoulder of lamb"]},
+    },
+    ("deer", "na"): {
+        "neck": {"Bone-in neck roast": ["Neck meat for grind", "Neck vertebrae"]},
+        "backstrap": {"Whole backstrap": ["Backstrap medallions", "Butterfly steaks"],
+                      "Bone-in loin chops": ["Backstrap medallions", "Butterfly steaks", "Rib tops & vertebrae"]},
+        "shanks": {"Whole shank": ["Osso buco", "Shank bone"]},
+    },
+    ("deer", "uk"): {},
+    ("chicken", "all"): {
+        "breast": {"Bone-in split breast": ["Skin", "Boneless skinless breast", "Keel bone & rib cage"],
+                   "Supreme": ["Skin", "Boneless skinless breast"], "Cutlets": ["Boneless skinless breast"]},
+        "thigh": {"Bone-in thigh": ["Boneless skinless thigh", "Thigh bone (femur)"],
+                  "Leg quarter": ["Boneless skinless thigh", "Thigh bone (femur)", "Hip joint"]},
+        "drumstick": {"Lollipop drumsticks": ["Drumsticks"]},
+        "back": {"Spatchcock chicken": ["Chicken backs"], "Parson's nose": ["Chicken backs"]},
+    },
+}
+
+
+def tex_for(animal, name, kind):
+    n = name.lower()
+    if kind in ("bone", "fat"):
+        return None
+    if animal == "chicken":
+        return "dark" if any(w in n for w in ("thigh", "drum", "leg", "back", "wing", "neck", "hip")) else "white"
+    if animal == "deer":
+        return "lean"
+    if animal == "pork":
+        if any(w in n for w in ("belly", "bacon", "pancetta", "streaky")):
+            return "belly"
+        if any(w in n for w in ("butt", "coppa", "country", "shoulder", "collar", "spare rib", "rib tips", "st. louis",
+                                "side ribs", "belly ribs", "picnic", "hand", "ground")):
+            return "med"
+        return "lean"
+    if animal == "lamb":
+        if any(w in n for w in ("breast", "riblet", "neck", "shoulder", "rib chop", "cutlet", "rack", "flank", "middle")):
+            return "med"
+        return "lean"
+    # beef
+    if any(w in n for w in ("rib eye", "rib-eye", "rib cap", "chuck eye", "short rib", "plate rib", "brisket point",
+                            "chuck flap", "lifter", "denver", "côte", "fore rib", "picanha", "cap")):
+        return "hi"
+    if any(w in n for w in ("round", "sirloin tip", "heel", "flank", "bavette", "shank", "shin", "leg of", "topside",
+                            "silverside", "thick flank", "minute", "fillet", "filet", "chateaubriand", "tenderloin",
+                            "lean", "stir-fry", "mock tender", "skirt", "hanger")):
+        return "lean"
+    return "med"
+
+
+EXTRA_SHAPES = {
+    "beef": [{"slot": "eye", "kind": "ellipsoid", "c": [1.21, 1.31, 0.13], "r": [0.03, 0.025, 0.02], "mirror": True},
+             {"slot": "nose", "kind": "ellipsoid", "c": [1.485, 1.13, 0], "r": [0.02, 0.05, 0.08]}],
+    "pork": [{"slot": "eye", "kind": "ellipsoid", "c": [1.02, 0.80, 0.16], "r": [0.022, 0.02, 0.018], "mirror": True},
+             {"slot": "nose", "kind": "ellipsoid", "c": [1.225, 0.60, 0], "r": [0.02, 0.08, 0.075]}],
+    "lamb": [{"slot": "eye", "kind": "ellipsoid", "c": [0.93, 1.02, 0.075], "r": [0.02, 0.018, 0.015], "mirror": True},
+             {"slot": "nose", "kind": "ellipsoid", "c": [1.055, 0.93, 0], "r": [0.012, 0.025, 0.03]}],
+    "deer": [{"slot": "eye", "kind": "ellipsoid", "c": [0.93, 1.37, 0.062], "r": [0.02, 0.017, 0.015], "mirror": True},
+             {"slot": "nose", "kind": "ellipsoid", "c": [1.075, 1.30, 0], "r": [0.012, 0.025, 0.03]}],
+    "chicken": [{"slot": "eye", "kind": "ellipsoid", "c": [0.645, 1.18, 0.056], "r": [0.014, 0.014, 0.01], "mirror": True}],
+}
+
 # ----------------------------------------------------------------------------- build
 
 def build_pieces(part_id, specs, regions, problems):
@@ -662,7 +778,11 @@ def main():
         data = json.load(open(path))
         data["body"]["profile"] = g["profile"]
         data["lofts"] = g["lofts"]
-        data["shapes"] = [s for s in data["shapes"] if s["slot"] not in REMOVE_SLOTS]
+        shapes = [s for s in data["shapes"] if s["slot"] not in REMOVE_SLOTS | {"eye", "nose"}]
+        for sh in shapes:
+            if aid == "chicken" and sh["slot"] in ("head", "beak") and sh["kind"] == "tube":
+                sh["slot"] = "beak"
+        data["shapes"] = shapes + EXTRA_SHAPES.get(aid, [])
         for m in data["maps"]:
             spec = g[m["id"]]
             for rg in spec["regions"]:
@@ -694,7 +814,21 @@ def main():
                         pc["label"] = nm
                         if pc["kind"] == "meat":
                             pc["kind"] = "trim" if "trim" in nm.lower() else "meat"
+                    t = tex_for(aid, nm, pc["kind"])
+                    if t:
+                        pc["tex"] = t
                 part["pieces"] = pieces
+                made = MADE.get((aid, m["id"]), {}).get(part["id"], {})
+                piece_names = {pc.get("cut") or pc.get("label") for pc in pieces}
+                for r in part["retail"]:
+                    r.pop("made", None)
+                    if r["name"] in made:
+                        r["made"] = made[r["name"]]
+                        for x in made[r["name"]]:
+                            if x not in piece_names:
+                                problems.append(f"{aid}/{m['id']}/{part['id']}: '{r['name']}' made from unknown piece '{x}'")
+                    elif r["name"] not in piece_names:
+                        problems.append(f"{aid}/{m['id']}/{part['id']}: retail cut '{r['name']}' has no piece and no 'made' list")
         with open(path, "w") as f:
             json.dump(data, f, indent=1, ensure_ascii=False)
             f.write("\n")
