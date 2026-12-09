@@ -35,25 +35,14 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
-          shot 01-home -look real
-          shot 02-beef-real -look real -openAnimal beef -selectPart rib
-          shot 03-beef-live -look live -openAnimal beef
-          shot 04-beef-chart -look chart -openAnimal beef -selectPart rib
-          shot 05-rib-eye -look real -openAnimal beef -retail rib -cut "Rib eye steak"
-          shot 06-tbone -look real -openAnimal beef -retail loin -cut "T-bone steak"
-          shot 07-chuck -look real -openAnimal beef -retail chuck
-          shot 08-heel -look real -openAnimal beef -retail hip -cut "Heel of round"
-          shot 09-pork-live -look live -openAnimal pork
-          shot 10-pork-belly -look real -openAnimal pork -retail belly
-          shot 11-lamb-live -look live -openAnimal lamb
-          shot 12-lamb-rack -look real -openAnimal lamb -retail rack -cut "Frenched rack of lamb"
-          shot 13-deer-live -look live -openAnimal deer
-          shot 14-deer-backstrap -look real -openAnimal deer -retail backstrap
-          shot 15-chicken-live -look live -openAnimal chicken
-          shot 16-chicken-real -look real -openAnimal chicken
-          shot 17-chicken-breast -look real -openAnimal chicken -retail breast
-          shot 18-detail-chuck -look real -openAnimal beef -openPart chuck
-          shot 19-beef-explode -look real -openAnimal beef -explode
+          shot 01-beef-real -look real -openAnimal beef
+          shot 02-beef-live -look live -openAnimal beef
+          shot 03-lamb-live -look live -openAnimal lamb
+          shot 04-rib-eye -look real -openAnimal beef -retail rib -cut "Rib eye steak"
+          shot 05-tbone -look real -openAnimal beef -retail loin -cut "T-bone steak"
+          shot 06-pork-real -look real -openAnimal pork -selectPart loin
+          shot 07-hip -look real -openAnimal beef -retail hip
+          shot 08-deer-real -look real -openAnimal deer
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-screenshots branch
         run: |

@@ -256,6 +256,21 @@ struct AnimalSceneView: UIViewRepresentable {
 
             let breaking = st.breakPart != nil
             b.core.isHidden = breaking || st.xray || st.explode > 0.01 || !st.removedPast.isEmpty || !st.removedNow.isEmpty
+            if lastState?.look != st.look {
+                for g in b.core.childNodes {
+                    for m in g.geometry?.materials ?? [] {
+                        if st.look == .live, let hide = TextureLibrary.hide(animalId) {
+                            m.diffuse.contents = hide
+                            m.diffuse.wrapS = .repeat
+                            m.diffuse.wrapT = .repeat
+                            m.diffuse.contentsTransform = SCNMatrix4MakeScale(6, 6, 1)
+                        } else {
+                            m.diffuse.contents = Palette.core
+                            m.diffuse.contentsTransform = SCNMatrix4Identity
+                        }
+                    }
+                }
+            }
             b.fat.isHidden = !st.fat || breaking
             b.bones.isHidden = !st.bones
 

@@ -71,7 +71,7 @@ enum NodeRole {
 }
 
 enum Painter {
-    static let accentGlow = UIColor(red: 0.55, green: 0.3, blue: 0.05, alpha: 1)
+    static let accentGlow = UIColor(red: 0.26, green: 0.13, blue: 0.02, alpha: 1)
 
     /// Whether a shape is drawn at all in the realistic carcass look (heads, hooves etc. are removed at slaughter).
     static func visibleInCarcass(_ node: PartNode, animalId: String) -> Bool {
@@ -102,7 +102,7 @@ enum Painter {
             for (i, m) in mats.enumerated() {
                 configure(m, element: i, node: node, look: look, animalId: animalId, primitive: primitive)
                 // emphasis
-                m.multiply.contents = style.dim ? UIColor(white: look == .chart ? 1 : 0.5, alpha: 1) : UIColor.white
+                m.multiply.contents = style.dim ? UIColor(white: look == .chart ? 1 : 0.7, alpha: 1) : UIColor.white
                 if let f = style.flash {
                     m.emission.contents = f.scaled(0.55)
                 } else if style.highlight {
@@ -185,13 +185,15 @@ enum Painter {
         case .region:
             if node.isInternalPart {
                 setTexture(m, TextureLibrary.meat(animalId, "lean"), scale: meatScale, fallback: Palette.core)
+            } else if look == .live && (i == 0 ? node.outerIsSurface : true) {
+                // live animal: hide everywhere, including the seams between cuts
+                setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
+                m.specular.contents = UIColor(white: 0.08, alpha: 1)
             } else if i == 0 && node.outerIsSurface {
-                if look == .live {
-                    setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
-                    m.specular.contents = UIColor(white: 0.08, alpha: 1)
-                } else {
-                    setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat)
-                }
+                // lean, hard-working areas (legs, round) show red meat under thin fat on a real carcass
+                let lean = node.texLevel == "lean" && (animalId == "beef" || animalId == "lamb")
+                setTexture(m, lean ? TextureLibrary.image("silverskin") : TextureLibrary.carcassOuter(animalId),
+                           scale: skinScale, fallback: Palette.fat)
             } else {
                 setTexture(m, TextureLibrary.meat(animalId, i == 0 ? node.texLevel : "med"), scale: meatScale, fallback: Palette.core)
             }
