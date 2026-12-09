@@ -213,11 +213,13 @@ struct AnimalSceneView: UIViewRepresentable {
             guard let b = built else { return }
             guard let bb = b.partBounds[partId] else { return }
             let lo = bb.0, hi = bb.1
-            let look = (lo + hi) / 2
+            let centre = (lo + hi) / 2
             let ext = hi - lo
             let full = b.bboxMax - b.bboxMin
-            var dist = distance(for: ext, margin: 1.9)
-            dist = max(dist, full.x * 0.35)
+            var dist = distance(for: ext, margin: 2.1)
+            dist = max(dist, full.x * 0.38)
+            // aim a little below the primal so it sits above the bottom panel
+            let look = centre - SIMD3<Float>(0, dist * 0.13, 0)
             // keep viewing from the animal's right side, front or back depending on where the primal is
             let side: Float = look.x < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
             let dir = simd_normalize(SIMD3<Float>(0.45 * side, 0.4, 0.8))
@@ -326,7 +328,9 @@ struct AnimalSceneView: UIViewRepresentable {
                     }
                     setColor(n, color, emission: emission, transparency: 1)
                     let e = Float(st.explode)
-                    n.simdPosition = n.basePos + n.explodeDir * scale * (0.012 + e * 0.12)
+                    let spread = n.explodeDir * scale * (0.012 + e * 0.1)
+                    let peel = n.layerDir * scale * e * 0.14 * n.layerDepth
+                    n.simdPosition = n.basePos + spread + peel
                     n.opacity = 1
                     for slab in n.slabs {
                         slab.node.simdPosition = slab.dir * slab.index * scale * e * 0.012

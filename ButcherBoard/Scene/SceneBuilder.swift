@@ -24,6 +24,9 @@ class PartNode: SCNNode {
 final class PieceNode: PartNode {
     var pieceName = ""
     var kind = "meat"
+    /// Outward direction from the loft's centre line, and how far out the piece sits (0 = centre, 1 = surface).
+    var layerDir = SIMD3<Float>(0, 1, 0)
+    var layerDepth: Float = 0.5
     /// Slab children for sliced cuts (steaks/chops), with the direction they spread apart.
     var slabs: [(node: SCNNode, dir: SIMD3<Float>, index: Float)] = []
 }
@@ -462,6 +465,15 @@ enum SceneBuilder {
                     n = 1
                 }
                 guard n > 0 else { continue }
+                let flatAll = raw.flatMap { $0 }
+                if !flatAll.isEmpty {
+                    let mt = flatAll.map { $0.x }.reduce(0, +) / Double(flatAll.count)
+                    let ma = flatAll.map { $0.y }.reduce(0, +) / Double(flatAll.count)
+                    let axis = s.point(mt, ma, 0, side: side)
+                    let outer = s.point(mt, ma, 1, side: side)
+                    if simd_length(outer - axis) > 1e-5 { node.layerDir = simd_normalize(outer - axis) }
+                }
+                node.layerDepth = Float((piece.r[0] + piece.r[1]) / 2)
                 let c = all / n
                 var dir = c - primalCenter
                 if simd_length(dir) < 1e-4 { dir = SIMD3<Float>(0, 0, side) }
