@@ -1,27 +1,46 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+enum MoreRoute: String, Hashable {
+    case quiz, quizRun, sheets, yield, tools, settings
+}
+
 struct MoreView: View {
+    @State private var path = NavigationPath()
+
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section("Practice") {
-                    NavigationLink { QuizHomeView() } label: { Label("Quiz", systemImage: "questionmark.circle") }
+                    NavigationLink(value: MoreRoute.quiz) { Label("Quiz", systemImage: "questionmark.circle") }
                 }
                 Section("Planning") {
-                    NavigationLink { CutSheetListView() } label: { Label("Cut sheets", systemImage: "doc.text") }
-                    NavigationLink { YieldCalculatorView() } label: { Label("Yield calculator", systemImage: "scalemass") }
+                    NavigationLink(value: MoreRoute.sheets) { Label("Cut sheets", systemImage: "doc.text") }
+                    NavigationLink(value: MoreRoute.yield) { Label("Yield calculator", systemImage: "scalemass") }
                 }
                 Section("Reference") {
-                    NavigationLink { ToolsGuideView() } label: { Label("Knives & tools", systemImage: "wrench.and.screwdriver") }
+                    NavigationLink(value: MoreRoute.tools) { Label("Knives & tools", systemImage: "wrench.and.screwdriver") }
                 }
                 Section {
-                    NavigationLink { SettingsView() } label: { Label("Settings & backup", systemImage: "gearshape") }
+                    NavigationLink(value: MoreRoute.settings) { Label("Settings & backup", systemImage: "gearshape") }
                 }
             }
             .navigationTitle("More")
+            .navigationDestination(for: MoreRoute.self) { r in
+                switch r {
+                case .quiz: QuizHomeView()
+                case .quizRun: QuizView(animalId: nil, count: 10)
+                case .sheets: CutSheetListView()
+                case .yield: YieldCalculatorView()
+                case .tools: ToolsGuideView()
+                case .settings: SettingsView()
+                }
+            }
             .navigationDestination(for: PartRoute.self) { PartDetailView(route: $0) }
             .navigationDestination(for: Animal.self) { AnimalViewerView(animal: $0) }
+            .onAppear {
+                if path.isEmpty, let r = LaunchArgs.value("-more").flatMap(MoreRoute.init(rawValue:)) { path.append(r) }
+            }
         }
     }
 }
@@ -236,7 +255,10 @@ struct YieldCalculatorView: View {
             }
         }
         .navigationTitle("Yield calculator")
-        .onAppear(perform: resetRanges)
+        .onAppear {
+            resetRanges()
+            if weightText.isEmpty, let w = LaunchArgs.value("-weight") { weightText = w }
+        }
         .onChange(of: animalId) { _ in resetRanges() }
     }
 

@@ -151,7 +151,19 @@ struct AnimalSceneView: UIViewRepresentable {
                 dist = max(ext.y * 1.45 / (2 * half), span * 1.15 / (2 * half * aspect))
             }
             let look = target
-            let dir = simd_normalize(SIMD3<Float>(0.42, 0.30, 0.86))
+            // Face the selected cut if there is one (e.g. look from behind for rear cuts).
+            var side: Float = 1
+            if let sel = lastState?.selected {
+                let xs = b.parts.filter { $0.partId == sel }.flatMap { p in
+                    p.geometryNodes.map { g -> Float in
+                        let (lo, hi) = g.boundingBox
+                        let c = g.simdWorldTransform * SIMD4<Float>((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, (lo.z + hi.z) / 2, 1)
+                        return c.x
+                    }
+                }
+                if !xs.isEmpty, xs.reduce(0, +) / Float(xs.count) < look.x - ext.x * 0.12 { side = -1 }
+            }
+            let dir = simd_normalize(SIMD3<Float>(0.42 * side, 0.30, 0.86))
             let pos = look + dir * dist
             let apply = {
                 self.cameraNode.simdPosition = pos
@@ -191,7 +203,7 @@ struct AnimalSceneView: UIViewRepresentable {
 
                 var color = node.baseColor
                 if hasFocus && !isSel && !isHi {
-                    color = color.mixed(with: UIColor(white: 0.62, alpha: 1), amount: 0.7)
+                    color = color.mixed(with: UIColor(white: 0.66, alpha: 1), amount: 0.82)
                 }
                 var emission = UIColor.black
                 if isFlash {
@@ -217,7 +229,7 @@ struct AnimalSceneView: UIViewRepresentable {
                     offset = node.explodeDir * 2.4
                     opacity = 0
                 } else if let pid, st.removedNow.contains(pid) {
-                    offset = node.explodeDir * 0.9
+                    offset = node.explodeDir * 0.5
                 }
                 node.simdPosition = node.basePos + offset
                 node.opacity = opacity

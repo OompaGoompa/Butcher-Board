@@ -49,6 +49,12 @@ jobs:
           shot 10-cuts -tab 1
           shot 11-safety -tab 3
           shot 12-more -tab 4
+          shot 13-quiz -tab 4 -more quizRun
+          shot 14-yield -tab 4 -more yield -weight 1200
+          shot 15-tools -tab 4 -more tools
+          shot 16-deer-uk-xray -standard UK -openAnimal deer -xray -bones
+          shot 17-chicken-detail -standard CA -openAnimal chicken -openPart breast
+          shot 18-sheets -tab 4 -more sheets
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-screenshots branch
         run: |
