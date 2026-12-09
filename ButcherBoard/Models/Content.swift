@@ -21,6 +21,25 @@ enum CutStandard: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+enum ModelLook: String, CaseIterable, Identifiable {
+    case real, live, chart
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .real: return "Real meat"
+        case .live: return "Live animal"
+        case .chart: return "Chart colours"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .real: return "fork.knife"
+        case .live: return "hare"
+        case .chart: return "paintpalette"
+        }
+    }
+}
+
 enum TempUnit: String, CaseIterable, Identifiable {
     case celsius, fahrenheit
     var id: String { rawValue }
@@ -186,6 +205,7 @@ struct Piece: Codable, Hashable {
     let r: [Double]
     let sliceT: Double?
     let how: String?
+    let tex: String?
 
     var name: String { cut ?? label ?? "" }
     var kindValue: String { kind ?? "meat" }
@@ -215,6 +235,15 @@ struct Part: Codable, Identifiable, Hashable {
         return seen
     }
 
+    /// Piece names to highlight for a retail cut or piece name.
+    func pieceSet(for name: String) -> Set<String> {
+        if let r = retail.first(where: { $0.name == name }), let made = r.made { return Set(made) }
+        return [name]
+    }
+
+    /// Retail cuts that are made from several pieces rather than being one piece.
+    var compositeCuts: [RetailCut] { retail.filter { $0.made != nil } }
+
     func pieceInfo(_ name: String) -> (piece: Piece, retail: RetailCut?)? {
         guard let p = (pieces ?? []).first(where: { $0.name == name && $0.how != nil })
                 ?? (pieces ?? []).first(where: { $0.name == name }) else { return nil }
@@ -233,6 +262,8 @@ struct RetailCut: Codable, Hashable, Identifiable {
     let aka: [String]
     let method: String?
     let note: String?
+    /// For cuts made from several pieces (e.g. a T-bone), the pieces it's made from.
+    let made: [String]?
     var id: String { name }
 }
 

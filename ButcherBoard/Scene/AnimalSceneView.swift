@@ -18,9 +18,10 @@ struct SceneState: Equatable {
     var resetToken = 0
     /// Primal currently broken down into retail cuts.
     var breakPart: String? = nil
-    /// Retail cut (piece name) highlighted inside the broken-down primal.
-    var selectedCut: String? = nil
+    /// Pieces highlighted inside the broken-down primal.
+    var selectedCuts: Set<String> = []
     var flashCut: String? = nil
+    var look: ModelLook = .real
 }
 
 final class FitSCNView: SCNView {
@@ -261,6 +262,7 @@ struct AnimalSceneView: UIViewRepresentable {
             let hasFocus = st.selected != nil || !st.highlighted.isEmpty
             for node in b.parts {
                 let pid = node.partId
+                let carcassHidden = st.look == .real && node.role == .shape && !Painter.visibleInCarcass(node, animalId: animalId)
 
                 if let bp = st.breakPart {
                     // Breakdown into retail cuts: hide this primal, ghost the rest
@@ -268,32 +270,24 @@ struct AnimalSceneView: UIViewRepresentable {
                         node.isHidden = true
                         continue
                     }
-                    node.isHidden = node.isInternalPart
-                    let ghost = node.baseColor.mixed(with: UIColor(white: 0.7, alpha: 1), amount: 0.85)
-                    setColor(node, ghost, emission: .black, transparency: 0.18)
+                    node.isHidden = node.isInternalPart || carcassHidden
+                    Painter.paint(node, look: st.look, animalId: animalId, style: PaintStyle(dim: true, transparency: 0.18))
                     node.simdPosition = node.basePos
                     node.opacity = 0.18
                     continue
                 }
 
-                node.isHidden = node.isInternalPart && !st.xray
+                node.isHidden = (node.isInternalPart && !st.xray) || carcassHidden
                 let isSel = pid != nil && pid == st.selected
                 let isHi = pid.map { st.highlighted.contains($0) || st.removedNow.contains($0) } ?? false
                 let isFlash = pid != nil && pid == st.flash
 
-                var color = node.baseColor
-                if hasFocus && !isSel && !isHi {
-                    color = color.mixed(with: UIColor(white: 0.66, alpha: 1), amount: 0.82)
-                }
-                var emission = UIColor.black
-                if isFlash {
-                    color = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C")
-                    emission = color.scaled(0.5)
-                } else if isSel || isHi {
-                    emission = node.baseColor.scaled(0.35)
-                }
-                let seeThrough = st.xray && !node.isInternalPart
-                setColor(node, color, emission: emission, transparency: seeThrough ? 0.16 : 1)
+                var style = PaintStyle()
+                style.dim = hasFocus && !isSel && !isHi
+                style.highlight = isSel || isHi
+                if isFlash { style.flash = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C") }
+                style.transparency = (st.xray && !node.isInternalPart) ? 0.16 : 1
+                Painter.paint(node, look: st.look, animalId: animalId, style: style)
 
                 var offset = node.explodeDir * Float(st.explode) * 0.35
                 var opacity: CGFloat = 1
@@ -314,19 +308,14 @@ struct AnimalSceneView: UIViewRepresentable {
                 for n in nodes {
                     n.isHidden = !active
                     guard active else { continue }
-                    let isSel = st.selectedCut == n.pieceName
-                    let isFlash = st.flashCut == n.pieceName
-                    var color = n.baseColor
-                    var emission = UIColor.black
-                    if isFlash {
-                        color = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C")
-                        emission = color.scaled(0.5)
-                    } else if st.selectedCut != nil && !isSel {
-                        color = color.mixed(with: UIColor(white: 0.7, alpha: 1), amount: 0.75)
-                    } else if isSel {
-                        emission = n.baseColor.scaled(0.35)
+                    let isSel = st.selectedCuts.contains(n.pieceName)
+                    var style = PaintStyle()
+                    style.highlight = isSel
+                    style.dim = !st.selectedCuts.isEmpty && !isSel
+                    if st.flashCut == n.pieceName {
+                        style.flash = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C")
                     }
-                    setColor(n, color, emission: emission, transparency: 1)
+                    Painter.paint(n, look: st.look, animalId: animalId, style: style)
                     let e = Float(st.explode)
                     let spread = n.explodeDir * scale * (0.012 + e * 0.1)
                     let peel = n.layerDir * scale * e * 0.14 * n.layerDepth
@@ -339,18 +328,6 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             SCNTransaction.commit()
             lastState = st
-        }
-
-        private func setColor(_ node: PartNode, _ color: UIColor, emission: UIColor, transparency: CGFloat) {
-            for g in node.geometryNodes {
-                guard let mats = g.geometry?.materials else { continue }
-                for (i, m) in mats.enumerated() {
-                    m.diffuse.contents = i == 0 ? color : SceneBuilder.cutFaceColor(color)
-                    m.emission.contents = emission
-                    m.transparency = transparency < 1 ? (i == 0 ? transparency : transparency * 0.4) : 1
-                    m.writesToDepthBuffer = transparency >= 1
-                }
-            }
         }
 
         // MARK: Taps

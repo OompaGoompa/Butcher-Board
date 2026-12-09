@@ -44,7 +44,10 @@ struct AnimalViewerView: View {
         st.flashCut = flashCut
         st.flashGood = flashGood
         st.breakPart = breakPart
-        st.selectedCut = selectedCut
+        st.look = settings.look
+        if let c = selectedCut, let bp = breakPart, let part = map.part(bp) {
+            st.selectedCuts = part.pieceSet(for: c)
+        }
         if let i = breakdownIndex, i < map.breakdown.count {
             var past = Set<String>()
             for k in 0..<i { past.formUnion(map.breakdown[k].remove) }
@@ -53,7 +56,7 @@ struct AnimalViewerView: View {
             st.highlighted = Set(map.breakdown[i].highlight)
         }
         if let q = quiz, let t = q.revealTarget {
-            if q.byCut { st.selectedCut = t } else { st.highlighted = [t] }
+            if q.byCut { st.selectedCuts = [t] } else { st.highlighted = [t] }
         }
         return st
     }
@@ -113,6 +116,7 @@ struct AnimalViewerView: View {
         }
         .onAppear {
             if startQuiz && quiz == nil { beginQuiz() }
+            if let l = LaunchArgs.value("-look").flatMap(ModelLook.init(rawValue:)) { settings.look = l }
             if let pid = LaunchArgs.value("-selectPart") { selected = pid }
             if LaunchArgs.has("-xray") { xray = true }
             if LaunchArgs.has("-bones") { bones = true }
@@ -133,6 +137,19 @@ struct AnimalViewerView: View {
     private var controls: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                Menu {
+                    Picker("Look", selection: $settings.look) {
+                        ForEach(ModelLook.allCases) { Label($0.label, systemImage: $0.icon).tag($0) }
+                    }
+                } label: {
+                    Label(settings.look.label, systemImage: settings.look.icon)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(Color(.systemBackground).opacity(0.85), in: Capsule())
+                        .overlay(Capsule().stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
+                }
+                .buttonStyle(.plain)
                 if breakPart == nil {
                     PillToggle(title: "X-ray", icon: "eye", isOn: xray) { xray.toggle() }
                     PillToggle(title: "Bones", icon: "figure.stand", isOn: bones) { bones.toggle() }
@@ -262,14 +279,19 @@ struct AnimalViewerView: View {
                 Spacer()
                 Button("Done") { exitRetail() }.font(.caption.weight(.semibold))
             }
-            if let cut = selectedCut, let i = names.firstIndex(of: cut) {
+            if let cut = selectedCut {
                 RetailCutSummary(animal: animal, map: map, part: part, name: cut, standard: settings.standard)
                 HStack {
-                    Button { selectedCut = names[(i - 1 + names.count) % names.count] } label: { Image(systemName: "chevron.left") }
-                    Text("\(i + 1) of \(names.count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                    Button { selectedCut = names[(i + 1) % names.count] } label: { Image(systemName: "chevron.right") }
+                    if let i = names.firstIndex(of: cut) {
+                        Button { selectedCut = names[(i - 1 + names.count) % names.count] } label: { Image(systemName: "chevron.left") }
+                        Text("\(i + 1) of \(names.count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        Button { selectedCut = names[(i + 1) % names.count] } label: { Image(systemName: "chevron.right") }
+                    } else {
+                        Button { selectedCut = nil } label: { Label("All pieces", systemImage: "chevron.left") }
+                            .font(.subheadline)
+                    }
                     Spacer()
-                    let isRetail = part.pieces?.first(where: { $0.name == cut })?.isRetail ?? false
+                    let isRetail = map.parts.contains { $0.retail.contains { $0.name == cut } }
                     if isRetail {
                         let n = media.items(animal: animal.id, map: map.id, part: part.id).filter { $0.retailCut == cut }.count
                         Button {
@@ -297,6 +319,24 @@ struct AnimalViewerView: View {
                                 .background(Color(.systemBackground).opacity(0.8), in: Capsule())
                             }
                             .buttonStyle(.plain)
+                        }
+                    }
+                }
+                if !part.compositeCuts.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            Text("Also:").font(.caption).foregroundStyle(.secondary)
+                            ForEach(part.compositeCuts) { r in
+                                Button { selectedCut = r.name } label: {
+                                    Label(r.name, systemImage: "square.stack.3d.up")
+                                        .font(.caption.weight(.medium))
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 6)
+                                        .background(Theme.accent.opacity(0.12), in: Capsule())
+                                        .foregroundStyle(Theme.accent)
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
                     }
                 }
@@ -561,12 +601,17 @@ struct RetailCutSummary: View {
                 Text("Also: " + r.aka.joined(separator: " • ")).font(.caption).foregroundStyle(.secondary)
                     .lineLimit(compact ? 2 : nil)
             }
-            if let how = info?.piece.how {
+            if let made = retail?.made {
+                Label("Made from: " + made.joined(separator: " + "), systemImage: "square.stack.3d.up")
+                    .font(.caption).foregroundStyle(Theme.accent)
+                    .lineLimit(compact ? 2 : nil)
+            }
+            if let how = info?.piece.how, retail?.made == nil {
                 Label(how, systemImage: "scissors").font(.footnote).lineLimit(compact ? 3 : nil)
             } else if let note = retail?.note, !note.isEmpty {
                 Text(note).font(.footnote).lineLimit(compact ? 3 : nil)
             }
-            if let p = info?.piece, let st = p.sliceT {
+            if retail?.made == nil, let p = info?.piece, let st = p.sliceT {
                 let slices = sliceCount(p, st)
                 if slices > 1 {
                     Text("Shown as \(slices) \(p.loft == "torso" ? "steaks/chops" : "slices") per side")

@@ -1,0 +1,207 @@
+import SceneKit
+import UIKit
+
+/// Loads the tileable textures bundled in Resources/Textures.
+enum TextureLibrary {
+    private static var cache: [String: UIImage] = [:]
+
+    static func image(_ name: String) -> UIImage? {
+        if let c = cache[name] { return c }
+        guard let path = Bundle.main.path(forResource: name, ofType: "jpg"),
+              let img = UIImage(contentsOfFile: path) else { return nil }
+        cache[name] = img
+        return img
+    }
+
+    static func species(_ animalId: String) -> String {
+        animalId == "deer" ? "venison" : animalId
+    }
+
+    /// Meat texture for a species and grade ("hi", "med", "lean", "belly", "white", "dark").
+    static func meat(_ animalId: String, _ level: String?) -> UIImage? {
+        let sp = species(animalId)
+        if level == "belly", let b = image("pork_belly") { return b }
+        let order: [String]
+        switch level ?? "med" {
+        case "hi": order = ["hi", "med", "lean", "dark", "white"]
+        case "lean": order = ["lean", "med", "dark", "white"]
+        case "white": order = ["white", "dark"]
+        case "dark": order = ["dark", "white"]
+        default: order = ["med", "lean", "dark", "white"]
+        }
+        for o in order {
+            if let img = image("\(sp)_meat_\(o)") { return img }
+        }
+        return nil
+    }
+
+    /// What the outside of a dressed carcass looks like.
+    static func carcassOuter(_ animalId: String) -> UIImage? {
+        switch animalId {
+        case "pork": return image("pork_rind")
+        case "chicken": return image("chicken_skin")
+        case "deer": return image("silverskin")
+        case "lamb": return image("fat_white")
+        default: return image("fat_beef")
+        }
+    }
+
+    static func fat(_ animalId: String) -> UIImage? {
+        switch animalId {
+        case "chicken": return image("chicken_skin")
+        case "beef": return image("fat_beef")
+        default: return image("fat_white")
+        }
+    }
+
+    static func hide(_ animalId: String) -> UIImage? { image("hide_\(animalId)") }
+    static var bone: UIImage? { image("bone") }
+}
+
+/// How a node should be drawn this frame.
+struct PaintStyle {
+    var highlight = false
+    var dim = false
+    var flash: UIColor? = nil
+    var transparency: CGFloat = 1
+}
+
+enum NodeRole {
+    case region, shape, piece
+}
+
+enum Painter {
+    static let accentGlow = UIColor(red: 0.55, green: 0.3, blue: 0.05, alpha: 1)
+
+    /// Whether a shape is drawn at all in the realistic carcass look (heads, hooves etc. are removed at slaughter).
+    static func visibleInCarcass(_ node: PartNode, animalId: String) -> Bool {
+        switch node.slot {
+        case "eye", "horn", "antler", "comb", "hoof", "beak": return false
+        case "nose": return animalId == "pork"
+        case "head": return animalId == "pork" && node.partId != nil
+        default: return node.partId != nil
+        }
+    }
+
+    static func decorColor(_ slot: String, animalId: String) -> UIColor? {
+        switch slot {
+        case "eye": return UIColor(hex: "#16110E")
+        case "nose": return animalId == "pork" ? UIColor(hex: "#D9928A") : UIColor(hex: "#3A2A28")
+        case "beak", "foot": return UIColor(hex: "#E2B34A")
+        case "comb": return UIColor(hex: "#CF2F2A")
+        case "hoof": return UIColor(hex: "#2F2620")
+        case "horn", "antler": return UIColor(hex: "#E2D3B0")
+        default: return nil
+        }
+    }
+
+    static func paint(_ node: PartNode, look: ModelLook, animalId: String, style: PaintStyle) {
+        for g in node.geometryNodes {
+            guard let mats = g.geometry?.materials else { continue }
+            let primitive = g.geometry.map { type(of: $0) != SCNGeometry.self } ?? false
+            for (i, m) in mats.enumerated() {
+                configure(m, element: i, node: node, look: look, animalId: animalId, primitive: primitive)
+                // emphasis
+                m.multiply.contents = style.dim ? UIColor(white: look == .chart ? 1 : 0.5, alpha: 1) : UIColor.white
+                if let f = style.flash {
+                    m.emission.contents = f.scaled(0.55)
+                } else if style.highlight {
+                    m.emission.contents = look == .chart ? node.baseColor.scaled(0.35) : accentGlow
+                } else {
+                    m.emission.contents = UIColor.black
+                }
+                m.transparency = style.transparency < 1 ? (i == 0 ? style.transparency : style.transparency * 0.4) : 1
+                m.writesToDepthBuffer = style.transparency >= 1
+            }
+            // dimming for chart look is done by colour mixing
+            if look == .chart && style.dim && style.flash == nil {
+                for (i, m) in mats.enumerated() {
+                    let c = node.baseColor.mixed(with: UIColor(white: 0.68, alpha: 1), amount: 0.8)
+                    m.diffuse.contents = i == 0 ? c : SceneBuilder.cutFaceColor(c)
+                }
+            }
+            if let f = style.flash, look == .chart {
+                for m in mats { m.diffuse.contents = f }
+            }
+        }
+    }
+
+    private static func setTexture(_ m: SCNMaterial, _ img: UIImage?, scale: Float, fallback: UIColor) {
+        if let img {
+            m.diffuse.contents = img
+            m.diffuse.wrapS = .repeat
+            m.diffuse.wrapT = .repeat
+            m.diffuse.contentsTransform = SCNMatrix4MakeScale(scale, scale, 1)
+            m.diffuse.mipFilter = .linear
+        } else {
+            m.diffuse.contents = fallback
+            m.diffuse.contentsTransform = SCNMatrix4Identity
+        }
+    }
+
+    private static func configure(_ m: SCNMaterial, element i: Int, node: PartNode, look: ModelLook,
+                                  animalId: String, primitive: Bool) {
+        m.lightingModel = .blinn
+        m.isDoubleSided = true
+        // primitives (spheres/cones) have 0..1 UVs; generated meshes use metres
+        let meatScale: Float = primitive ? 2 : 5
+        let skinScale: Float = primitive ? 3 : 6
+
+        if look == .chart {
+            m.diffuse.contents = i == 0 ? node.baseColor : SceneBuilder.cutFaceColor(node.baseColor)
+            m.diffuse.contentsTransform = SCNMatrix4Identity
+            m.specular.contents = UIColor(white: i == 0 ? 0.25 : 0.1, alpha: 1)
+            m.shininess = 0.25
+            return
+        }
+
+        if node.role == .shape, let decor = decorColor(node.slot, animalId: animalId) {
+            m.diffuse.contents = decor
+            m.diffuse.contentsTransform = SCNMatrix4Identity
+            m.specular.contents = UIColor(white: node.slot == "eye" ? 0.8 : 0.2, alpha: 1)
+            m.shininess = node.slot == "eye" ? 0.9 : 0.3
+            return
+        }
+
+        // wet meat sheen
+        m.specular.contents = UIColor(white: 0.32, alpha: 1)
+        m.shininess = 0.45
+
+        switch node.role {
+        case .piece:
+            switch node.kind {
+            case "bone":
+                setTexture(m, TextureLibrary.bone, scale: meatScale, fallback: Palette.bone)
+                m.specular.contents = UIColor(white: 0.15, alpha: 1)
+            case "fat":
+                setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat)
+            default:
+                if i == 0 && node.outerIsSurface {
+                    setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat)
+                } else {
+                    setTexture(m, TextureLibrary.meat(animalId, node.texLevel), scale: meatScale, fallback: Palette.core)
+                }
+            }
+        case .region:
+            if node.isInternalPart {
+                setTexture(m, TextureLibrary.meat(animalId, "lean"), scale: meatScale, fallback: Palette.core)
+            } else if i == 0 && node.outerIsSurface {
+                if look == .live {
+                    setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
+                    m.specular.contents = UIColor(white: 0.08, alpha: 1)
+                } else {
+                    setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat)
+                }
+            } else {
+                setTexture(m, TextureLibrary.meat(animalId, i == 0 ? node.texLevel : "med"), scale: meatScale, fallback: Palette.core)
+            }
+        case .shape:
+            if look == .live {
+                setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
+                m.specular.contents = UIColor(white: 0.08, alpha: 1)
+            } else {
+                setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat)
+            }
+        }
+    }
+}

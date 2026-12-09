@@ -39,9 +39,10 @@ private struct PartDetailContent: View {
 
     private var sceneState: SceneState {
         var st = SceneState(animalId: animal.id, mapId: map.id)
+        st.look = settings.look
         if part.hasPieces && showPieces {
             st.breakPart = part.id
-            st.selectedCut = selectedCut
+            if let c = selectedCut { st.selectedCuts = part.pieceSet(for: c) }
             st.explode = 0.4
         } else {
             st.selected = part.id
@@ -189,7 +190,7 @@ private struct PartDetailContent: View {
                         Text(n).font(.caption)
                     }
                     HStack(spacing: 12) {
-                        if part.pieceNames.contains(r.name) {
+                        if part.pieceNames.contains(r.name) || r.made != nil {
                             Button {
                                 showPieces = true
                                 selectedCut = r.name

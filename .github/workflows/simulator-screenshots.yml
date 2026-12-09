@@ -35,24 +35,25 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
-          shot 01-home
-          shot 02-beef -openAnimal beef -selectPart rib
-          shot 03-beef-rib-retail -openAnimal beef -retail rib
-          shot 04-beef-rib-eye -openAnimal beef -retail rib -cut "Rib eye steak"
-          shot 05-beef-chuck-retail -openAnimal beef -retail chuck -cut "Flat iron steak"
-          shot 06-beef-hip-retail -openAnimal beef -retail hip
-          shot 07-beef-loin-retail -openAnimal beef -retail loin -cut "Strip loin steak"
-          shot 08-beef-uk-sirloin -standard UK -openAnimal beef -retail sirloin
-          shot 09-pork-belly -standard CA -openAnimal pork -retail belly
-          shot 10-pork-xray -openAnimal pork -xray -bones
-          shot 11-lamb-rack -openAnimal lamb -retail rack -cut "Rib chops"
-          shot 12-deer-backstrap -openAnimal deer -retail backstrap
-          shot 13-chicken-breast -openAnimal chicken -retail breast
-          shot 14-beef-tenderloin -openAnimal beef -retail tenderloin
-          shot 15-detail-chuck -openAnimal beef -openPart chuck
-          shot 16-detail-hip -openAnimal beef -openPart hip
-          shot 17-beef-explode -openAnimal beef -explode
-          shot 18-deer-whole -openAnimal deer
+          shot 01-home -look real
+          shot 02-beef-real -look real -openAnimal beef -selectPart rib
+          shot 03-beef-live -look live -openAnimal beef
+          shot 04-beef-chart -look chart -openAnimal beef -selectPart rib
+          shot 05-rib-eye -look real -openAnimal beef -retail rib -cut "Rib eye steak"
+          shot 06-tbone -look real -openAnimal beef -retail loin -cut "T-bone steak"
+          shot 07-chuck -look real -openAnimal beef -retail chuck
+          shot 08-heel -look real -openAnimal beef -retail hip -cut "Heel of round"
+          shot 09-pork-live -look live -openAnimal pork
+          shot 10-pork-belly -look real -openAnimal pork -retail belly
+          shot 11-lamb-live -look live -openAnimal lamb
+          shot 12-lamb-rack -look real -openAnimal lamb -retail rack -cut "Frenched rack of lamb"
+          shot 13-deer-live -look live -openAnimal deer
+          shot 14-deer-backstrap -look real -openAnimal deer -retail backstrap
+          shot 15-chicken-live -look live -openAnimal chicken
+          shot 16-chicken-real -look real -openAnimal chicken
+          shot 17-chicken-breast -look real -openAnimal chicken -retail breast
+          shot 18-detail-chuck -look real -openAnimal beef -openPart chuck
+          shot 19-beef-explode -look real -openAnimal beef -explode
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-screenshots branch
         run: |

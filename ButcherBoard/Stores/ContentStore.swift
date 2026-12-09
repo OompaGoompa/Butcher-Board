@@ -127,6 +127,9 @@ final class AppSettings: ObservableObject {
     @Published var quizBest: Int {
         didSet { defaults.set(quizBest, forKey: "quizBest") }
     }
+    @Published var look: ModelLook {
+        didSet { defaults.set(look.rawValue, forKey: "look") }
+    }
 
     init() {
         let d = UserDefaults.standard
@@ -134,5 +137,6 @@ final class AppSettings: ObservableObject {
         tempUnit = TempUnit(rawValue: d.string(forKey: "tempUnit") ?? "") ?? .celsius
         weightUnit = WeightUnit(rawValue: d.string(forKey: "weightUnit") ?? "") ?? .lb
         quizBest = d.integer(forKey: "quizBest")
+        look = ModelLook(rawValue: d.string(forKey: "look") ?? "") ?? .real
     }
 }

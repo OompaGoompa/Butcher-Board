@@ -337,6 +337,9 @@ struct SettingsView: View {
                 Picker("Cut names", selection: $settings.standard) {
                     ForEach(CutStandard.allCases) { Text("\($0.flag) \($0.label)").tag($0) }
                 }
+                Picker("3D look", selection: $settings.look) {
+                    ForEach(ModelLook.allCases) { Text($0.label).tag($0) }
+                }
                 Picker("Temperature", selection: $settings.tempUnit) {
                     ForEach(TempUnit.allCases) { Text($0.symbol).tag($0) }
                 }

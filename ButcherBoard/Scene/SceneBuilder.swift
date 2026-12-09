@@ -10,6 +10,11 @@ class PartNode: SCNNode {
     var basePos = SIMD3<Float>(0, 0, 0)
     var isInternalPart = false
     var baseColor: UIColor = .gray
+    var role: NodeRole = .region
+    var kind = "meat"
+    /// The first material element is the animal's outside surface (fat cap / rind / hide).
+    var outerIsSurface = true
+    var texLevel: String?
 
     /// All nodes (self + descendants) that carry geometry.
     var geometryNodes: [SCNNode] {
@@ -23,7 +28,6 @@ class PartNode: SCNNode {
 /// A retail cut (or bone / fat / trim) inside a primal, shown when the primal is broken down.
 final class PieceNode: PartNode {
     var pieceName = ""
-    var kind = "meat"
     /// Outward direction from the loft's centre line, and how far out the piece sits (0 = centre, 1 = surface).
     var layerDir = SIMD3<Float>(0, 1, 0)
     var layerDepth: Float = 0.5
@@ -120,6 +124,7 @@ extension UIColor {
 struct MeshAccumulator {
     var verts: [SCNVector3] = []
     var norms: [SCNVector3] = []
+    var uvs: [CGPoint] = []
     var outer: [UInt32] = []
     var cut: [UInt32] = []
     var sum = SIMD3<Float>(0, 0, 0)
@@ -128,6 +133,17 @@ struct MeshAccumulator {
     mutating func add(_ p: SIMD3<Float>, _ n: SIMD3<Float>) -> UInt32 {
         verts.append(SCNVector3(p.x, p.y, p.z))
         norms.append(SCNVector3(n.x, n.y, n.z))
+        // box (tri-planar) projection in metres, picked by the dominant normal axis
+        let ax = abs(n.x), ay = abs(n.y), az = abs(n.z)
+        let uv: CGPoint
+        if ax >= ay && ax >= az {
+            uv = CGPoint(x: CGFloat(p.z), y: CGFloat(p.y))
+        } else if ay >= az {
+            uv = CGPoint(x: CGFloat(p.x), y: CGFloat(p.z))
+        } else {
+            uv = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
+        }
+        uvs.append(uv)
         return UInt32(verts.count - 1)
     }
 
@@ -139,7 +155,8 @@ struct MeshAccumulator {
         if !outer.isEmpty { elements.append(SCNGeometryElement(indices: outer, primitiveType: .triangles)) }
         if !cut.isEmpty { elements.append(SCNGeometryElement(indices: cut, primitiveType: .triangles)) }
         guard !elements.isEmpty else { return nil }
-        return SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms)],
+        return SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms),
+                                     SCNGeometrySource(textureCoordinates: uvs)],
                            elements: elements)
     }
 }
@@ -261,6 +278,9 @@ enum SceneBuilder {
                 node.partId = region.part
                 node.slot = region.loft
                 node.isInternalPart = internalLoft
+                node.role = .region
+                node.outerIsSurface = region.r1 >= 0.999 && !internalLoft
+                node.texLevel = map.part(region.part)?.pieces?.first(where: { $0.loft == region.loft })?.tex ?? "med"
                 node.baseColor = colors[region.part] ?? Palette.unmapped
                 let c = acc.centroid
                 var dir = c - center
@@ -281,6 +301,7 @@ enum SceneBuilder {
             for side in sides {
                 let node = PartNode()
                 node.slot = shape.slot
+                node.role = .shape
                 node.isInternalPart = shape.isInternal ?? false
                 let pid = map.slots[shape.slot]
                 node.partId = pid
@@ -416,6 +437,9 @@ enum SceneBuilder {
                 node.pieceName = piece.name
                 node.kind = piece.kindValue
                 node.slot = "piece"
+                node.role = .piece
+                node.texLevel = piece.tex
+                node.outerIsSurface = piece.r[1] >= 0.999 && !((s as? LimbSurface)?.isInternal ?? false)
                 node.baseColor = Palette.pieceColor(kind: piece.kindValue, index: colorIndex[piece.name] ?? 0)
                 let raw = piece.polys.map(Poly2.from)
                 let inset = 0.0028
