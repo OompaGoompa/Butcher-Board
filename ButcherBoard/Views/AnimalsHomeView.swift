@@ -4,9 +4,10 @@ struct AnimalsHomeView: View {
     @EnvironmentObject var content: ContentStore
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var media: MediaStore
+    @State private var path = NavigationPath()
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Pick an animal to explore its cuts in 3D. Drag to spin, pinch to zoom, tap a section to learn about it.")
@@ -36,6 +37,14 @@ struct AnimalsHomeView: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { StandardMenu() } }
             .navigationDestination(for: Animal.self) { a in AnimalViewerView(animal: a) }
             .navigationDestination(for: PartRoute.self) { r in PartDetailView(route: r) }
+            .onAppear {
+                guard path.isEmpty, let id = LaunchArgs.value("-openAnimal"), let a = content.animal(id) else { return }
+                if let pid = LaunchArgs.value("-openPart") {
+                    path.append(PartRoute(animalId: a.id, mapId: a.map(for: settings.standard).id, partId: pid))
+                } else {
+                    path.append(a)
+                }
+            }
         }
     }
 }

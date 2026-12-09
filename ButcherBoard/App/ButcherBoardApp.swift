@@ -19,6 +19,16 @@ struct ButcherBoardApp: App {
     }
 }
 
+/// Launch arguments used for automated screenshots, e.g. `-openAnimal beef -selectPart rib -xray`.
+enum LaunchArgs {
+    static let args = ProcessInfo.processInfo.arguments
+    static func value(_ key: String) -> String? {
+        guard let i = args.firstIndex(of: key), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+    static func has(_ key: String) -> Bool { args.contains(key) }
+}
+
 enum Theme {
     static let accent = Color(red: 0.70, green: 0.18, blue: 0.20)
     static let card = Color(.secondarySystemBackground)
@@ -26,19 +36,29 @@ enum Theme {
 
 struct RootView: View {
     @EnvironmentObject var content: ContentStore
+    @EnvironmentObject var settings: AppSettings
+    @State private var tab = Int(LaunchArgs.value("-tab") ?? "") ?? 0
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             AnimalsHomeView()
                 .tabItem { Label("Animals", systemImage: "cube.transparent") }
+                .tag(0)
             LibraryView()
                 .tabItem { Label("Cuts", systemImage: "list.bullet.rectangle") }
+                .tag(1)
             MediaLibraryView()
                 .tabItem { Label("My Media", systemImage: "photo.on.rectangle") }
+                .tag(2)
             SafetyView()
                 .tabItem { Label("Safety", systemImage: "checkmark.shield") }
+                .tag(3)
             MoreView()
                 .tabItem { Label("More", systemImage: "ellipsis.circle") }
+                .tag(4)
+        }
+        .onAppear {
+            if let s = LaunchArgs.value("-standard"), let std = CutStandard(rawValue: s) { settings.standard = std }
         }
         .overlay(alignment: .top) {
             if !content.loadErrors.isEmpty {

@@ -96,6 +96,12 @@ struct AnimalViewerView: View {
         }
         .onAppear {
             if startQuiz && quiz == nil { beginQuiz() }
+            if let pid = LaunchArgs.value("-selectPart") { selected = pid }
+            if LaunchArgs.has("-xray") { xray = true }
+            if LaunchArgs.has("-bones") { bones = true }
+            if LaunchArgs.has("-fat") { fat = true }
+            if LaunchArgs.has("-explode") { showExplode = true; explode = 0.7 }
+            if let b = LaunchArgs.value("-breakdown"), let i = Int(b) { breakdownIndex = i }
         }
         .animation(.easeInOut(duration: 0.2), value: toast)
         .animation(.easeInOut(duration: 0.2), value: showExplode)

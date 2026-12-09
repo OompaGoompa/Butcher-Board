@@ -1,0 +1,53 @@
+name: Simulator screenshots
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ButcherBoard.xcodeproj -scheme ButcherBoard -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Debug-iphonesimulator/ButcherBoard.app
+      - name: Boot simulator and capture
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16 Pro') or x['name'].startswith('iPhone 16')))")
+          echo "Device $DEVICE"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/ButcherBoard.app
+          mkdir -p shots
+          shot () {
+            name=$1; shift
+            xcrun simctl terminate "$DEVICE" com.oompagoompa.butcherboard 2>/dev/null || true
+            xcrun simctl launch "$DEVICE" com.oompagoompa.butcherboard "$@"
+            sleep 9
+            xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
+          }
+          shot 01-home
+          shot 02-beef-rib -openAnimal beef -selectPart rib
+          shot 03-beef-xray-bones -openAnimal beef -xray -bones -selectPart tenderloin
+          shot 04-beef-uk -standard UK -openAnimal beef -explode
+          shot 05-pork-breakdown -standard CA -openAnimal pork -breakdown 3
+          shot 06-lamb -openAnimal lamb -fat
+          shot 07-deer -openAnimal deer -selectPart backstrap
+          shot 08-chicken -openAnimal chicken -selectPart thigh
+          shot 09-part-detail -openAnimal beef -openPart hip
+          shot 10-cuts -tab 1
+          shot 11-safety -tab 3
+          shot 12-more -tab 4
+          xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/
