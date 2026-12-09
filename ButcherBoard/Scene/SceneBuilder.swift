@@ -40,6 +40,8 @@ struct BuiltScene {
     let bboxMin: SIMD3<Float>
     let bboxMax: SIMD3<Float>
     let surfaces: [String: CutSurface]
+    /// Bounds of each primal, computed while everything is visible (hidden nodes report empty bounds).
+    let partBounds: [String: (SIMD3<Float>, SIMD3<Float>)]
 }
 
 enum Palette {
@@ -298,6 +300,10 @@ enum SceneBuilder {
 
         // Bounding box of the visible model (for camera framing)
         let (bmin, bmax) = bounds(of: parts.filter { !$0.isInternalPart }, fallback: center)
+        var partBounds: [String: (SIMD3<Float>, SIMD3<Float>)] = [:]
+        for pid in Set(parts.compactMap { $0.partId }) {
+            partBounds[pid] = bounds(of: parts.filter { $0.partId == pid }, fallback: center)
+        }
 
         // --- Inner core (dark meat showing through seams)
         let core = SCNNode()
@@ -371,7 +377,8 @@ enum SceneBuilder {
         scene.rootNode.addChildNode(fill)
 
         return BuiltScene(scene: scene, parts: parts, bones: bones, fat: fat, core: core,
-                          center: center, size: size, colors: colors, bboxMin: bmin, bboxMax: bmax, surfaces: surf)
+                          center: center, size: size, colors: colors, bboxMin: bmin, bboxMax: bmax, surfaces: surf,
+                          partBounds: partBounds)
     }
 
     // MARK: Retail pieces

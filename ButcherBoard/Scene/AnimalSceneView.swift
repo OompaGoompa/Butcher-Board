@@ -133,8 +133,7 @@ struct AnimalSceneView: UIViewRepresentable {
         private func pieces(for partId: String) -> [PieceNode] {
             if let cached = pieceCache[partId] { return cached }
             guard let b = built, let part = map?.part(partId), part.hasPieces else { return [] }
-            let primalNodes = b.parts.filter { $0.partId == partId }
-            let (lo, hi) = SceneBuilder.bounds(of: primalNodes, fallback: b.center)
+            let (lo, hi) = b.partBounds[partId] ?? (b.center, b.center)
             let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2)
             for n in nodes {
                 n.basePos = n.simdPosition
@@ -203,12 +202,8 @@ struct AnimalSceneView: UIViewRepresentable {
             let look = fullTarget
             // Face the selected cut if there is one (look from behind for rear cuts).
             var side: Float = 1
-            if let sel = lastState?.selected {
-                let nodes = b.parts.filter { $0.partId == sel }
-                if !nodes.isEmpty {
-                    let (lo, hi) = SceneBuilder.bounds(of: nodes, fallback: look)
-                    if (lo.x + hi.x) / 2 < look.x - ext.x * 0.12 { side = -1 }
-                }
+            if let sel = lastState?.selected, let bb = b.partBounds[sel] {
+                if (bb.0.x + bb.1.x) / 2 < look.x - ext.x * 0.12 { side = -1 }
             }
             let dir = simd_normalize(SIMD3<Float>(0.42 * side, 0.30, 0.86))
             move(to: look + dir * dist, look: look, animated: animated)
@@ -216,9 +211,8 @@ struct AnimalSceneView: UIViewRepresentable {
 
         private func focus(on partId: String, animated: Bool) {
             guard let b = built else { return }
-            let nodes = b.parts.filter { $0.partId == partId }
-            guard !nodes.isEmpty else { return }
-            let (lo, hi) = SceneBuilder.bounds(of: nodes, fallback: b.center)
+            guard let bb = b.partBounds[partId] else { return }
+            let lo = bb.0, hi = bb.1
             let look = (lo + hi) / 2
             let ext = hi - lo
             let full = b.bboxMax - b.bboxMin
@@ -232,7 +226,7 @@ struct AnimalSceneView: UIViewRepresentable {
                 let pcs = pieceCache[partId] ?? []
                 let (plo, phi) = SceneBuilder.bounds(of: pcs, fallback: .zero)
                 func f(_ v: SIMD3<Float>) -> String { String(format: "(%.2f,%.2f,%.2f)", v.x, v.y, v.z) }
-                let msg = "focus \(partId) nodes=\(nodes.count) lo=\(f(lo)) hi=\(f(hi)) look=\(f(look)) dist=\(String(format: "%.2f", dist)) bounds=\(view?.bounds.size ?? .zero) pieces=\(pcs.count) plo=\(f(plo)) phi=\(f(phi)) cam=\(f(cameraNode.simdPosition))"
+                let msg = "focus \(partId) lo=\(f(lo)) hi=\(f(hi)) look=\(f(look)) dist=\(String(format: "%.2f", dist)) bounds=\(view?.bounds.size ?? .zero) pieces=\(pcs.count) plo=\(f(plo)) phi=\(f(phi)) cam=\(f(cameraNode.simdPosition))"
                 DispatchQueue.main.async { onDebug(msg) }
             }
         }
