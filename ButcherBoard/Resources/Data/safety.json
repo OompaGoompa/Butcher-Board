@@ -1,0 +1,127 @@
+{
+  "disclaimer": "General guidance for learning, based on Health Canada, HealthLinkBC and BC government material. Working in a food business in BC also means following the Food Premises Regulation, your health authority and your workplace's food safety plan.",
+  "cookingTemps": [
+    { "food": "Beef, veal, lamb — steaks & roasts (medium-rare)", "c": 63, "group": "Beef, veal & lamb" },
+    { "food": "Beef, veal, lamb — steaks & roasts (medium)", "c": 71, "group": "Beef, veal & lamb" },
+    { "food": "Beef, veal, lamb — steaks & roasts (well done)", "c": 77, "group": "Beef, veal & lamb" },
+    { "food": "Mechanically tenderized beef & veal (flip at least twice)", "c": 63, "group": "Beef, veal & lamb" },
+    { "food": "Ground beef, veal, lamb", "c": 71, "group": "Beef, veal & lamb" },
+    { "food": "Pork — pieces & whole cuts (ham, loin, ribs)", "c": 71, "group": "Pork" },
+    { "food": "Ground pork, sausages", "c": 71, "group": "Pork" },
+    { "food": "Poultry — pieces (breasts, legs, thighs, wings)", "c": 74, "group": "Poultry" },
+    { "food": "Poultry — ground", "c": 74, "group": "Poultry" },
+    { "food": "Poultry — whole bird", "c": 82, "group": "Poultry" },
+    { "food": "Stuffing (alone or inside a bird)", "c": 74, "group": "Poultry" },
+    { "food": "Deer, elk, moose, caribou", "c": 74, "group": "Game" },
+    { "food": "Ground venison, game sausage & mixtures", "c": 74, "group": "Game" },
+    { "food": "Large game (bear, bison)", "c": 74, "group": "Game" },
+    { "food": "Game birds — whole", "c": 82, "group": "Game" },
+    { "food": "Game birds — pieces", "c": 74, "group": "Game" },
+    { "food": "Leftovers (reheat)", "c": 74, "group": "Other" }
+  ],
+  "keyTemps": [
+    { "label": "Fridge / cold holding", "c": 4, "prefix": "≤" },
+    { "label": "Freezer", "c": -18, "prefix": "≤" },
+    { "label": "Hot holding", "c": 60, "prefix": "≥" },
+    { "label": "Danger zone", "c": 4, "c2": 60, "prefix": "" },
+    { "label": "Reheat", "c": 74, "prefix": "≥" }
+  ],
+  "storage": [
+    { "food": "Ground meat & raw sausage", "fridge": "1–2 days", "freezer": "2–3 months" },
+    { "food": "Chicken / turkey pieces", "fridge": "2–3 days", "freezer": "6 months" },
+    { "food": "Chicken / turkey whole", "fridge": "2–3 days", "freezer": "1 year" },
+    { "food": "Beef, pork, lamb, veal — steaks, chops, roasts", "fridge": "2–4 days", "freezer": "8–12 months" },
+    { "food": "Variety meats (liver, heart, kidney)", "fridge": "1–2 days", "freezer": "3–4 months" }
+  ],
+  "sections": [
+    {
+      "id": "temperature", "title": "Temperature control", "icon": "thermometer.medium",
+      "items": [
+        { "title": "The danger zone", "body": "Bacteria multiply fastest between 4°C and 60°C (40°F–140°F). Keep cold meat at 4°C (40°F) or colder and hot food at 60°C (140°F) or hotter. Don't leave raw meat out of the fridge for more than 2 hours total." },
+        { "title": "Cooling cooked food", "body": "Cool from 60°C to 20°C (140°F–68°F) within 2 hours, then from 20°C to 4°C (68°F–40°F) within the next 4 hours. Use shallow pans, ice baths or cut large items smaller." },
+        { "title": "Thawing", "body": "Thaw in the fridge (best), under cold water changed every 30 minutes in a sealed bag, or in the microwave and cook right away. Never thaw meat on the counter." },
+        { "title": "Use a thermometer", "body": "Colour doesn't tell you if meat is safe. Use a calibrated digital probe thermometer in the thickest part, not touching bone. Check fridge and freezer temperatures regularly." },
+        { "title": "Work cold", "body": "Keep meat out of the cooler only as long as you're cutting it. Bring out small batches. Cold fat and meat also cut and grind more cleanly." }
+      ]
+    },
+    {
+      "id": "cross", "title": "Cross-contamination", "icon": "arrow.triangle.swap",
+      "items": [
+        { "title": "Separate raw and ready-to-eat", "body": "Keep raw meat away from cooked or ready-to-eat food on boards, knives, hands, gloves, aprons and in storage. Change gloves and wash hands between tasks." },
+        { "title": "Fridge order (top to bottom)", "body": "Ready-to-eat food on top, then whole cuts of beef/pork/lamb, then ground meat, then raw poultry on the bottom. Raw meat goes in sealed containers so juices can't drip." },
+        { "title": "Colour-coded boards", "body": "A common system: red for raw red meat, yellow for raw poultry, blue for fish, green for produce, white for dairy/bakery, brown for cooked meat. Use whatever your shop uses — consistently." },
+        { "title": "Order of cutting", "body": "Cut cooked/ready-to-eat items first, then whole muscle cuts, then grinding, then poultry last — or fully clean and sanitize between them." },
+        { "title": "Don't rinse raw chicken", "body": "Rinsing spreads bacteria around the sink and counters by splashing. Pat dry with paper towel instead." }
+      ]
+    },
+    {
+      "id": "clean", "title": "Cleaning & sanitizing", "icon": "sparkles",
+      "items": [
+        { "title": "Clean, then sanitize", "body": "Cleaning (hot soapy water, scrubbing) removes fat, blood and debris. Sanitizing kills the bacteria left behind. Sanitizer doesn't work on a dirty surface." },
+        { "title": "Sanitizer strength", "body": "Mix sanitizer exactly to the label or your workplace's plan and check it with test strips. Too weak doesn't work; too strong can be unsafe." },
+        { "title": "Equipment", "body": "Unplug and take apart grinders, slicers and saws to clean them. Clean between species and at least every few hours of continuous use. Let parts air-dry." },
+        { "title": "Wiping cloths", "body": "Keep cloths in sanitizer solution between uses and change the solution often." }
+      ]
+    },
+    {
+      "id": "hygiene", "title": "Personal hygiene", "icon": "hands.sparkles",
+      "items": [
+        { "title": "Handwashing", "body": "Wash with soap and warm water for at least 20 seconds: before starting, after touching raw meat, after the washroom, after touching your face, phone or garbage, and when switching tasks." },
+        { "title": "Gloves aren't a substitute", "body": "Wash hands before putting gloves on and change gloves whenever you'd wash your hands." },
+        { "title": "Cuts & illness", "body": "Cover cuts with a waterproof bandage and a glove. Don't handle food if you have vomiting, diarrhea or fever." },
+        { "title": "Dress for the job", "body": "Clean apron/smock, hair restraint, no jewellery on hands and wrists, short clean nails." }
+      ]
+    },
+    {
+      "id": "grinding", "title": "Grinding & sausage", "icon": "gearshape.2",
+      "items": [
+        { "title": "Why ground meat is riskier", "body": "Bacteria live on the surface of whole cuts. Grinding mixes the surface through the whole batch, which is why ground meat must be cooked to 71°C (160°F) — 74°C (165°F) for poultry and game." },
+        { "title": "Keep everything cold", "body": "Chill the grinder head, plates and knives in the freezer. Keep meat at or below 4°C (40°F) — partially frozen grinds best and smears less." },
+        { "title": "Clean between species", "body": "Fully clean the grinder when switching from one species to another, and always grind poultry last." },
+        { "title": "Label everything", "body": "Mark species, cut, date and who made it on every package." }
+      ]
+    },
+    {
+      "id": "knife", "title": "Knife & equipment safety", "icon": "exclamationmark.shield",
+      "items": [
+        { "title": "A sharp knife is safer", "body": "Dull knives need force and slip. Hone often and sharpen when honing no longer brings the edge back." },
+        { "title": "Cut away from yourself", "body": "Keep the free hand behind the blade path. Wear a cut-resistant or steel-mesh glove on the non-knife hand when boning." },
+        { "title": "Never catch a falling knife", "body": "Step back and let it fall." },
+        { "title": "Stable board", "body": "Put a damp towel or non-slip mat under the board so it can't move." },
+        { "title": "Carry and store safely", "body": "Carry the knife point-down at your side, or in a scabbard. Don't leave knives in sinks or under meat." },
+        { "title": "Band saw", "body": "Keep guards in place and use a pusher plate. Do not wear a mesh glove near a band saw — it can be caught and pull your hand in. Never reach across the blade." },
+        { "title": "Lock out before cleaning", "body": "Turn off and unplug saws, grinders and slicers before cleaning or clearing a jam. Wait for blades to stop completely." },
+        { "title": "Lifting", "body": "Quarters and primals are heavy. Use hooks, rails and a partner; lift with your legs." }
+      ]
+    },
+    {
+      "id": "beef", "title": "Beef: specified risk material", "icon": "exclamationmark.triangle",
+      "items": [
+        { "title": "What SRM is", "body": "In Canada, certain tissues from cattle aged 30 months or older (such as the skull, brain, eyes, tonsils, spinal cord and the nerve tissue along the spine) are specified risk material (SRM) and must be removed. The distal ileum (part of the small intestine) is SRM in cattle of all ages." },
+        { "title": "Why it matters to a cutter", "body": "Inspected carcasses have SRM removed before you see them. If you cut bone-in beef from older cattle, know which pieces of vertebral column are considered SRM where you work." }
+      ]
+    },
+    {
+      "id": "game", "title": "Wild game & CWD", "icon": "leaf",
+      "items": [
+        { "title": "Cool the carcass fast", "body": "Field dress as soon as possible, prop the cavity open and get the carcass below 4°C (40°F) quickly. Skinning helps it cool. Hang at 0–4°C (32–40°F)." },
+        { "title": "Keep it clean", "body": "Avoid cutting into the stomach, intestines or bladder. Trim away anything contaminated and any bloodshot meat around the wound." },
+        { "title": "Don't eat sick animals", "body": "Don't eat meat from an animal that looked sick or acted strangely before it was shot." },
+        { "title": "Chronic wasting disease (CWD)", "body": "CWD is a fatal prion disease of deer, elk, moose and caribou. It was first found in BC in January 2024 in the Kootenay region. There's no direct evidence it infects people, but Health Canada and the WHO advise not eating meat from an infected animal." },
+        { "title": "BC testing rules", "body": "Testing is mandatory for deer, elk and moose harvested in BC's CWD management zone in the Kootenays, and voluntary testing is encouraged everywhere else in BC. Testing is free. Rules and areas change — check the current BC hunting regulations and the BC CWD page before you hunt." },
+        { "title": "Reduce prion exposure", "body": "Wear gloves, bone out the meat, avoid cutting through the spine and brain, and keep brain, spinal cord, eyes, spleen, tonsils and lymph nodes out of your meat. Use separate tools for removing the head. Wait for a negative test before eating." },
+        { "title": "Cook game thoroughly", "body": "Health Canada's safe internal temperature for deer, elk, moose and ground game is 74°C (165°F). Bear and wild boar can carry trichinella and must always be fully cooked." },
+        { "title": "Personal use", "body": "Hunted wild game is for personal use — in BC it can't be sold. It isn't government inspected, so you're responsible for handling it safely." }
+      ]
+    }
+  ],
+  "sources": [
+    { "title": "Health Canada — Safe cooking temperatures", "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" },
+    { "title": "Health Canada — Safe food storage", "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html" },
+    { "title": "HealthLinkBC — Food safety", "url": "https://www.healthlinkbc.ca/living-well/healthy-schools/bc-school-food-toolkit/food-safety" },
+    { "title": "BC Gov — Chronic wasting disease", "url": "https://www2.gov.bc.ca/gov/content/environment/plants-animals-ecosystems/wildlife/wildlife-conservation/wildlife-health/chronic-wasting-disease" },
+    { "title": "BCCDC — Chronic wasting disease", "url": "https://bccdc.ca/health-info/diseases-conditions/chronic-wasting-disease" },
+    { "title": "FOODSAFE BC", "url": "https://www.foodsafe.ca" },
+    { "title": "CFIA — Meat cuts manual (beef)", "url": "https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/beef" }
+  ]
+}

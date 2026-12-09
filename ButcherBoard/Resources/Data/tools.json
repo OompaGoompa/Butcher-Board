@@ -1,0 +1,29 @@
+{
+  "tools": [
+    { "name": "Boning knife", "icon": "scissors", "category": "Knives", "summary": "Narrow 12–15 cm (5–6 in) blade for removing bone and seaming muscles.", "use": "Following bones, separating muscles along seams, trimming silverskin. Stiff blades for beef and pork, flexible for poultry and fish.", "care": "Hone every few minutes of use. Keep the tip sharp — it does most of the work." },
+    { "name": "Breaking knife", "icon": "scissors", "category": "Knives", "summary": "Long curved blade, 20–25 cm (8–10 in).", "use": "Breaking primals into subprimals and slicing large pieces.", "care": "" },
+    { "name": "Cimeter", "icon": "scissors", "category": "Knives", "summary": "Long, deeply curved 25–35 cm (10–14 in) blade.", "use": "Portioning steaks and slicing large cuts in one smooth stroke.", "care": "" },
+    { "name": "Skinning knife", "icon": "scissors", "category": "Knives", "summary": "Short, wide, curved blade.", "use": "Removing hides on game and separating fat from skin.", "care": "" },
+    { "name": "Cleaver", "icon": "hammer", "category": "Knives", "summary": "Heavy rectangular blade.", "use": "Chopping through small bones, joints and poultry backbones.", "care": "Use on an end-grain or thick poly board." },
+    { "name": "Honing steel", "icon": "line.diagonal", "category": "Sharpening", "summary": "Rod that straightens the edge between sharpenings.", "use": "Hold the knife at about 15–20°, alternate sides, 5–10 light strokes. Honing realigns the edge; it doesn't remove much metal.", "care": "" },
+    { "name": "Whetstone", "icon": "square.stack.3d.up", "category": "Sharpening", "summary": "Coarse and fine grits to grind a new edge.", "use": "Coarse (≈400–1000 grit) to set the edge, fine (≈3000+) to polish. Keep a steady angle and work until you raise a burr on the opposite side, then switch sides.", "care": "Soak or wet as the stone requires; flatten it periodically." },
+    { "name": "Hand bone saw", "icon": "wrench", "category": "Saws", "summary": "Bow saw with a fine-toothed meat blade.", "use": "Cutting through ribs, the spine and leg bones when splitting or making bone-in cuts.", "care": "Clean bone dust off promptly." },
+    { "name": "Band saw", "icon": "gearshape", "category": "Saws", "summary": "Powered saw for bone-in cuts.", "use": "T-bones, chops, cross-cut shanks, splitting carcasses. Training required.", "care": "Lock out before cleaning. Never wear a mesh glove at the band saw." },
+    { "name": "Steel-mesh glove", "icon": "hand.raised", "category": "Protection", "summary": "Chain-mail glove for the non-knife hand.", "use": "Boning and trimming.", "care": "Not for use at the band saw." },
+    { "name": "Cut-resistant glove", "icon": "hand.raised.fill", "category": "Protection", "summary": "Fabric glove rated for cut resistance.", "use": "Lighter alternative for trimming; wear a nitrile glove over it.", "care": "" },
+    { "name": "Scabbard", "icon": "rectangle.portrait", "category": "Protection", "summary": "Belt holder for knives.", "use": "Keeps knives safe and close when moving around.", "care": "Clean and sanitize daily." },
+    { "name": "Meat grinder", "icon": "gearshape.2", "category": "Processing", "summary": "Plates of different hole sizes for coarse and fine grinds.", "use": "Coarse plate first, then fine. Keep everything ice-cold.", "care": "Disassemble, clean and sanitize after use." },
+    { "name": "Sausage stuffer", "icon": "cylinder", "category": "Processing", "summary": "Piston stuffer for filling casings.", "use": "Fill without trapping air; prick air pockets.", "care": "" },
+    { "name": "Vacuum sealer", "icon": "shippingbox", "category": "Processing", "summary": "Removes air before freezing.", "use": "Prevents freezer burn. Freeze wet meat briefly before sealing.", "care": "" },
+    { "name": "Probe thermometer", "icon": "thermometer", "category": "Safety", "summary": "Digital instant-read thermometer.", "use": "Checking cooking, cooling and storage temperatures.", "care": "Calibrate in ice water (0°C / 32°F)." },
+    { "name": "Meat hooks & gambrel", "icon": "link", "category": "Handling", "summary": "Hooks and a spreader bar for hanging carcasses.", "use": "Hanging sides, quarters and game.", "care": "" },
+    { "name": "Poultry shears", "icon": "scissors", "category": "Knives", "summary": "Heavy spring-loaded shears.", "use": "Removing backbones and cutting through small bones.", "care": "" }
+  ],
+  "sharpening": [
+    "Hone before each session and every few minutes while cutting.",
+    "Sharpen on a stone when honing no longer restores the edge.",
+    "Hold a consistent angle — about 15–20° for most butcher knives.",
+    "Test on paper or the fat of a trim piece, never on your skin.",
+    "Wash knives by hand, dry them right away, and store them in a block, magnetic strip or scabbard."
+  ]
+}

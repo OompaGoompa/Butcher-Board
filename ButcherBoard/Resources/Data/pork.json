@@ -1,0 +1,304 @@
+{
+  "id": "pork",
+  "name": "Pork",
+  "icon": "🐖",
+  "summary": "Pork carcasses are usually split into sides with the skin on. Each side breaks into four main primals — shoulder (butt and picnic), loin, belly/side and leg (ham) — plus hocks, trotters and the head. Pork is cut more uniformly than beef, and nearly every part is used.",
+  "safeTempC": 71,
+  "body": {
+    "xFront": 0.75,
+    "xRear": -0.85,
+    "profile": [
+      [0.00, 0.20, 0.24, 0.72],
+      [0.08, 0.26, 0.30, 0.70],
+      [0.20, 0.30, 0.34, 0.70],
+      [0.45, 0.32, 0.35, 0.70],
+      [0.70, 0.32, 0.34, 0.71],
+      [0.88, 0.29, 0.32, 0.72],
+      [0.96, 0.22, 0.26, 0.73],
+      [1.00, 0.05, 0.08, 0.74]
+    ]
+  },
+  "bones": { "ribT": [0.2, 0.62], "ribCount": 14, "pelvisT": 0.86, "scapulaT": 0.2 },
+  "shapes": [
+    { "slot": "head", "kind": "ellipsoid", "c": [0.92, 0.70, 0], "r": [0.24, 0.22, 0.21] },
+    { "slot": "head", "kind": "tube", "a": [1.08, 0.64, 0], "b": [1.22, 0.60, 0], "ra": 0.10, "rb": 0.085 },
+    { "slot": "head", "kind": "ellipsoid", "c": [1.225, 0.60, 0], "r": [0.02, 0.08, 0.075] },
+    { "slot": "head", "kind": "tube", "a": [0.92, 0.86, 0.12], "b": [0.99, 1.0, 0.2], "ra": 0.07, "rb": 0.01, "mirror": true },
+    { "slot": "foreleg_upper", "kind": "tube", "a": [0.43, 0.48, 0.17], "b": [0.44, 0.22, 0.16], "ra": 0.10, "rb": 0.065, "mirror": true },
+    { "slot": "foreleg_lower", "kind": "tube", "a": [0.44, 0.22, 0.16], "b": [0.45, 0.05, 0.16], "ra": 0.055, "rb": 0.045, "mirror": true },
+    { "slot": "foreleg_lower", "kind": "ellipsoid", "c": [0.46, 0.03, 0.16], "r": [0.06, 0.035, 0.05], "mirror": true },
+    { "slot": "hindleg_upper", "kind": "tube", "a": [-0.60, 0.52, 0.17], "b": [-0.64, 0.22, 0.16], "ra": 0.12, "rb": 0.065, "mirror": true },
+    { "slot": "hindleg_lower", "kind": "tube", "a": [-0.64, 0.22, 0.16], "b": [-0.62, 0.05, 0.16], "ra": 0.055, "rb": 0.045, "mirror": true },
+    { "slot": "hindleg_lower", "kind": "ellipsoid", "c": [-0.61, 0.03, 0.16], "r": [0.06, 0.035, 0.05], "mirror": true },
+    { "slot": "tail", "kind": "tube", "a": [-0.84, 0.80, 0], "b": [-0.93, 0.84, 0], "ra": 0.025, "rb": 0.015 },
+    { "slot": "tail", "kind": "tube", "a": [-0.93, 0.84, 0], "b": [-0.95, 0.75, 0], "ra": 0.015, "rb": 0.01 },
+    { "slot": "tenderloin", "kind": "tube", "a": [0.03, 0.86, 0.07], "b": [-0.53, 0.85, 0.07], "ra": 0.04, "rb": 0.05, "mirror": true, "internal": true }
+  ],
+  "yieldInfo": {
+    "start": "Live weight",
+    "stages": [
+      { "label": "Hanging (carcass) weight", "pct": [70, 76], "note": "Skin-on, head on or off changes this a lot." },
+      { "label": "Take-home meat", "pct": [65, 75], "note": "Share of hanging weight. Includes bone-in cuts, bacon and sausage." }
+    ]
+  },
+  "maps": [
+    {
+      "id": "na",
+      "standards": ["CA", "US"],
+      "note": "Canada and the US use the same primal lines. Canada often says 'side' for the belly and 'side ribs' for spareribs; the US calls the shoulder butt a Boston butt.",
+      "torso": [
+        { "part": "shoulder_butt", "t": [0.0, 0.3], "a": [0.0, 0.45] },
+        { "part": "picnic", "t": [0.0, 0.3], "a": [0.45, 1.0] },
+        { "part": "loin", "t": [0.3, 0.78], "a": [0.0, 0.45] },
+        { "part": "spareribs", "t": [0.3, 0.62], "a": [0.45, 0.68] },
+        { "part": "belly", "t": [0.3, 0.62], "a": [0.68, 1.0] },
+        { "part": "belly", "t": [0.62, 0.78], "a": [0.45, 1.0] },
+        { "part": "ham", "t": [0.78, 1.0], "a": [0.0, 1.0] }
+      ],
+      "slots": {
+        "head": "head",
+        "foreleg_upper": "hocks",
+        "hindleg_upper": "hocks",
+        "foreleg_lower": "trotters",
+        "hindleg_lower": "trotters",
+        "tenderloin": "tenderloin"
+      },
+      "parts": [
+        {
+          "id": "shoulder_butt", "names": { "CA": "Shoulder Butt", "US": "Boston Butt" }, "group": "shoulder",
+          "location": "Upper shoulder behind the head, above the picnic.",
+          "separation": "The whole shoulder comes off between the 2nd and 3rd ribs. The butt is then cut from the picnic across the shoulder, just above the arm bone.",
+          "bones": "Part of the shoulder blade (blade bone).",
+          "uses": "Well marbled — pulled pork, roasts, steaks, coppa and sausage.",
+          "tenderness": 3, "methods": ["Smoke", "Slow cook", "Roast", "Braise", "Grind"],
+          "retail": [
+            { "name": "Shoulder butt roast", "aka": ["Boston butt (US)", "Pork shoulder blade roast", "Spare rib joint / Collar (UK)"], "method": "Smoke", "note": "The go-to cut for pulled pork." },
+            { "name": "Shoulder blade steak", "aka": ["Pork butt steak"], "method": "Grill", "note": "" },
+            { "name": "Coppa", "aka": ["Capicola", "Collar"], "method": "Cure", "note": "The neck muscle, seamed out and dry-cured." },
+            { "name": "Country-style ribs", "aka": [], "method": "Braise", "note": "Cut from the blade end." },
+            { "name": "Sausage meat", "aka": [], "method": "Grind", "note": "Ideal ~25–30% fat." }
+          ],
+          "tip": "For bone-in butts, feel for the blade bone with your knife tip and follow it — the meat lifts off cleanly."
+        },
+        {
+          "id": "picnic", "names": { "CA": "Picnic Shoulder", "US": "Picnic Shoulder" }, "group": "shoulder",
+          "location": "Lower shoulder and upper front leg.",
+          "separation": "Cut from the butt above the arm bone; the hock is removed at the elbow joint.",
+          "bones": "Arm bone (humerus) and the lower end of the blade.",
+          "uses": "More connective tissue. Skin-on roasts, smoked picnic, ground pork, cubes.",
+          "tenderness": 2, "methods": ["Roast", "Smoke", "Braise", "Grind"],
+          "retail": [
+            { "name": "Picnic roast", "aka": ["Hand (UK)"], "method": "Roast", "note": "Leave the skin on for crackling." },
+            { "name": "Smoked picnic", "aka": [], "method": "Smoke", "note": "" },
+            { "name": "Ground pork & cubes", "aka": [], "method": "Grind", "note": "" }
+          ],
+          "tip": ""
+        },
+        {
+          "id": "loin", "names": { "CA": "Loin", "US": "Loin" }, "group": "loin",
+          "location": "Back from the shoulder to the ham — runs the length of the rib cage and lower back.",
+          "separation": "Cut from the shoulder between the 2nd and 3rd ribs, from the ham just in front of the hip bone, and from the belly along a line below the loin eye.",
+          "bones": "Ribs, backbone (chine), feather bones; the sirloin end includes part of the hip bone.",
+          "uses": "Lean and tender — chops, roasts, back ribs and back bacon.",
+          "tenderness": 4, "methods": ["Grill", "Roast", "Pan-sear", "Cure", "Smoke"],
+          "retail": [
+            { "name": "Rib chops", "aka": ["Rack chops"], "method": "Grill", "note": "From the rib section." },
+            { "name": "Loin chops", "aka": ["Pork T-bone"], "method": "Grill", "note": "Have a piece of tenderloin on the bone." },
+            { "name": "Centre-cut loin roast", "aka": ["Rack of pork (Frenched)"], "method": "Roast", "note": "" },
+            { "name": "Back ribs", "aka": ["Baby back ribs (US)"], "method": "Smoke", "note": "Removed when the loin is boned." },
+            { "name": "Back bacon", "aka": ["Peameal bacon (CA)", "Canadian bacon (US)"], "method": "Cure", "note": "Cured boneless loin eye." },
+            { "name": "Sirloin chops & roast", "aka": ["Chump chops (UK)"], "method": "Roast", "note": "From the hip end." }
+          ],
+          "tip": "Brine chops for an hour (5–6% salt) — lean pork loin dries out quickly."
+        },
+        {
+          "id": "spareribs", "names": { "CA": "Side Ribs", "US": "Spareribs" }, "group": "rib",
+          "location": "Lower ribs and breastbone above the belly.",
+          "separation": "Removed from the belly by cutting close along the rib bones, after the loin (with the back ribs) has been taken off.",
+          "bones": "Lower rib bones, rib cartilage and breastbone.",
+          "uses": "Barbecue, smoke or braise. Trim to a St. Louis cut for even cooking.",
+          "tenderness": 2, "methods": ["Smoke", "Braise", "Grill"],
+          "retail": [
+            { "name": "Side ribs", "aka": ["Spareribs (US)"], "method": "Smoke", "note": "" },
+            { "name": "St. Louis–style ribs", "aka": [], "method": "Smoke", "note": "Squared up — breastbone and tips removed." },
+            { "name": "Rib tips", "aka": [], "method": "Smoke", "note": "" }
+          ],
+          "tip": "Pull the membrane off the bone side with a paper towel for grip."
+        },
+        {
+          "id": "belly", "names": { "CA": "Side (Belly)", "US": "Belly" }, "group": "belly",
+          "location": "Underside from behind the shoulder to the ham.",
+          "separation": "Squared off from the loin along the line below the loin eye; the spareribs are lifted off its inside.",
+          "bones": "Boneless once the ribs are removed.",
+          "uses": "Layers of fat and lean — bacon, pancetta, crispy roast belly.",
+          "tenderness": 3, "methods": ["Cure", "Smoke", "Roast", "Braise"],
+          "retail": [
+            { "name": "Pork belly", "aka": ["Pork side (CA)"], "method": "Roast", "note": "Skin on for crackling, off for bacon." },
+            { "name": "Side bacon", "aka": ["Streaky bacon (UK)", "Bacon (US)"], "method": "Cure", "note": "" },
+            { "name": "Pancetta", "aka": [], "method": "Cure", "note": "" }
+          ],
+          "tip": ""
+        },
+        {
+          "id": "ham", "names": { "CA": "Leg (Ham)", "US": "Ham (Leg)" }, "group": "leg",
+          "location": "Hind leg.",
+          "separation": "Cut from the loin just in front of the hip bone; the hock is removed above the hock joint.",
+          "bones": "Aitch bone (part of the pelvis), leg bone (femur) and knee cap.",
+          "uses": "Large lean muscles — fresh roasts, or cured and smoked ham. Also schnitzel and cutlets.",
+          "tenderness": 3, "methods": ["Roast", "Cure", "Smoke", "Pan-sear"],
+          "retail": [
+            { "name": "Fresh leg roast", "aka": ["Fresh ham"], "method": "Roast", "note": "" },
+            { "name": "Cured / smoked ham", "aka": [], "method": "Cure", "note": "" },
+            { "name": "Inside round", "aka": ["Schnitzel meat", "Topside (UK)"], "method": "Pan-sear", "note": "" },
+            { "name": "Ham steak", "aka": [], "method": "Grill", "note": "" },
+            { "name": "Prosciutto", "aka": ["Dry-cured ham"], "method": "Cure", "note": "Needs controlled curing conditions." }
+          ],
+          "tip": "Seam the leg into inside, outside, eye and tip like a beef hip for boneless roasts and cutlets."
+        },
+        {
+          "id": "hocks", "names": { "CA": "Hocks", "US": "Hocks (Shanks)" }, "group": "shank",
+          "location": "Lower legs between the ham/picnic and the feet.",
+          "separation": "Cut off the ham and picnic through the joint above, and off the feet at the hock (hind) or knee (front).",
+          "bones": "Shank bones.",
+          "uses": "Skin and collagen — smoked hocks for soups and beans, or braised and roasted whole (schweinshaxe).",
+          "tenderness": 1, "methods": ["Braise", "Smoke", "Slow cook"],
+          "retail": [
+            { "name": "Smoked ham hock", "aka": [], "method": "Smoke", "note": "" },
+            { "name": "Fresh hock", "aka": ["Pork shank", "Knuckle"], "method": "Braise", "note": "" }
+          ],
+          "tip": ""
+        },
+        {
+          "id": "trotters", "names": { "CA": "Feet (Trotters)", "US": "Feet (Trotters)" }, "group": "feet",
+          "location": "Feet.", "separation": "Cut off at the knee (front) and hock (hind) joints.", "bones": "Foot bones.",
+          "uses": "Gelatin for stock, braised or pickled.",
+          "tenderness": 1, "methods": ["Braise", "Slow cook"],
+          "retail": [ { "name": "Pig's feet", "aka": ["Trotters"], "method": "Braise", "note": "" } ],
+          "tip": ""
+        },
+        {
+          "id": "tenderloin", "names": { "CA": "Tenderloin", "US": "Tenderloin" }, "group": "tenderloin",
+          "location": "Inside, under the back of the loin toward the ham. Turn on X-ray to see it.",
+          "separation": "Pulled from under the loin along the backbone. Trim the silver skin.",
+          "bones": "No bone in the muscle.",
+          "uses": "The most tender pork — quick roasts and medallions. Small, usually under 0.5 kg (1 lb).",
+          "tenderness": 5, "methods": ["Roast", "Grill", "Pan-sear"],
+          "retail": [
+            { "name": "Pork tenderloin", "aka": ["Pork fillet (UK)"], "method": "Roast", "note": "" },
+            { "name": "Medallions", "aka": [], "method": "Pan-sear", "note": "" }
+          ],
+          "tip": ""
+        },
+        {
+          "id": "head", "names": { "CA": "Head & Jowl", "US": "Head & Jowl" }, "group": "head",
+          "location": "Head and cheeks.", "separation": "Removed at the first neck joint, or with a straight cut behind the ears.", "bones": "Skull and jaw.",
+          "uses": "Jowl for guanciale or jowl bacon; cheeks for braising; the rest for head cheese.",
+          "tenderness": 2, "methods": ["Cure", "Braise", "Slow cook"],
+          "retail": [
+            { "name": "Jowl", "aka": ["Guanciale (cured)"], "method": "Cure", "note": "" },
+            { "name": "Pork cheeks", "aka": [], "method": "Braise", "note": "" },
+            { "name": "Head cheese", "aka": ["Brawn (UK)"], "method": "Slow cook", "note": "" }
+          ],
+          "tip": ""
+        }
+      ],
+      "breakdown": [
+        { "title": "Split into sides", "detail": "The carcass is split down the backbone. Pork is usually cut skin-on.", "remove": [], "highlight": [] },
+        { "title": "Head & jowl off", "detail": "Remove the head behind the ears; the jowl can be left on the shoulder or taken with the head.", "remove": ["head"], "highlight": [] },
+        { "title": "Shoulder off", "detail": "Cut between the 2nd and 3rd ribs to remove the whole shoulder, then split it into the butt and picnic.", "remove": ["shoulder_butt", "picnic"], "highlight": [] },
+        { "title": "Ham off", "detail": "Cut just in front of the hip bone to remove the leg.", "remove": ["ham"], "highlight": [] },
+        { "title": "Hocks & feet", "detail": "Take the hocks off the ham and picnic and the feet off the hocks.", "remove": ["hocks", "trotters"], "highlight": [] },
+        { "title": "Loin from belly", "detail": "Cut the loin from the belly below the loin eye, then lift the side ribs off the belly.", "remove": ["spareribs", "belly"], "highlight": [] },
+        { "title": "Pull the tenderloin", "detail": "Lift the tenderloin from under the loin. What's left is the loin, ready for chops or roasts.", "remove": ["tenderloin"], "highlight": ["loin"] }
+      ]
+    },
+    {
+      "id": "uk",
+      "standards": ["UK"],
+      "note": "In the UK the shoulder is split into the neck end (spare rib + blade) and the hand & spring. Note that a UK 'spare rib' joint is shoulder meat, not ribs.",
+      "torso": [
+        { "part": "neck_end", "t": [0.0, 0.3], "a": [0.0, 0.45] },
+        { "part": "hand_spring", "t": [0.0, 0.3], "a": [0.45, 1.0] },
+        { "part": "loin", "t": [0.3, 0.72], "a": [0.0, 0.45] },
+        { "part": "belly", "t": [0.3, 0.82], "a": [0.45, 1.0] },
+        { "part": "chump", "t": [0.72, 0.82], "a": [0.0, 0.45] },
+        { "part": "leg", "t": [0.82, 1.0], "a": [0.0, 1.0] }
+      ],
+      "slots": {
+        "head": "head",
+        "foreleg_upper": "hock",
+        "hindleg_upper": "hock",
+        "foreleg_lower": "trotters",
+        "hindleg_lower": "trotters",
+        "tenderloin": "tenderloin"
+      },
+      "parts": [
+        { "id": "neck_end", "names": { "UK": "Neck End (Spare Rib & Blade)" }, "group": "shoulder",
+          "location": "Upper shoulder.", "separation": "Shoulder removed a few ribs back; the neck end is the top half.", "bones": "Blade bone and neck vertebrae.",
+          "uses": "Slow roasting, pulled pork, steaks.", "tenderness": 3, "methods": ["Roast", "Slow cook", "Smoke"],
+          "retail": [
+            { "name": "Spare rib joint", "aka": ["Shoulder butt (CA)", "Boston butt (US)"], "method": "Roast", "note": "Shoulder meat — not ribs." },
+            { "name": "Pork collar", "aka": ["Coppa"], "method": "Cure", "note": "" },
+            { "name": "Shoulder steaks", "aka": [], "method": "Grill", "note": "" }
+          ], "tip": "" },
+        { "id": "hand_spring", "names": { "UK": "Hand & Spring" }, "group": "shoulder",
+          "location": "Lower shoulder and front leg.", "separation": "Cut from the neck end above the arm bone.", "bones": "Arm bone.",
+          "uses": "Roasting joints, mince and sausages.", "tenderness": 2, "methods": ["Roast", "Grind"],
+          "retail": [ { "name": "Hand of pork", "aka": ["Picnic shoulder (CA/US)"], "method": "Roast", "note": "" } ], "tip": "" },
+        { "id": "loin", "names": { "UK": "Loin" }, "group": "loin",
+          "location": "Back between the shoulder and the chump.", "separation": "Cut from the belly below the eye of the loin.", "bones": "Ribs and backbone.",
+          "uses": "Chops, roasting joints and back bacon.", "tenderness": 4, "methods": ["Roast", "Grill", "Cure"],
+          "retail": [
+            { "name": "Loin chops", "aka": [], "method": "Grill", "note": "" },
+            { "name": "Rack of pork", "aka": [], "method": "Roast", "note": "" },
+            { "name": "Back bacon", "aka": ["Peameal bacon (CA)"], "method": "Cure", "note": "" }
+          ], "tip": "" },
+        { "id": "belly", "names": { "UK": "Belly" }, "group": "belly",
+          "location": "Underside including the ribs.", "separation": "Cut from the loin and chump along the belly line.", "bones": "Rib bones (sold as spare ribs or Chinese-style ribs).",
+          "uses": "Streaky bacon, slow-roast belly, ribs.", "tenderness": 3, "methods": ["Roast", "Cure", "Smoke", "Braise"],
+          "retail": [
+            { "name": "Belly pork", "aka": ["Pork side (CA)"], "method": "Roast", "note": "" },
+            { "name": "Streaky bacon", "aka": ["Side bacon (CA)"], "method": "Cure", "note": "" },
+            { "name": "Belly ribs", "aka": ["Side ribs (CA)", "Spareribs (US)"], "method": "Smoke", "note": "" }
+          ], "tip": "" },
+        { "id": "chump", "names": { "UK": "Chump" }, "group": "sirloin",
+          "location": "Over the hip between the loin and the leg.", "separation": "Cut from the loin in front of the hip and from the leg behind it.", "bones": "Hip bone.",
+          "uses": "Chump chops and small roasts.", "tenderness": 3, "methods": ["Grill", "Roast"],
+          "retail": [ { "name": "Chump chops", "aka": ["Sirloin chops (CA/US)"], "method": "Grill", "note": "" } ], "tip": "" },
+        { "id": "leg", "names": { "UK": "Leg" }, "group": "leg",
+          "location": "Hind leg.", "separation": "Cut from the chump through the hip.", "bones": "Femur and aitch bone.",
+          "uses": "Roast leg, gammon when cured, escalopes.", "tenderness": 3, "methods": ["Roast", "Cure", "Pan-sear"],
+          "retail": [
+            { "name": "Leg joint", "aka": ["Fresh ham (CA/US)"], "method": "Roast", "note": "" },
+            { "name": "Gammon", "aka": ["Cured ham"], "method": "Cure", "note": "Raw cured leg — cook before eating." },
+            { "name": "Escalopes", "aka": ["Schnitzel"], "method": "Pan-sear", "note": "" }
+          ], "tip": "" },
+        { "id": "hock", "names": { "UK": "Hock" }, "group": "shank",
+          "location": "Lower legs.", "separation": "Cut off above the knee and hock joints.", "bones": "Shank bones.",
+          "uses": "Braised or boiled; ham hock terrine.", "tenderness": 1, "methods": ["Braise", "Slow cook"],
+          "retail": [ { "name": "Ham hock", "aka": ["Pork knuckle"], "method": "Braise", "note": "" } ], "tip": "" },
+        { "id": "trotters", "names": { "UK": "Trotters" }, "group": "feet",
+          "location": "Feet.", "separation": "Cut at the joints.", "bones": "Foot bones.",
+          "uses": "Stock and braises.", "tenderness": 1, "methods": ["Braise"],
+          "retail": [ { "name": "Trotters", "aka": ["Pig's feet"], "method": "Braise", "note": "" } ], "tip": "" },
+        { "id": "tenderloin", "names": { "UK": "Tenderloin (Fillet)" }, "group": "tenderloin",
+          "location": "Inside under the loin. Turn on X-ray to see it.", "separation": "Pulled along the backbone.", "bones": "None.",
+          "uses": "Quick roasting and medallions.", "tenderness": 5, "methods": ["Roast", "Pan-sear"],
+          "retail": [ { "name": "Pork fillet", "aka": ["Pork tenderloin (CA/US)"], "method": "Roast", "note": "" } ], "tip": "" },
+        { "id": "head", "names": { "UK": "Head & Cheek" }, "group": "head",
+          "location": "Head.", "separation": "Removed behind the ears.", "bones": "Skull and jaw.",
+          "uses": "Cheeks braised; brawn.", "tenderness": 2, "methods": ["Braise", "Slow cook"],
+          "retail": [ { "name": "Pig cheeks", "aka": [], "method": "Braise", "note": "" }, { "name": "Brawn", "aka": ["Head cheese (CA/US)"], "method": "Slow cook", "note": "" } ], "tip": "" }
+      ],
+      "breakdown": [
+        { "title": "Split into sides", "detail": "The carcass is split down the backbone.", "remove": [], "highlight": [] },
+        { "title": "Head off", "detail": "Remove the head behind the ears.", "remove": ["head"], "highlight": [] },
+        { "title": "Shoulder off", "detail": "Remove the shoulder a few ribs back and split it into neck end and hand & spring.", "remove": ["neck_end", "hand_spring"], "highlight": [] },
+        { "title": "Leg off", "detail": "Cut the leg away from the chump through the hip.", "remove": ["leg"], "highlight": [] },
+        { "title": "Hocks & trotters", "detail": "Cut the hocks and trotters from the leg and hand.", "remove": ["hock", "trotters"], "highlight": [] },
+        { "title": "Belly off", "detail": "Cut the belly from the loin below the eye.", "remove": ["belly"], "highlight": [] },
+        { "title": "Chump & fillet", "detail": "Cut the chump from the loin at the hip and pull the fillet.", "remove": ["chump", "tenderloin"], "highlight": ["loin"] }
+      ]
+    }
+  ]
+}

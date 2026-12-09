@@ -1,0 +1,60 @@
+name: ButcherBoard
+options:
+  bundleIdPrefix: com.oompagoompa
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ButcherBoard:
+    type: application
+    platform: iOS
+    sources:
+      - path: ButcherBoard
+    info:
+      path: ButcherBoard/Info.plist
+      properties:
+        CFBundleDisplayName: Butcher Board
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSCameraUsageDescription: Take photos and videos of cuts to save in your reference library.
+        NSMicrophoneUsageDescription: Record sound with videos of your cutting practice.
+        NSPhotoLibraryUsageDescription: Add photos and videos of cuts from your library.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oompagoompa.butcherboard
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        ENABLE_PREVIEWS: YES
+schemes:
+  ButcherBoard:
+    build:
+      targets:
+        ButcherBoard: all
+    run:
+      config: Debug
+    archive:
+      config: Release
