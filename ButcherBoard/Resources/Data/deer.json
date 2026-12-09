@@ -1,181 +1,3234 @@
 {
-  "id": "deer",
-  "name": "Deer (Venison)",
-  "icon": "🦌",
-  "summary": "Deer are usually processed by hunters or game butchers rather than to a formal retail standard. The usual approach is to bone the animal out muscle by muscle: tenderloins, front shoulders, backstraps, hindquarters, then neck, ribs and trim for grinding. Venison is very lean, so fat is often added when grinding.",
-  "safeTempC": 74,
-  "body": {
-    "xFront": 0.72,
-    "xRear": -0.72,
-    "profile": [
-      [0.00, 0.09, 0.12, 1.22],
-      [0.10, 0.12, 0.17, 1.14],
-      [0.20, 0.18, 0.26, 1.03],
-      [0.40, 0.21, 0.28, 1.00],
-      [0.65, 0.21, 0.26, 1.01],
-      [0.86, 0.19, 0.26, 1.03],
-      [0.96, 0.14, 0.21, 1.05],
-      [1.00, 0.03, 0.06, 1.06]
-    ]
-  },
-  "bones": { "ribT": [0.24, 0.6], "ribCount": 13, "pelvisT": 0.86, "scapulaT": 0.28 },
-  "shapes": [
-    { "slot": "head", "kind": "ellipsoid", "c": [0.86, 1.34, 0], "r": [0.15, 0.09, 0.08] },
-    { "slot": "head", "kind": "ellipsoid", "c": [1.00, 1.29, 0], "r": [0.08, 0.055, 0.05] },
-    { "slot": "head", "kind": "ellipsoid", "c": [0.79, 1.47, 0.09], "r": [0.03, 0.07, 0.04], "mirror": true },
-    { "slot": "antler", "kind": "tube", "a": [0.84, 1.42, 0.04], "b": [0.80, 1.62, 0.12], "ra": 0.016, "rb": 0.01, "mirror": true },
-    { "slot": "antler", "kind": "tube", "a": [0.81, 1.55, 0.10], "b": [0.92, 1.66, 0.14], "ra": 0.011, "rb": 0.006, "mirror": true },
-    { "slot": "antler", "kind": "tube", "a": [0.80, 1.62, 0.12], "b": [0.74, 1.72, 0.10], "ra": 0.01, "rb": 0.005, "mirror": true },
-    { "slot": "foreleg_upper", "kind": "tube", "a": [0.29, 0.82, 0.12], "b": [0.29, 0.48, 0.11], "ra": 0.065, "rb": 0.035, "mirror": true },
-    { "slot": "foreleg_lower", "kind": "tube", "a": [0.29, 0.48, 0.11], "b": [0.30, 0.04, 0.11], "ra": 0.028, "rb": 0.022, "mirror": true },
-    { "slot": "foreleg_lower", "kind": "ellipsoid", "c": [0.31, 0.025, 0.11], "r": [0.04, 0.025, 0.028], "mirror": true },
-    { "slot": "hindleg_upper", "kind": "tube", "a": [-0.50, 0.86, 0.12], "b": [-0.60, 0.52, 0.11], "ra": 0.085, "rb": 0.035, "mirror": true },
-    { "slot": "hindleg_lower", "kind": "tube", "a": [-0.60, 0.52, 0.11], "b": [-0.55, 0.04, 0.11], "ra": 0.028, "rb": 0.022, "mirror": true },
-    { "slot": "hindleg_lower", "kind": "ellipsoid", "c": [-0.54, 0.025, 0.11], "r": [0.04, 0.025, 0.028], "mirror": true },
-    { "slot": "tail", "kind": "ellipsoid", "c": [-0.74, 1.0, 0], "r": [0.04, 0.08, 0.04] },
-    { "slot": "tenderloin", "kind": "tube", "a": [0.0, 1.12, 0.045], "b": [-0.43, 1.12, 0.045], "ra": 0.025, "rb": 0.03, "mirror": true, "internal": true }
+ "id": "deer",
+ "name": "Deer (Venison)",
+ "icon": "🦌",
+ "summary": "Deer are usually processed by hunters or game butchers rather than to a formal retail standard. The usual approach is to bone the animal out muscle by muscle: tenderloins, front shoulders, backstraps, hindquarters, then neck, ribs and trim for grinding. Venison is very lean, so fat is often added when grinding.",
+ "safeTempC": 74,
+ "body": {
+  "xFront": 0.72,
+  "xRear": -0.72,
+  "profile": [
+   [
+    0.0,
+    0.09,
+    0.12,
+    1.22
+   ],
+   [
+    0.1,
+    0.12,
+    0.17,
+    1.14
+   ],
+   [
+    0.2,
+    0.18,
+    0.26,
+    1.03
+   ],
+   [
+    0.4,
+    0.21,
+    0.28,
+    1.0
+   ],
+   [
+    0.65,
+    0.21,
+    0.26,
+    1.01
+   ],
+   [
+    0.86,
+    0.19,
+    0.26,
+    1.03
+   ],
+   [
+    0.96,
+    0.14,
+    0.21,
+    1.05
+   ],
+   [
+    1.0,
+    0.03,
+    0.06,
+    1.06
+   ]
+  ]
+ },
+ "bones": {
+  "ribT": [
+   0.24,
+   0.6
   ],
-  "yieldInfo": {
-    "start": "Live weight",
-    "stages": [
-      { "label": "Field-dressed weight", "pct": [75, 80], "note": "After removing the entrails." },
-      { "label": "Boneless meat", "pct": [40, 55], "note": "Share of field-dressed weight. Shot damage and trimming lower it." }
-    ]
+  "ribCount": 13,
+  "pelvisT": 0.86,
+  "scapulaT": 0.28
+ },
+ "shapes": [
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    0.86,
+    1.34,
+    0
+   ],
+   "r": [
+    0.15,
+    0.09,
+    0.08
+   ]
   },
-  "maps": [
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    1.0,
+    1.29,
+    0
+   ],
+   "r": [
+    0.08,
+    0.055,
+    0.05
+   ]
+  },
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    0.79,
+    1.47,
+    0.09
+   ],
+   "r": [
+    0.03,
+    0.07,
+    0.04
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "antler",
+   "kind": "tube",
+   "a": [
+    0.84,
+    1.42,
+    0.04
+   ],
+   "b": [
+    0.8,
+    1.62,
+    0.12
+   ],
+   "ra": 0.016,
+   "rb": 0.01,
+   "mirror": true
+  },
+  {
+   "slot": "antler",
+   "kind": "tube",
+   "a": [
+    0.81,
+    1.55,
+    0.1
+   ],
+   "b": [
+    0.92,
+    1.66,
+    0.14
+   ],
+   "ra": 0.011,
+   "rb": 0.006,
+   "mirror": true
+  },
+  {
+   "slot": "antler",
+   "kind": "tube",
+   "a": [
+    0.8,
+    1.62,
+    0.12
+   ],
+   "b": [
+    0.74,
+    1.72,
+    0.1
+   ],
+   "ra": 0.01,
+   "rb": 0.005,
+   "mirror": true
+  },
+  {
+   "slot": "foreleg_lower",
+   "kind": "tube",
+   "a": [
+    0.29,
+    0.48,
+    0.11
+   ],
+   "b": [
+    0.3,
+    0.04,
+    0.11
+   ],
+   "ra": 0.028,
+   "rb": 0.022,
+   "mirror": true
+  },
+  {
+   "slot": "foreleg_lower",
+   "kind": "ellipsoid",
+   "c": [
+    0.31,
+    0.025,
+    0.11
+   ],
+   "r": [
+    0.04,
+    0.025,
+    0.028
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hindleg_lower",
+   "kind": "tube",
+   "a": [
+    -0.6,
+    0.52,
+    0.11
+   ],
+   "b": [
+    -0.55,
+    0.04,
+    0.11
+   ],
+   "ra": 0.028,
+   "rb": 0.022,
+   "mirror": true
+  },
+  {
+   "slot": "hindleg_lower",
+   "kind": "ellipsoid",
+   "c": [
+    -0.54,
+    0.025,
+    0.11
+   ],
+   "r": [
+    0.04,
+    0.025,
+    0.028
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "tail",
+   "kind": "ellipsoid",
+   "c": [
+    -0.74,
+    1.0,
+    0
+   ],
+   "r": [
+    0.04,
+    0.08,
+    0.04
+   ]
+  }
+ ],
+ "yieldInfo": {
+  "start": "Live weight",
+  "stages": [
+   {
+    "label": "Field-dressed weight",
+    "pct": [
+     75,
+     80
+    ],
+    "note": "After removing the entrails."
+   },
+   {
+    "label": "Boneless meat",
+    "pct": [
+     40,
+     55
+    ],
+    "note": "Share of field-dressed weight. Shot damage and trimming lower it."
+   }
+  ]
+ },
+ "maps": [
+  {
+   "id": "na",
+   "standards": [
+    "CA",
+    "US"
+   ],
+   "note": "Hunters in Canada and the US use the same practical cuts: backstrap, tenderloin, shoulder, hindquarter (rounds), neck, ribs, flank and shanks.",
+   "slots": {},
+   "parts": [
     {
-      "id": "na",
-      "standards": ["CA", "US"],
-      "note": "Hunters in Canada and the US use the same practical cuts: backstrap, tenderloin, shoulder, hindquarter (rounds), neck, ribs, flank and shanks.",
-      "torso": [
-        { "part": "neck", "t": [0.0, 0.18], "a": [0.0, 1.0] },
-        { "part": "shoulder", "t": [0.18, 0.4], "a": [0.0, 0.7] },
-        { "part": "brisket", "t": [0.18, 0.4], "a": [0.7, 1.0] },
-        { "part": "backstrap", "t": [0.4, 0.8], "a": [0.0, 0.3] },
-        { "part": "ribs", "t": [0.4, 0.62], "a": [0.3, 1.0] },
-        { "part": "flank", "t": [0.62, 0.8], "a": [0.3, 1.0] },
-        { "part": "hindquarter", "t": [0.8, 1.0], "a": [0.0, 1.0] }
-      ],
-      "slots": { "foreleg_upper": "shanks", "hindleg_upper": "shanks", "tenderloin": "tenderloin" },
-      "parts": [
-        { "id": "neck", "names": { "CA": "Neck", "US": "Neck" }, "group": "neck",
-          "location": "Neck from the head to the shoulders.", "separation": "Cut off at the base of the neck in front of the shoulders, or bone it out along the vertebrae.", "bones": "Neck vertebrae.",
-          "uses": "Braise whole bone-in, or bone out for grind and sausage.", "tenderness": 2, "methods": ["Braise", "Slow cook", "Grind"],
-          "retail": [ { "name": "Bone-in neck roast", "aka": [], "method": "Braise", "note": "" }, { "name": "Neck meat for grind", "aka": [], "method": "Grind", "note": "" } ], "tip": "" },
-        { "id": "shoulder", "names": { "CA": "Shoulder (Front Quarter)", "US": "Shoulder (Front Quarter)" }, "group": "shoulder",
-          "location": "Front leg and shoulder blade.",
-          "separation": "The front leg has no bony joint to the body — lift the leg and cut through the muscle between the shoulder blade and the rib cage.",
-          "bones": "Shoulder blade, arm bone and forearm bones.",
-          "uses": "Lots of silverskin — braise, stew or grind. The flat iron and mock tender are worth saving.", "tenderness": 2, "methods": ["Braise", "Stew", "Grind", "Slow cook"],
-          "retail": [
-            { "name": "Shoulder roast", "aka": ["Bone-in shoulder"], "method": "Braise", "note": "" },
-            { "name": "Flat iron", "aka": ["Top blade"], "method": "Grill", "note": "Small on deer, but tender." },
-            { "name": "Stew meat", "aka": [], "method": "Stew", "note": "" },
-            { "name": "Ground venison & sausage", "aka": [], "method": "Grind", "note": "Often mixed 10–20% pork or beef fat." }
-          ], "tip": "" },
-        { "id": "brisket", "names": { "CA": "Brisket", "US": "Brisket" }, "group": "brisket",
-          "location": "Lower chest between the front legs.", "separation": "Trimmed off the breastbone after the shoulders are off.", "bones": "Breastbone.",
-          "uses": "Small and thin on deer — usually ground.", "tenderness": 1, "methods": ["Grind"],
-          "retail": [ { "name": "Brisket trim", "aka": [], "method": "Grind", "note": "" } ], "tip": "" },
-        { "id": "backstrap", "names": { "CA": "Backstrap (Loin)", "US": "Backstrap (Loin)" }, "group": "loin",
-          "location": "Along both sides of the spine on top of the ribs, from the shoulders to the hips.",
-          "separation": "Cut down along the backbone from hip to neck, then a second cut along the top of the ribs; peel the strap off and remove the silverskin.",
-          "bones": "Rests on the spine and the tops of the ribs — boneless once removed.",
-          "uses": "The most prized venison cut: medallions, butterfly steaks or whole roasts.", "tenderness": 5, "methods": ["Grill", "Pan-sear", "Roast"],
-          "retail": [
-            { "name": "Backstrap medallions", "aka": ["Loin medallions"], "method": "Pan-sear", "note": "" },
-            { "name": "Butterfly steaks", "aka": [], "method": "Grill", "note": "" },
-            { "name": "Whole backstrap", "aka": [], "method": "Roast", "note": "" },
-            { "name": "Bone-in loin chops", "aka": ["Venison rack chops (with ribs)"], "method": "Grill", "note": "Cut on a saw before boning." }
-          ], "tip": "Health Canada's safe internal temperature for deer is 74°C (165°F). Lean backstrap dries out fast, so watch it closely." },
-        { "id": "ribs", "names": { "CA": "Ribs", "US": "Ribs" }, "group": "rib",
-          "location": "Rib cage below the backstraps.", "separation": "Saw or cut along the spine, or bone out the rib meat.", "bones": "Rib bones.",
-          "uses": "Little meat and strong-tasting fat. Many hunters bone them out for grind; some smoke or braise them.", "tenderness": 1, "methods": ["Smoke", "Braise", "Grind"],
-          "retail": [ { "name": "Venison ribs", "aka": [], "method": "Smoke", "note": "Trim the fat — venison fat tastes waxy." }, { "name": "Rib meat", "aka": [], "method": "Grind", "note": "" } ], "tip": "" },
-        { "id": "flank", "names": { "CA": "Flank (Belly)", "US": "Flank (Belly)" }, "group": "flank",
-          "location": "Thin belly meat behind the ribs.", "separation": "Trim off along the belly line.", "bones": "Boneless.",
-          "uses": "Grind or jerky.", "tenderness": 1, "methods": ["Grind"],
-          "retail": [ { "name": "Belly / flank meat", "aka": [], "method": "Grind", "note": "" } ], "tip": "" },
-        { "id": "hindquarter", "names": { "CA": "Hindquarter (Haunch)", "US": "Hindquarter (Ham)" }, "group": "leg",
-          "location": "Hind leg and rump.",
-          "separation": "Cut along the pelvis and pop the ball-and-socket hip joint. Separate the muscles along their seams: top round, bottom round, eye of round, sirloin tip and rump.",
-          "bones": "Femur, pelvis and knee.",
-          "uses": "Lean steaks, roasts, jerky and schnitzel — cut by muscle rather than straight across.", "tenderness": 3, "methods": ["Roast", "Grill", "Pan-sear", "Marinate"],
-          "retail": [
-            { "name": "Top round", "aka": ["Inside round (CA)"], "method": "Roast", "note": "" },
-            { "name": "Bottom round", "aka": ["Outside round (CA)"], "method": "Roast", "note": "" },
-            { "name": "Eye of round", "aka": [], "method": "Marinate", "note": "Great for jerky." },
-            { "name": "Sirloin tip", "aka": ["Knuckle"], "method": "Grill", "note": "" },
-            { "name": "Rump roast", "aka": [], "method": "Roast", "note": "" }
-          ], "tip": "Seam-butchering each round muscle removes most of the silverskin, which is what makes venison chewy." },
-        { "id": "shanks", "names": { "CA": "Shanks", "US": "Shanks" }, "group": "shank",
-          "location": "Lower legs.", "separation": "Cut off below the elbow and knee joints.", "bones": "Shank bones.",
-          "uses": "Osso buco-style braise — very rich.", "tenderness": 1, "methods": ["Braise", "Slow cook"],
-          "retail": [ { "name": "Whole shank", "aka": [], "method": "Braise", "note": "" }, { "name": "Osso buco", "aka": [], "method": "Braise", "note": "" } ], "tip": "" },
-        { "id": "tenderloin", "names": { "CA": "Tenderloin", "US": "Tenderloin" }, "group": "tenderloin",
-          "location": "Inside the body cavity under the spine, in front of the hips. Turn on X-ray to see it.",
-          "separation": "Pull from inside the cavity with fingers and a knife tip. Take them out soon after field dressing or hanging — they dry out quickly.",
-          "bones": "None.",
-          "uses": "The most tender cut — quick sear.", "tenderness": 5, "methods": ["Pan-sear", "Grill"],
-          "retail": [ { "name": "Tenderloins", "aka": ["Inner loins", "Tenders"], "method": "Pan-sear", "note": "" } ], "tip": "" }
-      ],
-      "breakdown": [
-        { "title": "Skinned & hung", "detail": "Field dress, cool the carcass fast, then skin and hang it. Check CWD testing rules before moving the carcass.", "remove": [], "highlight": [] },
-        { "title": "Tenderloins first", "detail": "Reach inside and remove the tenderloins before they dry out.", "remove": ["tenderloin"], "highlight": [] },
-        { "title": "Front shoulders", "detail": "Pull each front leg out and cut through the muscle behind the shoulder blade — no joint to cut.", "remove": ["shoulder"], "highlight": [] },
-        { "title": "Backstraps", "detail": "Cut along the spine and down the rib tops, then peel the backstraps off.", "remove": ["backstrap"], "highlight": [] },
-        { "title": "Hindquarters", "detail": "Cut along the pelvis and pop the hip joint to free each hindquarter.", "remove": ["hindquarter"], "highlight": [] },
-        { "title": "Neck", "detail": "Bone the neck out, or saw it off for a braising roast.", "remove": ["neck"], "highlight": [] },
-        { "title": "Trim for grind", "detail": "Trim the flank, rib meat and brisket for grinding. Cut shanks off the shoulders and hindquarters.", "remove": ["flank", "ribs", "brisket", "shanks"], "highlight": [] }
-      ]
+     "id": "neck",
+     "names": {
+      "CA": "Neck",
+      "US": "Neck"
+     },
+     "group": "neck",
+     "location": "Neck from the head to the shoulders.",
+     "separation": "Cut off at the base of the neck in front of the shoulders, or bone it out along the vertebrae.",
+     "bones": "Neck vertebrae.",
+     "uses": "Braise whole bone-in, or bone out for grind and sausage.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Slow cook",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Bone-in neck roast",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Neck meat for grind",
+       "aka": [],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.18,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "how": "Bone out along the vertebrae; or keep bone-in as a braising roast.",
+       "cut": "Neck meat for grind"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.18,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Neck vertebrae"
+      }
+     ]
     },
     {
-      "id": "uk",
-      "standards": ["UK"],
-      "note": "UK game butchers sell venison as haunch, saddle, best end, shoulder, neck, shin and fillet.",
-      "torso": [
-        { "part": "neck", "t": [0.0, 0.18], "a": [0.0, 1.0] },
-        { "part": "shoulder", "t": [0.18, 0.4], "a": [0.0, 1.0] },
-        { "part": "best_end", "t": [0.4, 0.6], "a": [0.0, 0.5] },
-        { "part": "saddle", "t": [0.6, 0.8], "a": [0.0, 0.5] },
-        { "part": "breast", "t": [0.4, 0.8], "a": [0.5, 1.0] },
-        { "part": "haunch", "t": [0.8, 1.0], "a": [0.0, 1.0] }
-      ],
-      "slots": { "foreleg_upper": "shin", "hindleg_upper": "shin", "tenderloin": "fillet" },
-      "parts": [
-        { "id": "neck", "names": { "UK": "Neck" }, "group": "neck", "location": "Neck.", "separation": "Cut off in front of the shoulders.", "bones": "Neck vertebrae.",
-          "uses": "Slow braises and mince.", "tenderness": 2, "methods": ["Braise", "Grind"],
-          "retail": [ { "name": "Neck of venison", "aka": [], "method": "Braise", "note": "" } ], "tip": "" },
-        { "id": "shoulder", "names": { "UK": "Shoulder" }, "group": "shoulder", "location": "Front leg and shoulder.", "separation": "Cut through the muscle behind the shoulder blade.", "bones": "Blade and leg bones.",
-          "uses": "Diced for casseroles, mince, sausages.", "tenderness": 2, "methods": ["Stew", "Braise", "Grind"],
-          "retail": [ { "name": "Diced venison", "aka": [], "method": "Stew", "note": "" }, { "name": "Venison mince", "aka": ["Ground venison (CA/US)"], "method": "Grind", "note": "" } ], "tip": "" },
-        { "id": "best_end", "names": { "UK": "Best End (Rack)" }, "group": "rib", "location": "Rib section of the back.", "separation": "Cut from the saddle at the last rib.", "bones": "Rib bones.",
-          "uses": "Racks and cutlets.", "tenderness": 5, "methods": ["Roast", "Grill"],
-          "retail": [ { "name": "Rack of venison", "aka": [], "method": "Roast", "note": "" } ], "tip": "" },
-        { "id": "saddle", "names": { "UK": "Saddle (Loin)" }, "group": "loin", "location": "Back between the ribs and the haunch.", "separation": "Cut from the best end and haunch.", "bones": "Lumbar vertebrae.",
-          "uses": "Loin steaks and roasts.", "tenderness": 5, "methods": ["Roast", "Pan-sear"],
-          "retail": [ { "name": "Venison loin", "aka": ["Backstrap (CA/US)"], "method": "Pan-sear", "note": "" } ], "tip": "" },
-        { "id": "breast", "names": { "UK": "Breast & Belly" }, "group": "belly", "location": "Rib cage underside and belly.", "separation": "Cut across the ribs below the loin.", "bones": "Rib ends.",
-          "uses": "Mince and sausages.", "tenderness": 1, "methods": ["Grind"],
-          "retail": [ { "name": "Trim for mince", "aka": [], "method": "Grind", "note": "" } ], "tip": "" },
-        { "id": "haunch", "names": { "UK": "Haunch" }, "group": "leg", "location": "Hind leg.", "separation": "Cut along the pelvis through the hip joint.", "bones": "Femur and pelvis.",
-          "uses": "Roasting joints and haunch steaks.", "tenderness": 3, "methods": ["Roast", "Grill"],
-          "retail": [ { "name": "Haunch joint", "aka": ["Hindquarter roast (CA/US)"], "method": "Roast", "note": "" }, { "name": "Haunch steaks", "aka": [], "method": "Grill", "note": "" } ], "tip": "" },
-        { "id": "shin", "names": { "UK": "Shin / Shank" }, "group": "shank", "location": "Lower legs.", "separation": "Cut off at the joints.", "bones": "Shank bones.",
-          "uses": "Braised.", "tenderness": 1, "methods": ["Braise"],
-          "retail": [ { "name": "Venison shank", "aka": [], "method": "Braise", "note": "" } ], "tip": "" },
-        { "id": "fillet", "names": { "UK": "Fillet" }, "group": "tenderloin", "location": "Inside under the spine. Turn on X-ray to see it.", "separation": "Pulled from inside the cavity.", "bones": "None.",
-          "uses": "Quick searing.", "tenderness": 5, "methods": ["Pan-sear"],
-          "retail": [ { "name": "Venison fillet", "aka": ["Tenderloin (CA/US)"], "method": "Pan-sear", "note": "" } ], "tip": "" }
-      ],
-      "breakdown": [
-        { "title": "Skinned & hung", "detail": "Field dress, cool quickly, skin and hang.", "remove": [], "highlight": [] },
-        { "title": "Fillets", "detail": "Remove the fillets from inside the cavity.", "remove": ["fillet"], "highlight": [] },
-        { "title": "Shoulders", "detail": "Cut each shoulder away behind the blade.", "remove": ["shoulder"], "highlight": [] },
-        { "title": "Haunches", "detail": "Take off the haunches through the hip joints.", "remove": ["haunch", "shin"], "highlight": [] },
-        { "title": "Neck & breast", "detail": "Remove the neck and trim the breast & belly.", "remove": ["neck", "breast"], "highlight": [] },
-        { "title": "Saddle & best end", "detail": "Saw the back into best end and saddle, or bone out the loins.", "remove": [], "highlight": ["best_end", "saddle"] }
-      ]
+     "id": "shoulder",
+     "names": {
+      "CA": "Shoulder (Front Quarter)",
+      "US": "Shoulder (Front Quarter)"
+     },
+     "group": "shoulder",
+     "location": "Front leg and shoulder blade.",
+     "separation": "The front leg has no bony joint to the body — lift the leg and cut through the muscle between the shoulder blade and the rib cage.",
+     "bones": "Shoulder blade, arm bone and forearm bones.",
+     "uses": "Lots of silverskin — braise, stew or grind. The flat iron and mock tender are worth saving.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Stew",
+      "Grind",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Shoulder roast",
+       "aka": [
+        "Bone-in shoulder"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Flat iron",
+       "aka": [
+        "Top blade"
+       ],
+       "method": "Grill",
+       "note": "Small on deer, but tender."
+      },
+      {
+       "name": "Stew meat",
+       "aka": [],
+       "method": "Stew",
+       "note": ""
+      },
+      {
+       "name": "Ground venison & sausage",
+       "aka": [],
+       "method": "Grind",
+       "note": "Often mixed 10–20% pork or beef fat."
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.3
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.4,
+          0.3
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "how": "Lift the top blade off the shoulder blade.",
+       "cut": "Flat iron"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.3
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.4,
+          0.3
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "label": "Shoulder blade"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.3
+         ],
+         [
+          0.4,
+          0.3
+         ],
+         [
+          0.4,
+          0.7
+         ],
+         [
+          0.18,
+          0.7
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Bone-in for braising, or bone out for stew and grind.",
+       "cut": "Shoulder roast"
+      },
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.35,
+          0
+         ],
+         [
+          0.35,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Ground venison & sausage"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.35,
+          0
+         ],
+         [
+          0.35,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Arm bone"
+      }
+     ]
+    },
+    {
+     "id": "brisket",
+     "names": {
+      "CA": "Brisket",
+      "US": "Brisket"
+     },
+     "group": "brisket",
+     "location": "Lower chest between the front legs.",
+     "separation": "Trimmed off the breastbone after the shoulders are off.",
+     "bones": "Breastbone.",
+     "uses": "Small and thin on deer — usually ground.",
+     "tenderness": 1,
+     "methods": [
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Brisket trim",
+       "aka": [],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "trim",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.7
+         ],
+         [
+          0.4,
+          0.7
+         ],
+         [
+          0.4,
+          1
+         ],
+         [
+          0.18,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "cut": "Brisket trim"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.7
+         ],
+         [
+          0.4,
+          0.7
+         ],
+         [
+          0.4,
+          1
+         ],
+         [
+          0.18,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Breastbone"
+      }
+     ]
+    },
+    {
+     "id": "backstrap",
+     "names": {
+      "CA": "Backstrap (Loin)",
+      "US": "Backstrap (Loin)"
+     },
+     "group": "loin",
+     "location": "Along both sides of the spine on top of the ribs, from the shoulders to the hips.",
+     "separation": "Cut down along the backbone from hip to neck, then a second cut along the top of the ribs; peel the strap off and remove the silverskin.",
+     "bones": "Rests on the spine and the tops of the ribs — boneless once removed.",
+     "uses": "The most prized venison cut: medallions, butterfly steaks or whole roasts.",
+     "tenderness": 5,
+     "methods": [
+      "Grill",
+      "Pan-sear",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Backstrap medallions",
+       "aka": [
+        "Loin medallions"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      },
+      {
+       "name": "Butterfly steaks",
+       "aka": [],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Whole backstrap",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Bone-in loin chops",
+       "aka": [
+        "Venison rack chops (with ribs)"
+       ],
+       "method": "Grill",
+       "note": "Cut on a saw before boning."
+      }
+     ],
+     "tip": "Health Canada's safe internal temperature for deer is 74°C (165°F). Lean backstrap dries out fast, so watch it closely.",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.07
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.8,
+          0
+         ],
+         [
+          0.7986,
+          0.07
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Spine"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.07
+         ],
+         [
+          0.62,
+          0.07
+         ],
+         [
+          0.62,
+          0.3
+         ],
+         [
+          0.4,
+          0.3
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "sliceT": 0.03,
+       "how": "Remove all silverskin, then cut 2.5 cm (1 in) medallions.",
+       "cut": "Backstrap medallions"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.62,
+          0.07
+         ],
+         [
+          0.7986,
+          0.07
+         ],
+         [
+          0.794,
+          0.3
+         ],
+         [
+          0.62,
+          0.3
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "sliceT": 0.035,
+       "how": "Cut 5 cm (2 in) pieces and slice almost through to open like a book.",
+       "cut": "Butterfly steaks"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.07
+         ],
+         [
+          0.7986,
+          0.07
+         ],
+         [
+          0.794,
+          0.3
+         ],
+         [
+          0.4,
+          0.3
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Rib tops & vertebrae"
+      }
+     ]
+    },
+    {
+     "id": "ribs",
+     "names": {
+      "CA": "Ribs",
+      "US": "Ribs"
+     },
+     "group": "rib",
+     "location": "Rib cage below the backstraps.",
+     "separation": "Saw or cut along the spine, or bone out the rib meat.",
+     "bones": "Rib bones.",
+     "uses": "Little meat and strong-tasting fat. Many hunters bone them out for grind; some smoke or braise them.",
+     "tenderness": 1,
+     "methods": [
+      "Smoke",
+      "Braise",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Venison ribs",
+       "aka": [],
+       "method": "Smoke",
+       "note": "Trim the fat — venison fat tastes waxy."
+      },
+      {
+       "name": "Rib meat",
+       "aka": [],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.3
+         ],
+         [
+          0.62,
+          0.3
+         ],
+         [
+          0.62,
+          1
+         ],
+         [
+          0.4,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "cut": "Venison ribs"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.3
+         ],
+         [
+          0.62,
+          0.3
+         ],
+         [
+          0.62,
+          1
+         ],
+         [
+          0.4,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "cut": "Rib meat"
+      }
+     ]
+    },
+    {
+     "id": "flank",
+     "names": {
+      "CA": "Flank (Belly)",
+      "US": "Flank (Belly)"
+     },
+     "group": "flank",
+     "location": "Thin belly meat behind the ribs.",
+     "separation": "Trim off along the belly line.",
+     "bones": "Boneless.",
+     "uses": "Grind or jerky.",
+     "tenderness": 1,
+     "methods": [
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Belly / flank meat",
+       "aka": [],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.62,
+          0.3
+         ],
+         [
+          0.794,
+          0.3
+         ],
+         [
+          0.78,
+          1
+         ],
+         [
+          0.62,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Belly / flank meat"
+      }
+     ]
+    },
+    {
+     "id": "hindquarter",
+     "names": {
+      "CA": "Hindquarter (Haunch)",
+      "US": "Hindquarter (Ham)"
+     },
+     "group": "leg",
+     "location": "Hind leg and rump.",
+     "separation": "Cut along the pelvis and pop the ball-and-socket hip joint. Separate the muscles along their seams: top round, bottom round, eye of round, sirloin tip and rump.",
+     "bones": "Femur, pelvis and knee.",
+     "uses": "Lean steaks, roasts, jerky and schnitzel — cut by muscle rather than straight across.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Grill",
+      "Pan-sear",
+      "Marinate"
+     ],
+     "retail": [
+      {
+       "name": "Top round",
+       "aka": [
+        "Inside round (CA)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Bottom round",
+       "aka": [
+        "Outside round (CA)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Eye of round",
+       "aka": [],
+       "method": "Marinate",
+       "note": "Great for jerky."
+      },
+      {
+       "name": "Sirloin tip",
+       "aka": [
+        "Knuckle"
+       ],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Rump roast",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "Seam-butchering each round muscle removes most of the silverskin, which is what makes venison chewy.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.793,
+          0.35
+         ],
+         [
+          0.8,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.0,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Rump roast"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.793,
+          0.35
+         ],
+         [
+          0.8,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.0,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Pelvis"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.793,
+          0.35
+         ],
+         [
+          1.0,
+          0.35
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.78,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Bottom round"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.5,
+          0.875
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          0.125
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Sirloin tip"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0.5,
+          0.125
+         ],
+         [
+          0.5,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Bottom round"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.5,
+          0.4
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "how": "Seam out; perfect for jerky.",
+       "cut": "Eye of round"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.5,
+          0.6
+         ],
+         [
+          0.5,
+          0.875
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "how": "Seam out from the inside of the leg — the best roast or steaks.",
+       "cut": "Top round"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Femur"
+      }
+     ]
+    },
+    {
+     "id": "shanks",
+     "names": {
+      "CA": "Shanks",
+      "US": "Shanks"
+     },
+     "group": "shank",
+     "location": "Lower legs.",
+     "separation": "Cut off below the elbow and knee joints.",
+     "bones": "Shank bones.",
+     "uses": "Osso buco-style braise — very rich.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Whole shank",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Osso buco",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.35,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.35,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "sliceT": 0.12,
+       "cut": "Osso buco"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.35,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.35,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "sliceT": 0.12,
+       "cut": "Osso buco"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      }
+     ]
+    },
+    {
+     "id": "tenderloin",
+     "names": {
+      "CA": "Tenderloin",
+      "US": "Tenderloin"
+     },
+     "group": "tenderloin",
+     "location": "Inside the body cavity under the spine, in front of the hips. Turn on X-ray to see it.",
+     "separation": "Pull from inside the cavity with fingers and a knife tip. Take them out soon after field dressing or hanging — they dry out quickly.",
+     "bones": "None.",
+     "uses": "The most tender cut — quick sear.",
+     "tenderness": 5,
+     "methods": [
+      "Pan-sear",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Tenderloins",
+       "aka": [
+        "Inner loins",
+        "Tenders"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Pull out by hand from inside the cavity.",
+       "cut": "Tenderloins"
+      }
+     ]
     }
-  ]
+   ],
+   "breakdown": [
+    {
+     "title": "Skinned & hung",
+     "detail": "Field dress, cool the carcass fast, then skin and hang it. Check CWD testing rules before moving the carcass.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Tenderloins first",
+     "detail": "Reach inside and remove the tenderloins before they dry out.",
+     "remove": [
+      "tenderloin"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Front shoulders",
+     "detail": "Pull each front leg out and cut through the muscle behind the shoulder blade — no joint to cut.",
+     "remove": [
+      "shoulder"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Backstraps",
+     "detail": "Cut along the spine and down the rib tops, then peel the backstraps off.",
+     "remove": [
+      "backstrap"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Hindquarters",
+     "detail": "Cut along the pelvis and pop the hip joint to free each hindquarter.",
+     "remove": [
+      "hindquarter"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Neck",
+     "detail": "Bone the neck out, or saw it off for a braising roast.",
+     "remove": [
+      "neck"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Trim for grind",
+     "detail": "Trim the flank, rib meat and brisket for grinding. Cut shanks off the shoulders and hindquarters.",
+     "remove": [
+      "flank",
+      "ribs",
+      "brisket",
+      "shanks"
+     ],
+     "highlight": []
+    }
+   ],
+   "regions": [
+    {
+     "part": "neck",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.18,
+        0
+       ],
+       [
+        0.18,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.18,
+        0
+       ],
+       [
+        0.4,
+        0
+       ],
+       [
+        0.4,
+        0.7
+       ],
+       [
+        0.18,
+        0.7
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "brisket",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.18,
+        0.7
+       ],
+       [
+        0.4,
+        0.7
+       ],
+       [
+        0.4,
+        1
+       ],
+       [
+        0.18,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "backstrap",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.4,
+        0
+       ],
+       [
+        0.8,
+        0
+       ],
+       [
+        0.794,
+        0.3
+       ],
+       [
+        0.4,
+        0.3
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "ribs",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.4,
+        0.3
+       ],
+       [
+        0.62,
+        0.3
+       ],
+       [
+        0.62,
+        1
+       ],
+       [
+        0.4,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "flank",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.62,
+        0.3
+       ],
+       [
+        0.794,
+        0.3
+       ],
+       [
+        0.78,
+        1
+       ],
+       [
+        0.62,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "hindquarter",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.8,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.78,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.35,
+        0
+       ],
+       [
+        0.35,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shanks",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0.35,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.35,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "hindquarter",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shanks",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0.5,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "tenderloin",
+     "loft": "tenderloin",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "standards": [
+    "UK"
+   ],
+   "note": "UK game butchers sell venison as haunch, saddle, best end, shoulder, neck, shin and fillet.",
+   "slots": {},
+   "parts": [
+    {
+     "id": "neck",
+     "names": {
+      "UK": "Neck"
+     },
+     "group": "neck",
+     "location": "Neck.",
+     "separation": "Cut off in front of the shoulders.",
+     "bones": "Neck vertebrae.",
+     "uses": "Slow braises and mince.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Neck of venison",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.18,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Neck of venison"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.18,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Neck vertebrae"
+      }
+     ]
+    },
+    {
+     "id": "shoulder",
+     "names": {
+      "UK": "Shoulder"
+     },
+     "group": "shoulder",
+     "location": "Front leg and shoulder.",
+     "separation": "Cut through the muscle behind the shoulder blade.",
+     "bones": "Blade and leg bones.",
+     "uses": "Diced for casseroles, mince, sausages.",
+     "tenderness": 2,
+     "methods": [
+      "Stew",
+      "Braise",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Diced venison",
+       "aka": [],
+       "method": "Stew",
+       "note": ""
+      },
+      {
+       "name": "Venison mince",
+       "aka": [
+        "Ground venison (CA/US)"
+       ],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.4,
+          1
+         ],
+         [
+          0.18,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Diced venison"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.4,
+          1
+         ],
+         [
+          0.18,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Shoulder blade"
+      },
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.35,
+          0
+         ],
+         [
+          0.35,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Venison mince"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.35,
+          0
+         ],
+         [
+          0.35,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Arm bone"
+      }
+     ]
+    },
+    {
+     "id": "best_end",
+     "names": {
+      "UK": "Best End (Rack)"
+     },
+     "group": "rib",
+     "location": "Rib section of the back.",
+     "separation": "Cut from the saddle at the last rib.",
+     "bones": "Rib bones.",
+     "uses": "Racks and cutlets.",
+     "tenderness": 5,
+     "methods": [
+      "Roast",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Rack of venison",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.07
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.6,
+          0
+         ],
+         [
+          0.6,
+          0.07
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Spine"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.07
+         ],
+         [
+          0.6,
+          0.07
+         ],
+         [
+          0.6,
+          0.5
+         ],
+         [
+          0.4,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Rack of venison"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.07
+         ],
+         [
+          0.6,
+          0.07
+         ],
+         [
+          0.6,
+          0.5
+         ],
+         [
+          0.4,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Rib bones"
+      }
+     ]
+    },
+    {
+     "id": "saddle",
+     "names": {
+      "UK": "Saddle (Loin)"
+     },
+     "group": "loin",
+     "location": "Back between the ribs and the haunch.",
+     "separation": "Cut from the best end and haunch.",
+     "bones": "Lumbar vertebrae.",
+     "uses": "Loin steaks and roasts.",
+     "tenderness": 5,
+     "methods": [
+      "Roast",
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Venison loin",
+       "aka": [
+        "Backstrap (CA/US)"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.6,
+          0.07
+         ],
+         [
+          0.6,
+          0
+         ],
+         [
+          0.8,
+          0
+         ],
+         [
+          0.7986,
+          0.07
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Spine"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.6,
+          0.35
+         ],
+         [
+          0.6,
+          0.07
+         ],
+         [
+          0.7986,
+          0.07
+         ],
+         [
+          0.793,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "sliceT": 0.035,
+       "cut": "Venison loin"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.6,
+          0.35
+         ],
+         [
+          0.6,
+          0.07
+         ],
+         [
+          0.7986,
+          0.07
+         ],
+         [
+          0.793,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Spine"
+      },
+      {
+       "kind": "trim",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.6,
+          0.35
+         ],
+         [
+          0.793,
+          0.35
+         ],
+         [
+          0.79,
+          0.5
+         ],
+         [
+          0.6,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Saddle flap"
+      }
+     ]
+    },
+    {
+     "id": "breast",
+     "names": {
+      "UK": "Breast & Belly"
+     },
+     "group": "belly",
+     "location": "Rib cage underside and belly.",
+     "separation": "Cut across the ribs below the loin.",
+     "bones": "Rib ends.",
+     "uses": "Mince and sausages.",
+     "tenderness": 1,
+     "methods": [
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Trim for mince",
+       "aka": [],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "trim",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.5
+         ],
+         [
+          0.79,
+          0.5
+         ],
+         [
+          0.78,
+          1
+         ],
+         [
+          0.4,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Trim for mince"
+      }
+     ]
+    },
+    {
+     "id": "haunch",
+     "names": {
+      "UK": "Haunch"
+     },
+     "group": "leg",
+     "location": "Hind leg.",
+     "separation": "Cut along the pelvis through the hip joint.",
+     "bones": "Femur and pelvis.",
+     "uses": "Roasting joints and haunch steaks.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Haunch joint",
+       "aka": [
+        "Hindquarter roast (CA/US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Haunch steaks",
+       "aka": [],
+       "method": "Grill",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.8,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.78,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Haunch joint"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.5,
+          0.875
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          0.125
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Haunch joint"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0.5,
+          0.125
+         ],
+         [
+          0.5,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Haunch steaks"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.5,
+          0.4
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Haunch steaks"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.5,
+          0.6
+         ],
+         [
+          0.5,
+          0.875
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Haunch joint"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Femur"
+      }
+     ]
+    },
+    {
+     "id": "shin",
+     "names": {
+      "UK": "Shin / Shank"
+     },
+     "group": "shank",
+     "location": "Lower legs.",
+     "separation": "Cut off at the joints.",
+     "bones": "Shank bones.",
+     "uses": "Braised.",
+     "tenderness": 1,
+     "methods": [
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Venison shank",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.35,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.35,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Venison shank"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.35,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.35,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Venison shank"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      }
+     ]
+    },
+    {
+     "id": "fillet",
+     "names": {
+      "UK": "Fillet"
+     },
+     "group": "tenderloin",
+     "location": "Inside under the spine. Turn on X-ray to see it.",
+     "separation": "Pulled from inside the cavity.",
+     "bones": "None.",
+     "uses": "Quick searing.",
+     "tenderness": 5,
+     "methods": [
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Venison fillet",
+       "aka": [
+        "Tenderloin (CA/US)"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Venison fillet"
+      }
+     ]
+    }
+   ],
+   "breakdown": [
+    {
+     "title": "Skinned & hung",
+     "detail": "Field dress, cool quickly, skin and hang.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Fillets",
+     "detail": "Remove the fillets from inside the cavity.",
+     "remove": [
+      "fillet"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Shoulders",
+     "detail": "Cut each shoulder away behind the blade.",
+     "remove": [
+      "shoulder"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Haunches",
+     "detail": "Take off the haunches through the hip joints.",
+     "remove": [
+      "haunch",
+      "shin"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Neck & breast",
+     "detail": "Remove the neck and trim the breast & belly.",
+     "remove": [
+      "neck",
+      "breast"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Saddle & best end",
+     "detail": "Saw the back into best end and saddle, or bone out the loins.",
+     "remove": [],
+     "highlight": [
+      "best_end",
+      "saddle"
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "part": "neck",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.18,
+        0
+       ],
+       [
+        0.18,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.18,
+        0
+       ],
+       [
+        0.4,
+        0
+       ],
+       [
+        0.4,
+        1
+       ],
+       [
+        0.18,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "best_end",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.4,
+        0
+       ],
+       [
+        0.6,
+        0
+       ],
+       [
+        0.6,
+        0.5
+       ],
+       [
+        0.4,
+        0.5
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "saddle",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.6,
+        0
+       ],
+       [
+        0.8,
+        0
+       ],
+       [
+        0.79,
+        0.5
+       ],
+       [
+        0.6,
+        0.5
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "breast",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.4,
+        0.5
+       ],
+       [
+        0.79,
+        0.5
+       ],
+       [
+        0.78,
+        1
+       ],
+       [
+        0.4,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "haunch",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.8,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.78,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.35,
+        0
+       ],
+       [
+        0.35,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shin",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0.35,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.35,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "haunch",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shin",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0.5,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "fillet",
+     "loft": "tenderloin",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "lofts": {
+  "foreleg": {
+   "knots": [
+    [
+     0.29,
+     0.92,
+     0.12,
+     0.075,
+     0.09
+    ],
+    [
+     0.29,
+     0.68,
+     0.12,
+     0.055,
+     0.065
+    ],
+    [
+     0.29,
+     0.48,
+     0.11,
+     0.035,
+     0.04
+    ]
+   ]
+  },
+  "hindleg": {
+   "knots": [
+    [
+     -0.5,
+     0.95,
+     0.1,
+     0.1,
+     0.14
+    ],
+    [
+     -0.53,
+     0.72,
+     0.12,
+     0.075,
+     0.1
+    ],
+    [
+     -0.6,
+     0.52,
+     0.11,
+     0.035,
+     0.04
+    ]
+   ]
+  },
+  "tenderloin": {
+   "internal": true,
+   "knots": [
+    [
+     0.0,
+     1.12,
+     0.04,
+     0.016,
+     0.014
+    ],
+    [
+     -0.2,
+     1.12,
+     0.045,
+     0.024,
+     0.02
+    ],
+    [
+     -0.43,
+     1.11,
+     0.045,
+     0.028,
+     0.024
+    ]
+   ]
+  }
+ }
 }

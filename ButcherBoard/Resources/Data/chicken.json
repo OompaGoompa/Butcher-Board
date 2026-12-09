@@ -1,143 +1,1383 @@
 {
-  "id": "chicken",
-  "name": "Chicken",
-  "icon": "🐔",
-  "summary": "A chicken is broken down by joints rather than saws. The standard 8-piece cut gives two breasts, two wings, two thighs and two drumsticks, with the back and neck left for stock. Find the joints by feel and cut through cartilage, not bone.",
-  "safeTempC": 74,
-  "body": {
-    "xFront": 0.45,
-    "xRear": -0.45,
-    "profile": [
-      [0.00, 0.13, 0.15, 0.80],
-      [0.10, 0.22, 0.26, 0.74],
-      [0.25, 0.28, 0.32, 0.70],
-      [0.50, 0.29, 0.32, 0.70],
-      [0.75, 0.26, 0.28, 0.73],
-      [0.92, 0.18, 0.20, 0.77],
-      [1.00, 0.04, 0.06, 0.80]
-    ]
-  },
-  "bones": { "ribT": [0.3, 0.7], "ribCount": 7, "pelvisT": 0.8, "scapulaT": 0.25 },
-  "shapes": [
-    { "slot": "neck", "kind": "tube", "a": [0.40, 0.84, 0], "b": [0.55, 1.10, 0], "ra": 0.10, "rb": 0.065 },
-    { "slot": "head", "kind": "ellipsoid", "c": [0.60, 1.16, 0], "r": [0.09, 0.08, 0.07] },
-    { "slot": "head", "kind": "tube", "a": [0.67, 1.15, 0], "b": [0.76, 1.13, 0], "ra": 0.03, "rb": 0.005 },
-    { "slot": "comb", "kind": "ellipsoid", "c": [0.60, 1.26, 0], "r": [0.07, 0.05, 0.015] },
-    { "slot": "comb", "kind": "ellipsoid", "c": [0.66, 1.05, 0], "r": [0.02, 0.04, 0.015] },
-    { "slot": "wing_drumette", "kind": "tube", "a": [0.25, 0.88, 0.25], "b": [0.08, 0.82, 0.30], "ra": 0.055, "rb": 0.045, "mirror": true },
-    { "slot": "wing_flat", "kind": "tube", "a": [0.08, 0.82, 0.30], "b": [-0.18, 0.86, 0.29], "ra": 0.04, "rb": 0.035, "mirror": true },
-    { "slot": "wing_tip", "kind": "tube", "a": [-0.18, 0.86, 0.29], "b": [-0.32, 0.84, 0.26], "ra": 0.03, "rb": 0.012, "mirror": true },
-    { "slot": "thigh_upper", "kind": "tube", "a": [-0.15, 0.55, 0.16], "b": [-0.08, 0.35, 0.15], "ra": 0.11, "rb": 0.08, "mirror": true },
-    { "slot": "drumstick", "kind": "tube", "a": [-0.08, 0.35, 0.15], "b": [-0.06, 0.16, 0.13], "ra": 0.075, "rb": 0.035, "mirror": true },
-    { "slot": "foot", "kind": "tube", "a": [-0.06, 0.16, 0.13], "b": [-0.04, 0.03, 0.12], "ra": 0.022, "rb": 0.018, "mirror": true },
-    { "slot": "foot", "kind": "tube", "a": [-0.04, 0.02, 0.12], "b": [0.07, 0.015, 0.12], "ra": 0.013, "rb": 0.008, "mirror": true },
-    { "slot": "foot", "kind": "tube", "a": [-0.04, 0.02, 0.12], "b": [0.05, 0.015, 0.19], "ra": 0.012, "rb": 0.007, "mirror": true },
-    { "slot": "foot", "kind": "tube", "a": [-0.04, 0.02, 0.12], "b": [-0.10, 0.015, 0.12], "ra": 0.012, "rb": 0.007, "mirror": true },
-    { "slot": "tail", "kind": "ellipsoid", "c": [-0.47, 0.86, 0], "r": [0.06, 0.07, 0.05] },
-    { "slot": "tenderloin", "kind": "tube", "a": [0.30, 0.50, 0.07], "b": [0.02, 0.46, 0.07], "ra": 0.03, "rb": 0.02, "mirror": true, "internal": true }
-  ],
-  "yieldInfo": {
-    "start": "Live weight",
-    "stages": [
-      { "label": "Dressed (ready-to-cook) weight", "pct": [70, 76], "note": "Feathers, blood, head, feet and guts removed." },
-      { "label": "Meat off the bone (with skin)", "pct": [50, 65], "note": "Share of dressed weight." }
-    ]
-  },
-  "maps": [
-    {
-      "id": "all",
-      "standards": ["CA", "US", "UK"],
-      "note": "Chicken parts are the same everywhere — only a few names change (UK: fillet, mini fillet, carcass).",
-      "torso": [
-        { "part": "back", "t": [0.0, 1.0], "a": [0.0, 0.38] },
-        { "part": "breast", "t": [0.0, 0.6], "a": [0.38, 1.0] },
-        { "part": "thigh", "t": [0.6, 0.95], "a": [0.38, 0.8] },
-        { "part": "back", "t": [0.6, 0.95], "a": [0.8, 1.0] },
-        { "part": "back", "t": [0.95, 1.0], "a": [0.38, 1.0] }
-      ],
-      "slots": {
-        "neck": "neck",
-        "wing_drumette": "drumette",
-        "wing_flat": "flat",
-        "wing_tip": "wingtip",
-        "thigh_upper": "thigh",
-        "drumstick": "drumstick",
-        "foot": "feet",
-        "tail": "back",
-        "tenderloin": "tender"
-      },
-      "parts": [
-        { "id": "breast", "names": { "CA": "Breast", "US": "Breast", "UK": "Breast (Fillet)" }, "group": "breast",
-          "location": "Front and underside of the body, on either side of the keel (breastbone).",
-          "separation": "Cut along both sides of the keel bone and follow the rib cage down; separate at the wishbone and shoulder joint, or keep the drumette on for a supreme.",
-          "bones": "Keel (breastbone), wishbone and ribs.",
-          "uses": "Lean white meat — grill, pan-sear, poach or bread. Easy to overcook.", "tenderness": 4, "methods": ["Grill", "Pan-sear", "Roast", "Fry", "Poach"],
-          "retail": [
-            { "name": "Boneless skinless breast", "aka": ["Breast fillet (UK)"], "method": "Pan-sear", "note": "" },
-            { "name": "Bone-in split breast", "aka": [], "method": "Roast", "note": "" },
-            { "name": "Supreme", "aka": ["Airline breast", "Statler breast"], "method": "Roast", "note": "Breast with the drumette attached." },
-            { "name": "Cutlets", "aka": ["Escalopes (UK)"], "method": "Pan-sear", "note": "Butterfly or slice horizontally and pound thin." }
-          ], "tip": "Remove the wishbone first — it makes taking the breast off much cleaner." },
-        { "id": "tender", "names": { "CA": "Tender", "US": "Tenderloin (Tender)", "UK": "Mini Fillet" }, "group": "tenderloin",
-          "location": "Under the breast fillet, along the keel. Turn on X-ray to see it.",
-          "separation": "Pulls away from the breast by hand. Pinch the white tendon and scrape the meat off it.",
-          "bones": "None.",
-          "uses": "Strips, nuggets, stir-fry.", "tenderness": 5, "methods": ["Fry", "Pan-sear", "Stir-fry"],
-          "retail": [ { "name": "Chicken tenders", "aka": ["Mini fillets (UK)", "Strips"], "method": "Fry", "note": "" } ], "tip": "" },
-        { "id": "thigh", "names": { "CA": "Thigh", "US": "Thigh", "UK": "Thigh" }, "group": "thigh",
-          "location": "Upper leg against the back.",
-          "separation": "Slice the skin between leg and body, bend the leg back to pop the hip joint, then cut around the joint — scoop out the oyster with it.",
-          "bones": "Thigh bone (femur).",
-          "uses": "Dark, juicy and forgiving — grill, roast, braise, fry.", "tenderness": 4, "methods": ["Grill", "Roast", "Braise", "Fry"],
-          "retail": [
-            { "name": "Bone-in thigh", "aka": [], "method": "Roast", "note": "" },
-            { "name": "Boneless skinless thigh", "aka": ["Thigh fillet (UK)"], "method": "Grill", "note": "" },
-            { "name": "Leg quarter", "aka": ["Whole leg"], "method": "Roast", "note": "Thigh + drumstick + part of the back." }
-          ], "tip": "The 'oyster' is a small round muscle on the back near the hip — keep it with the thigh." },
-        { "id": "drumstick", "names": { "CA": "Drumstick", "US": "Drumstick", "UK": "Drumstick" }, "group": "drumstick",
-          "location": "Lower leg.", "separation": "Cut through the knee joint — follow the thin fat line on the skin side.", "bones": "Drumstick bone (tibia) and the thin fibula.",
-          "uses": "Roast, fry, grill, braise.", "tenderness": 3, "methods": ["Roast", "Fry", "Grill", "Braise"],
-          "retail": [ { "name": "Drumsticks", "aka": [], "method": "Roast", "note": "" }, { "name": "Lollipop drumsticks", "aka": [], "method": "Fry", "note": "Meat pushed to one end." } ], "tip": "" },
-        { "id": "drumette", "names": { "CA": "Wing – Drumette", "US": "Wing – Drumette", "UK": "Wing (Drumette)" }, "group": "wing",
-          "location": "First wing section, next to the breast.", "separation": "Cut through the shoulder joint from the body; separate from the flat at the elbow.", "bones": "Upper wing bone (humerus).",
-          "uses": "Wings, roast, fry.", "tenderness": 3, "methods": ["Fry", "Roast", "Grill", "Smoke"],
-          "retail": [ { "name": "Drumettes", "aka": [], "method": "Fry", "note": "" } ], "tip": "" },
-        { "id": "flat", "names": { "CA": "Wing – Flat", "US": "Wing – Flat (Wingette)", "UK": "Wing (Middle)" }, "group": "wing",
-          "location": "Middle wing section.", "separation": "Cut through the elbow and wrist joints.", "bones": "Two thin bones (radius and ulna).",
-          "uses": "Wings.", "tenderness": 3, "methods": ["Fry", "Roast", "Grill", "Smoke"],
-          "retail": [ { "name": "Flats", "aka": ["Wingettes", "Mid-wings"], "method": "Fry", "note": "" } ], "tip": "" },
-        { "id": "wingtip", "names": { "CA": "Wing Tip", "US": "Wing Tip", "UK": "Wing Tip" }, "group": "wing",
-          "location": "End of the wing.", "separation": "Cut at the wrist joint.", "bones": "Small bones.",
-          "uses": "Stock.", "tenderness": 1, "methods": ["Slow cook"],
-          "retail": [ { "name": "Wing tips", "aka": [], "method": "Slow cook", "note": "Freeze for stock." } ], "tip": "" },
-        { "id": "back", "names": { "CA": "Back", "US": "Back", "UK": "Carcass (Back)" }, "group": "back",
-          "location": "Backbone, ribs and pelvis — what's left after the main parts. Includes the tail.",
-          "separation": "Cut with poultry shears along both sides of the backbone (this is also how you spatchcock).",
-          "bones": "Backbone, ribs, pelvis.",
-          "uses": "Stock and soup.", "tenderness": 1, "methods": ["Slow cook"],
-          "retail": [
-            { "name": "Chicken backs", "aka": ["Carcass (UK)"], "method": "Slow cook", "note": "" },
-            { "name": "Spatchcock chicken", "aka": ["Butterflied chicken"], "method": "Roast", "note": "Whole bird with the backbone removed." },
-            { "name": "Parson's nose", "aka": ["Pope's nose", "Tail"], "method": "Roast", "note": "" }
-          ], "tip": "" },
-        { "id": "neck", "names": { "CA": "Neck", "US": "Neck", "UK": "Neck" }, "group": "neck",
-          "location": "Neck.", "separation": "Cut off at the base where it meets the body.", "bones": "Neck vertebrae.",
-          "uses": "Stock and gravy.", "tenderness": 1, "methods": ["Slow cook"],
-          "retail": [ { "name": "Chicken necks", "aka": [], "method": "Slow cook", "note": "" } ], "tip": "" },
-        { "id": "feet", "names": { "CA": "Feet", "US": "Feet (Paws)", "UK": "Feet" }, "group": "feet",
-          "location": "Feet below the drumstick.", "separation": "Cut at the hock (ankle) joint.", "bones": "Foot bones.",
-          "uses": "Very high in gelatin — stock, braised dim sum.", "tenderness": 1, "methods": ["Slow cook", "Braise"],
-          "retail": [ { "name": "Chicken feet", "aka": ["Paws"], "method": "Braise", "note": "Clip the nails." } ], "tip": "" }
-      ],
-      "breakdown": [
-        { "title": "Whole bird", "detail": "Pat dry and place breast-side up. Work by finding joints — cut through cartilage, not bone.", "remove": [], "highlight": [] },
-        { "title": "Wings off", "detail": "Pull each wing out and cut through the shoulder joint. Split into drumette, flat and tip.", "remove": ["drumette", "flat", "wingtip"], "highlight": [] },
-        { "title": "Legs off", "detail": "Cut the skin between leg and body, pop the hip joint, cut around it taking the oyster.", "remove": ["thigh", "drumstick", "feet"], "highlight": [] },
-        { "title": "Split the legs", "detail": "Cut through the knee joint along the fat line into thigh and drumstick.", "remove": [], "highlight": ["thigh", "drumstick"] },
-        { "title": "Remove the back", "detail": "Cut along the ribs on both sides to separate the back from the breast.", "remove": ["back", "neck"], "highlight": [] },
-        { "title": "Breasts off the keel", "detail": "Cut down both sides of the keel bone to remove the breasts.", "remove": ["breast"], "highlight": [] },
-        { "title": "Pull the tenders", "detail": "Pull the tenders from the underside of each breast.", "remove": ["tender"], "highlight": [] }
-      ]
-    }
+ "id": "chicken",
+ "name": "Chicken",
+ "icon": "🐔",
+ "summary": "A chicken is broken down by joints rather than saws. The standard 8-piece cut gives two breasts, two wings, two thighs and two drumsticks, with the back and neck left for stock. Find the joints by feel and cut through cartilage, not bone.",
+ "safeTempC": 74,
+ "body": {
+  "xFront": 0.45,
+  "xRear": -0.45,
+  "profile": [
+   [
+    0.0,
+    0.13,
+    0.15,
+    0.8
+   ],
+   [
+    0.1,
+    0.22,
+    0.26,
+    0.74
+   ],
+   [
+    0.25,
+    0.28,
+    0.32,
+    0.7
+   ],
+   [
+    0.5,
+    0.29,
+    0.32,
+    0.7
+   ],
+   [
+    0.75,
+    0.26,
+    0.28,
+    0.73
+   ],
+   [
+    0.92,
+    0.18,
+    0.2,
+    0.77
+   ],
+   [
+    1.0,
+    0.04,
+    0.06,
+    0.8
+   ]
   ]
+ },
+ "bones": {
+  "ribT": [
+   0.3,
+   0.7
+  ],
+  "ribCount": 7,
+  "pelvisT": 0.8,
+  "scapulaT": 0.25
+ },
+ "shapes": [
+  {
+   "slot": "neck",
+   "kind": "tube",
+   "a": [
+    0.4,
+    0.84,
+    0
+   ],
+   "b": [
+    0.55,
+    1.1,
+    0
+   ],
+   "ra": 0.1,
+   "rb": 0.065
+  },
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    0.6,
+    1.16,
+    0
+   ],
+   "r": [
+    0.09,
+    0.08,
+    0.07
+   ]
+  },
+  {
+   "slot": "head",
+   "kind": "tube",
+   "a": [
+    0.67,
+    1.15,
+    0
+   ],
+   "b": [
+    0.76,
+    1.13,
+    0
+   ],
+   "ra": 0.03,
+   "rb": 0.005
+  },
+  {
+   "slot": "comb",
+   "kind": "ellipsoid",
+   "c": [
+    0.6,
+    1.26,
+    0
+   ],
+   "r": [
+    0.07,
+    0.05,
+    0.015
+   ]
+  },
+  {
+   "slot": "comb",
+   "kind": "ellipsoid",
+   "c": [
+    0.66,
+    1.05,
+    0
+   ],
+   "r": [
+    0.02,
+    0.04,
+    0.015
+   ]
+  },
+  {
+   "slot": "wing_drumette",
+   "kind": "tube",
+   "a": [
+    0.25,
+    0.88,
+    0.25
+   ],
+   "b": [
+    0.08,
+    0.82,
+    0.3
+   ],
+   "ra": 0.055,
+   "rb": 0.045,
+   "mirror": true
+  },
+  {
+   "slot": "wing_flat",
+   "kind": "tube",
+   "a": [
+    0.08,
+    0.82,
+    0.3
+   ],
+   "b": [
+    -0.18,
+    0.86,
+    0.29
+   ],
+   "ra": 0.04,
+   "rb": 0.035,
+   "mirror": true
+  },
+  {
+   "slot": "wing_tip",
+   "kind": "tube",
+   "a": [
+    -0.18,
+    0.86,
+    0.29
+   ],
+   "b": [
+    -0.32,
+    0.84,
+    0.26
+   ],
+   "ra": 0.03,
+   "rb": 0.012,
+   "mirror": true
+  },
+  {
+   "slot": "foot",
+   "kind": "tube",
+   "a": [
+    -0.06,
+    0.16,
+    0.13
+   ],
+   "b": [
+    -0.04,
+    0.03,
+    0.12
+   ],
+   "ra": 0.022,
+   "rb": 0.018,
+   "mirror": true
+  },
+  {
+   "slot": "foot",
+   "kind": "tube",
+   "a": [
+    -0.04,
+    0.02,
+    0.12
+   ],
+   "b": [
+    0.07,
+    0.015,
+    0.12
+   ],
+   "ra": 0.013,
+   "rb": 0.008,
+   "mirror": true
+  },
+  {
+   "slot": "foot",
+   "kind": "tube",
+   "a": [
+    -0.04,
+    0.02,
+    0.12
+   ],
+   "b": [
+    0.05,
+    0.015,
+    0.19
+   ],
+   "ra": 0.012,
+   "rb": 0.007,
+   "mirror": true
+  },
+  {
+   "slot": "foot",
+   "kind": "tube",
+   "a": [
+    -0.04,
+    0.02,
+    0.12
+   ],
+   "b": [
+    -0.1,
+    0.015,
+    0.12
+   ],
+   "ra": 0.012,
+   "rb": 0.007,
+   "mirror": true
+  },
+  {
+   "slot": "tail",
+   "kind": "ellipsoid",
+   "c": [
+    -0.47,
+    0.86,
+    0
+   ],
+   "r": [
+    0.06,
+    0.07,
+    0.05
+   ]
+  }
+ ],
+ "yieldInfo": {
+  "start": "Live weight",
+  "stages": [
+   {
+    "label": "Dressed (ready-to-cook) weight",
+    "pct": [
+     70,
+     76
+    ],
+    "note": "Feathers, blood, head, feet and guts removed."
+   },
+   {
+    "label": "Meat off the bone (with skin)",
+    "pct": [
+     50,
+     65
+    ],
+    "note": "Share of dressed weight."
+   }
+  ]
+ },
+ "maps": [
+  {
+   "id": "all",
+   "standards": [
+    "CA",
+    "US",
+    "UK"
+   ],
+   "note": "Chicken parts are the same everywhere — only a few names change (UK: fillet, mini fillet, carcass).",
+   "slots": {
+    "neck": "neck",
+    "wing_drumette": "drumette",
+    "wing_flat": "flat",
+    "wing_tip": "wingtip",
+    "foot": "feet",
+    "tail": "back"
+   },
+   "parts": [
+    {
+     "id": "breast",
+     "names": {
+      "CA": "Breast",
+      "US": "Breast",
+      "UK": "Breast (Fillet)"
+     },
+     "group": "breast",
+     "location": "Front and underside of the body, on either side of the keel (breastbone).",
+     "separation": "Cut along both sides of the keel bone and follow the rib cage down; separate at the wishbone and shoulder joint, or keep the drumette on for a supreme.",
+     "bones": "Keel (breastbone), wishbone and ribs.",
+     "uses": "Lean white meat — grill, pan-sear, poach or bread. Easy to overcook.",
+     "tenderness": 4,
+     "methods": [
+      "Grill",
+      "Pan-sear",
+      "Roast",
+      "Fry",
+      "Poach"
+     ],
+     "retail": [
+      {
+       "name": "Boneless skinless breast",
+       "aka": [
+        "Breast fillet (UK)"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      },
+      {
+       "name": "Bone-in split breast",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Supreme",
+       "aka": [
+        "Airline breast",
+        "Statler breast"
+       ],
+       "method": "Roast",
+       "note": "Breast with the drumette attached."
+      },
+      {
+       "name": "Cutlets",
+       "aka": [
+        "Escalopes (UK)"
+       ],
+       "method": "Pan-sear",
+       "note": "Butterfly or slice horizontally and pound thin."
+      }
+     ],
+     "tip": "Remove the wishbone first — it makes taking the breast off much cleaner.",
+     "pieces": [
+      {
+       "kind": "fat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0.38
+         ],
+         [
+          0.62,
+          0.38
+         ],
+         [
+          0.55,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.92,
+        1
+       ],
+       "how": "Peel off by hand for skinless breasts.",
+       "label": "Skin"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0.38
+         ],
+         [
+          0.62,
+          0.38
+         ],
+         [
+          0.55,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        0.92
+       ],
+       "how": "Cut down each side of the keel bone and peel the meat off the ribs.",
+       "cut": "Boneless skinless breast"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0.38
+         ],
+         [
+          0.62,
+          0.38
+         ],
+         [
+          0.55,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Keel bone & rib cage"
+      }
+     ]
+    },
+    {
+     "id": "tender",
+     "names": {
+      "CA": "Tender",
+      "US": "Tenderloin (Tender)",
+      "UK": "Mini Fillet"
+     },
+     "group": "tenderloin",
+     "location": "Under the breast fillet, along the keel. Turn on X-ray to see it.",
+     "separation": "Pulls away from the breast by hand. Pinch the white tendon and scrape the meat off it.",
+     "bones": "None.",
+     "uses": "Strips, nuggets, stir-fry.",
+     "tenderness": 5,
+     "methods": [
+      "Fry",
+      "Pan-sear",
+      "Stir-fry"
+     ],
+     "retail": [
+      {
+       "name": "Chicken tenders",
+       "aka": [
+        "Mini fillets (UK)",
+        "Strips"
+       ],
+       "method": "Fry",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "tender",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Pull from the breast and strip out the tendon.",
+       "cut": "Chicken tenders"
+      }
+     ]
+    },
+    {
+     "id": "thigh",
+     "names": {
+      "CA": "Thigh",
+      "US": "Thigh",
+      "UK": "Thigh"
+     },
+     "group": "thigh",
+     "location": "Upper leg against the back.",
+     "separation": "Slice the skin between leg and body, bend the leg back to pop the hip joint, then cut around the joint — scoop out the oyster with it.",
+     "bones": "Thigh bone (femur).",
+     "uses": "Dark, juicy and forgiving — grill, roast, braise, fry.",
+     "tenderness": 4,
+     "methods": [
+      "Grill",
+      "Roast",
+      "Braise",
+      "Fry"
+     ],
+     "retail": [
+      {
+       "name": "Bone-in thigh",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Boneless skinless thigh",
+       "aka": [
+        "Thigh fillet (UK)"
+       ],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Leg quarter",
+       "aka": [
+        "Whole leg"
+       ],
+       "method": "Roast",
+       "note": "Thigh + drumstick + part of the back."
+      }
+     ],
+     "tip": "The 'oyster' is a small round muscle on the back near the hip — keep it with the thigh.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.62,
+          0.38
+         ],
+         [
+          0.95,
+          0.38
+         ],
+         [
+          0.95,
+          0.8
+         ],
+         [
+          0.5726,
+          0.8
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Boneless skinless thigh"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.62,
+          0.38
+         ],
+         [
+          0.95,
+          0.38
+         ],
+         [
+          0.95,
+          0.8
+         ],
+         [
+          0.5726,
+          0.8
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Hip joint"
+      },
+      {
+       "kind": "meat",
+       "loft": "thigh",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "how": "Cut along the bone on the inside of the thigh and scrape it out.",
+       "cut": "Boneless skinless thigh"
+      },
+      {
+       "kind": "bone",
+       "loft": "thigh",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Thigh bone (femur)"
+      }
+     ]
+    },
+    {
+     "id": "drumstick",
+     "names": {
+      "CA": "Drumstick",
+      "US": "Drumstick",
+      "UK": "Drumstick"
+     },
+     "group": "drumstick",
+     "location": "Lower leg.",
+     "separation": "Cut through the knee joint — follow the thin fat line on the skin side.",
+     "bones": "Drumstick bone (tibia) and the thin fibula.",
+     "uses": "Roast, fry, grill, braise.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Fry",
+      "Grill",
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Drumsticks",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Lollipop drumsticks",
+       "aka": [],
+       "method": "Fry",
+       "note": "Meat pushed to one end."
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "drumstick",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Drumsticks"
+      },
+      {
+       "kind": "bone",
+       "loft": "drumstick",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Drumstick bone"
+      }
+     ]
+    },
+    {
+     "id": "drumette",
+     "names": {
+      "CA": "Wing – Drumette",
+      "US": "Wing – Drumette",
+      "UK": "Wing (Drumette)"
+     },
+     "group": "wing",
+     "location": "First wing section, next to the breast.",
+     "separation": "Cut through the shoulder joint from the body; separate from the flat at the elbow.",
+     "bones": "Upper wing bone (humerus).",
+     "uses": "Wings, roast, fry.",
+     "tenderness": 3,
+     "methods": [
+      "Fry",
+      "Roast",
+      "Grill",
+      "Smoke"
+     ],
+     "retail": [
+      {
+       "name": "Drumettes",
+       "aka": [],
+       "method": "Fry",
+       "note": ""
+      }
+     ],
+     "tip": ""
+    },
+    {
+     "id": "flat",
+     "names": {
+      "CA": "Wing – Flat",
+      "US": "Wing – Flat (Wingette)",
+      "UK": "Wing (Middle)"
+     },
+     "group": "wing",
+     "location": "Middle wing section.",
+     "separation": "Cut through the elbow and wrist joints.",
+     "bones": "Two thin bones (radius and ulna).",
+     "uses": "Wings.",
+     "tenderness": 3,
+     "methods": [
+      "Fry",
+      "Roast",
+      "Grill",
+      "Smoke"
+     ],
+     "retail": [
+      {
+       "name": "Flats",
+       "aka": [
+        "Wingettes",
+        "Mid-wings"
+       ],
+       "method": "Fry",
+       "note": ""
+      }
+     ],
+     "tip": ""
+    },
+    {
+     "id": "wingtip",
+     "names": {
+      "CA": "Wing Tip",
+      "US": "Wing Tip",
+      "UK": "Wing Tip"
+     },
+     "group": "wing",
+     "location": "End of the wing.",
+     "separation": "Cut at the wrist joint.",
+     "bones": "Small bones.",
+     "uses": "Stock.",
+     "tenderness": 1,
+     "methods": [
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Wing tips",
+       "aka": [],
+       "method": "Slow cook",
+       "note": "Freeze for stock."
+      }
+     ],
+     "tip": ""
+    },
+    {
+     "id": "back",
+     "names": {
+      "CA": "Back",
+      "US": "Back",
+      "UK": "Carcass (Back)"
+     },
+     "group": "back",
+     "location": "Backbone, ribs and pelvis — what's left after the main parts. Includes the tail.",
+     "separation": "Cut with poultry shears along both sides of the backbone (this is also how you spatchcock).",
+     "bones": "Backbone, ribs, pelvis.",
+     "uses": "Stock and soup.",
+     "tenderness": 1,
+     "methods": [
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Chicken backs",
+       "aka": [
+        "Carcass (UK)"
+       ],
+       "method": "Slow cook",
+       "note": ""
+      },
+      {
+       "name": "Spatchcock chicken",
+       "aka": [
+        "Butterflied chicken"
+       ],
+       "method": "Roast",
+       "note": "Whole bird with the backbone removed."
+      },
+      {
+       "name": "Parson's nose",
+       "aka": [
+        "Pope's nose",
+        "Tail"
+       ],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          0.38
+         ],
+         [
+          0,
+          0.38
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Cut along both sides of the backbone with shears.",
+       "cut": "Chicken backs"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5726,
+          0.8
+         ],
+         [
+          0.95,
+          0.8
+         ],
+         [
+          0.95,
+          1
+         ],
+         [
+          0.55,
+          1
+         ]
+        ],
+        [
+         [
+          0.95,
+          0.38
+         ],
+         [
+          1,
+          0.38
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.95,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Chicken backs"
+      }
+     ]
+    },
+    {
+     "id": "neck",
+     "names": {
+      "CA": "Neck",
+      "US": "Neck",
+      "UK": "Neck"
+     },
+     "group": "neck",
+     "location": "Neck.",
+     "separation": "Cut off at the base where it meets the body.",
+     "bones": "Neck vertebrae.",
+     "uses": "Stock and gravy.",
+     "tenderness": 1,
+     "methods": [
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Chicken necks",
+       "aka": [],
+       "method": "Slow cook",
+       "note": ""
+      }
+     ],
+     "tip": ""
+    },
+    {
+     "id": "feet",
+     "names": {
+      "CA": "Feet",
+      "US": "Feet (Paws)",
+      "UK": "Feet"
+     },
+     "group": "feet",
+     "location": "Feet below the drumstick.",
+     "separation": "Cut at the hock (ankle) joint.",
+     "bones": "Foot bones.",
+     "uses": "Very high in gelatin — stock, braised dim sum.",
+     "tenderness": 1,
+     "methods": [
+      "Slow cook",
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Chicken feet",
+       "aka": [
+        "Paws"
+       ],
+       "method": "Braise",
+       "note": "Clip the nails."
+      }
+     ],
+     "tip": ""
+    }
+   ],
+   "breakdown": [
+    {
+     "title": "Whole bird",
+     "detail": "Pat dry and place breast-side up. Work by finding joints — cut through cartilage, not bone.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Wings off",
+     "detail": "Pull each wing out and cut through the shoulder joint. Split into drumette, flat and tip.",
+     "remove": [
+      "drumette",
+      "flat",
+      "wingtip"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Legs off",
+     "detail": "Cut the skin between leg and body, pop the hip joint, cut around it taking the oyster.",
+     "remove": [
+      "thigh",
+      "drumstick",
+      "feet"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Split the legs",
+     "detail": "Cut through the knee joint along the fat line into thigh and drumstick.",
+     "remove": [],
+     "highlight": [
+      "thigh",
+      "drumstick"
+     ]
+    },
+    {
+     "title": "Remove the back",
+     "detail": "Cut along the ribs on both sides to separate the back from the breast.",
+     "remove": [
+      "back",
+      "neck"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Breasts off the keel",
+     "detail": "Cut down both sides of the keel bone to remove the breasts.",
+     "remove": [
+      "breast"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Pull the tenders",
+     "detail": "Pull the tenders from the underside of each breast.",
+     "remove": [
+      "tender"
+     ],
+     "highlight": []
+    }
+   ],
+   "regions": [
+    {
+     "part": "back",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.38
+       ],
+       [
+        0,
+        0.38
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "breast",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0.38
+       ],
+       [
+        0.62,
+        0.38
+       ],
+       [
+        0.55,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "thigh",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.62,
+        0.38
+       ],
+       [
+        0.95,
+        0.38
+       ],
+       [
+        0.95,
+        0.8
+       ],
+       [
+        0.5726,
+        0.8
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "back",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.5726,
+        0.8
+       ],
+       [
+        0.95,
+        0.8
+       ],
+       [
+        0.95,
+        1
+       ],
+       [
+        0.55,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "back",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.95,
+        0.38
+       ],
+       [
+        1,
+        0.38
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.95,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "thigh",
+     "loft": "thigh",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "drumstick",
+     "loft": "drumstick",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "tender",
+     "loft": "tender",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "lofts": {
+  "thigh": {
+   "knots": [
+    [
+     -0.13,
+     0.62,
+     0.15,
+     0.12,
+     0.13
+    ],
+    [
+     -0.1,
+     0.45,
+     0.16,
+     0.11,
+     0.12
+    ],
+    [
+     -0.08,
+     0.35,
+     0.15,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  "drumstick": {
+   "knots": [
+    [
+     -0.08,
+     0.35,
+     0.15,
+     0.08,
+     0.085
+    ],
+    [
+     -0.07,
+     0.25,
+     0.14,
+     0.06,
+     0.065
+    ],
+    [
+     -0.06,
+     0.16,
+     0.13,
+     0.025,
+     0.027
+    ]
+   ]
+  },
+  "tender": {
+   "internal": true,
+   "knots": [
+    [
+     0.3,
+     0.5,
+     0.07,
+     0.028,
+     0.02
+    ],
+    [
+     0.15,
+     0.48,
+     0.075,
+     0.03,
+     0.022
+    ],
+    [
+     0.02,
+     0.46,
+     0.07,
+     0.018,
+     0.014
+    ]
+   ]
+  }
+ }
 }

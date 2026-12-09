@@ -1,499 +1,5842 @@
 {
-  "id": "beef",
-  "name": "Beef",
-  "icon": "🐄",
-  "summary": "A beef carcass is split into two sides, then quartered into front and hind quarters before being broken into primals. Most of the tender cuts come from the middle of the back (rib, loin, tenderloin); the working muscles of the legs, shoulder and chest need slow cooking.",
-  "safeTempC": 63,
-  "body": {
-    "xFront": 0.95,
-    "xRear": -1.0,
-    "profile": [
-      [0.00, 0.15, 0.20, 1.30],
-      [0.06, 0.20, 0.28, 1.24],
-      [0.14, 0.27, 0.40, 1.12],
-      [0.24, 0.32, 0.46, 1.06],
-      [0.40, 0.36, 0.47, 1.05],
-      [0.58, 0.37, 0.45, 1.06],
-      [0.74, 0.35, 0.42, 1.08],
-      [0.88, 0.31, 0.40, 1.10],
-      [0.96, 0.22, 0.32, 1.12],
-      [1.00, 0.04, 0.10, 1.13]
-    ]
-  },
-  "bones": { "ribT": [0.18, 0.58], "ribCount": 13, "pelvisT": 0.86, "scapulaT": 0.2 },
-  "shapes": [
-    { "slot": "head", "kind": "ellipsoid", "c": [1.15, 1.25, 0], "r": [0.24, 0.17, 0.15] },
-    { "slot": "head", "kind": "ellipsoid", "c": [1.36, 1.12, 0], "r": [0.13, 0.11, 0.12] },
-    { "slot": "head", "kind": "ellipsoid", "c": [1.06, 1.38, 0.19], "r": [0.09, 0.035, 0.06], "mirror": true },
-    { "slot": "horn", "kind": "tube", "a": [1.10, 1.38, 0.10], "b": [1.13, 1.52, 0.20], "ra": 0.03, "rb": 0.012, "mirror": true },
-    { "slot": "foreleg_upper", "kind": "tube", "a": [0.56, 0.80, 0.20], "b": [0.56, 0.42, 0.19], "ra": 0.13, "rb": 0.085, "mirror": true },
-    { "slot": "foreleg_lower", "kind": "tube", "a": [0.56, 0.42, 0.19], "b": [0.57, 0.07, 0.19], "ra": 0.07, "rb": 0.055, "mirror": true },
-    { "slot": "hoof", "kind": "ellipsoid", "c": [0.58, 0.045, 0.19], "r": [0.085, 0.045, 0.07], "mirror": true },
-    { "slot": "hindleg_upper", "kind": "tube", "a": [-0.70, 0.82, 0.20], "b": [-0.80, 0.45, 0.18], "ra": 0.16, "rb": 0.08, "mirror": true },
-    { "slot": "hindleg_lower", "kind": "tube", "a": [-0.80, 0.45, 0.18], "b": [-0.76, 0.07, 0.18], "ra": 0.065, "rb": 0.055, "mirror": true },
-    { "slot": "hoof", "kind": "ellipsoid", "c": [-0.75, 0.045, 0.18], "r": [0.085, 0.045, 0.07], "mirror": true },
-    { "slot": "tail", "kind": "tube", "a": [-1.0, 1.18, 0], "b": [-1.04, 0.62, 0], "ra": 0.035, "rb": 0.02 },
-    { "slot": "tail", "kind": "ellipsoid", "c": [-1.04, 0.58, 0], "r": [0.04, 0.07, 0.04] },
-    { "slot": "tenderloin", "kind": "tube", "a": [-0.06, 1.25, 0.08], "b": [-0.61, 1.22, 0.08], "ra": 0.06, "rb": 0.075, "mirror": true, "internal": true }
+ "id": "beef",
+ "name": "Beef",
+ "icon": "🐄",
+ "summary": "A beef carcass is split into two sides, then quartered into front and hind quarters before being broken into primals. Most of the tender cuts come from the middle of the back (rib, loin, tenderloin); the working muscles of the legs, shoulder and chest need slow cooking.",
+ "safeTempC": 63,
+ "body": {
+  "xFront": 0.95,
+  "xRear": -1.0,
+  "profile": [
+   [
+    0.0,
+    0.14,
+    0.19,
+    1.3
+   ],
+   [
+    0.05,
+    0.19,
+    0.26,
+    1.25
+   ],
+   [
+    0.12,
+    0.26,
+    0.38,
+    1.14
+   ],
+   [
+    0.2,
+    0.32,
+    0.46,
+    1.07
+   ],
+   [
+    0.3,
+    0.35,
+    0.48,
+    1.05
+   ],
+   [
+    0.45,
+    0.37,
+    0.48,
+    1.04
+   ],
+   [
+    0.6,
+    0.38,
+    0.46,
+    1.05
+   ],
+   [
+    0.72,
+    0.36,
+    0.43,
+    1.07
+   ],
+   [
+    0.82,
+    0.33,
+    0.41,
+    1.09
+   ],
+   [
+    0.9,
+    0.3,
+    0.39,
+    1.1
+   ],
+   [
+    0.96,
+    0.22,
+    0.32,
+    1.12
+   ],
+   [
+    1.0,
+    0.05,
+    0.12,
+    1.13
+   ]
+  ]
+ },
+ "bones": {
+  "ribT": [
+   0.18,
+   0.58
   ],
-  "yieldInfo": {
-    "start": "Live weight",
-    "stages": [
-      { "label": "Hanging (carcass) weight", "pct": [58, 64], "note": "Dressing percentage. Higher for well-finished, heavily muscled cattle." },
-      { "label": "Take-home meat", "pct": [55, 70], "note": "Share of hanging weight. Lower end for all-boneless cutting and heavy fat trim, higher for bone-in." }
-    ]
+  "ribCount": 13,
+  "pelvisT": 0.86,
+  "scapulaT": 0.2
+ },
+ "shapes": [
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    1.15,
+    1.25,
+    0
+   ],
+   "r": [
+    0.24,
+    0.17,
+    0.15
+   ]
   },
-  "maps": [
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    1.36,
+    1.12,
+    0
+   ],
+   "r": [
+    0.13,
+    0.11,
+    0.12
+   ]
+  },
+  {
+   "slot": "head",
+   "kind": "ellipsoid",
+   "c": [
+    1.06,
+    1.38,
+    0.19
+   ],
+   "r": [
+    0.09,
+    0.035,
+    0.06
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "horn",
+   "kind": "tube",
+   "a": [
+    1.1,
+    1.38,
+    0.1
+   ],
+   "b": [
+    1.13,
+    1.52,
+    0.2
+   ],
+   "ra": 0.03,
+   "rb": 0.012,
+   "mirror": true
+  },
+  {
+   "slot": "foreleg_lower",
+   "kind": "tube",
+   "a": [
+    0.56,
+    0.42,
+    0.19
+   ],
+   "b": [
+    0.57,
+    0.07,
+    0.19
+   ],
+   "ra": 0.07,
+   "rb": 0.055,
+   "mirror": true
+  },
+  {
+   "slot": "hoof",
+   "kind": "ellipsoid",
+   "c": [
+    0.58,
+    0.045,
+    0.19
+   ],
+   "r": [
+    0.085,
+    0.045,
+    0.07
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hindleg_lower",
+   "kind": "tube",
+   "a": [
+    -0.8,
+    0.45,
+    0.18
+   ],
+   "b": [
+    -0.76,
+    0.07,
+    0.18
+   ],
+   "ra": 0.065,
+   "rb": 0.055,
+   "mirror": true
+  },
+  {
+   "slot": "hoof",
+   "kind": "ellipsoid",
+   "c": [
+    -0.75,
+    0.045,
+    0.18
+   ],
+   "r": [
+    0.085,
+    0.045,
+    0.07
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "tail",
+   "kind": "tube",
+   "a": [
+    -1.0,
+    1.18,
+    0
+   ],
+   "b": [
+    -1.04,
+    0.62,
+    0
+   ],
+   "ra": 0.035,
+   "rb": 0.02
+  },
+  {
+   "slot": "tail",
+   "kind": "ellipsoid",
+   "c": [
+    -1.04,
+    0.58,
+    0
+   ],
+   "r": [
+    0.04,
+    0.07,
+    0.04
+   ]
+  }
+ ],
+ "yieldInfo": {
+  "start": "Live weight",
+  "stages": [
+   {
+    "label": "Hanging (carcass) weight",
+    "pct": [
+     58,
+     64
+    ],
+    "note": "Dressing percentage. Higher for well-finished, heavily muscled cattle."
+   },
+   {
+    "label": "Take-home meat",
+    "pct": [
+     55,
+     70
+    ],
+    "note": "Share of hanging weight. Lower end for all-boneless cutting and heavy fat trim, higher for bone-in."
+   }
+  ]
+ },
+ "maps": [
+  {
+   "id": "na",
+   "standards": [
+    "CA",
+    "US"
+   ],
+   "note": "Canada and the US share the same primal lines; Canada calls the US short loin the loin and the US round the hip. The CFIA also groups loin + sirloin as the 'long loin'.",
+   "slots": {
+    "head": "head",
+    "tail": "oxtail"
+   },
+   "parts": [
     {
-      "id": "na",
-      "standards": ["CA", "US"],
-      "note": "Canada and the US share the same primal lines; Canada calls the US short loin the loin and the US round the hip. The CFIA also groups loin + sirloin as the 'long loin'.",
-      "torso": [
-        { "part": "chuck", "t": [0.0, 0.33], "a": [0.0, 0.62] },
-        { "part": "brisket", "t": [0.0, 0.33], "a": [0.62, 1.0] },
-        { "part": "rib", "t": [0.33, 0.5], "a": [0.0, 0.55] },
-        { "part": "plate", "t": [0.33, 0.58], "a": [0.55, 1.0] },
-        { "part": "loin", "t": [0.5, 0.66], "a": [0.0, 0.55] },
-        { "part": "flank", "t": [0.58, 0.8], "a": [0.55, 1.0] },
-        { "part": "sirloin", "t": [0.66, 0.8], "a": [0.0, 0.55] },
-        { "part": "hip", "t": [0.8, 1.0], "a": [0.0, 1.0] }
-      ],
-      "slots": {
-        "head": "head",
-        "tail": "oxtail",
-        "foreleg_upper": "foreshank",
-        "hindleg_upper": "hindshank",
-        "tenderloin": "tenderloin"
+     "id": "chuck",
+     "names": {
+      "CA": "Chuck",
+      "US": "Chuck"
+     },
+     "group": "shoulder",
+     "location": "Front shoulder and neck — from the neck back to the 5th rib, above the brisket and shank. Roughly a quarter of the carcass.",
+     "separation": "Cut from the rib by a straight cut between the 5th and 6th ribs. A second cut just above the elbow joint separates it from the brisket and fore shank.",
+     "bones": "Neck vertebrae, ribs 1–5 with their backbone, the shoulder blade (blade bone) and the top of the arm bone.",
+     "uses": "Lots of connective tissue and big beefy flavour. Mostly braised, slow-cooked or ground — the chuck is the main source of ground beef.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Slow cook",
+      "Stew",
+      "Grind",
+      "Smoke"
+     ],
+     "retail": [
+      {
+       "name": "Blade roast",
+       "aka": [
+        "Chuck roast",
+        "7-bone roast (bone-in, US)"
+       ],
+       "method": "Braise",
+       "note": "Classic pot roast."
       },
-      "parts": [
-        {
-          "id": "chuck", "names": { "CA": "Chuck", "US": "Chuck" }, "group": "shoulder",
-          "location": "Front shoulder and neck — from the neck back to the 5th rib, above the brisket and shank. Roughly a quarter of the carcass.",
-          "separation": "Cut from the rib by a straight cut between the 5th and 6th ribs. A second cut just above the elbow joint separates it from the brisket and fore shank.",
-          "bones": "Neck vertebrae, ribs 1–5 with their backbone, the shoulder blade (blade bone) and the top of the arm bone.",
-          "uses": "Lots of connective tissue and big beefy flavour. Mostly braised, slow-cooked or ground — the chuck is the main source of ground beef.",
-          "tenderness": 2, "methods": ["Braise", "Slow cook", "Stew", "Grind", "Smoke"],
-          "retail": [
-            { "name": "Blade roast", "aka": ["Chuck roast", "7-bone roast (bone-in, US)"], "method": "Braise", "note": "Classic pot roast." },
-            { "name": "Cross rib roast", "aka": ["English roast / Boston cut (US)", "Thick rib (UK)"], "method": "Braise", "note": "Canadian name — from the lower chuck between the blade and brisket." },
-            { "name": "Flat iron steak", "aka": ["Top blade steak (US)", "Feather blade (UK)", "Oyster blade (AU)"], "method": "Grill", "note": "Very tender. Cut out the thick sinew that runs down the middle." },
-            { "name": "Chuck eye steak", "aka": ["Poor man's rib eye"], "method": "Grill", "note": "The rib eye muscle continues into the chuck at the 5th rib." },
-            { "name": "Denver steak", "aka": ["Chuck under-blade steak"], "method": "Grill", "note": "From the serratus ventralis under the blade." },
-            { "name": "Shoulder pot roast", "aka": ["Clod roast", "Arm roast"], "method": "Braise", "note": "" },
-            { "name": "Chuck short ribs", "aka": ["Braising ribs"], "method": "Braise", "note": "From ribs 2–5." },
-            { "name": "Stewing beef & ground chuck", "aka": ["Medium ground beef"], "method": "Stew", "note": "Trim and neck meat." }
-          ],
-          "tip": "Follow the seams: the chuck roll, the blade (flat iron) and the shoulder clod all come apart along natural seams with very little knife work."
-        },
-        {
-          "id": "rib", "names": { "CA": "Rib", "US": "Rib" }, "group": "rib",
-          "location": "Upper back between the chuck and the loin — ribs 6 to 12.",
-          "separation": "Cut from the chuck between the 5th and 6th ribs and from the loin between the 12th and 13th ribs. A straight cut across the ribs below the rib eye takes off the plate.",
-          "bones": "Ribs 6–12, their backbone (chine) and the finger-like feather bones on top of the spine.",
-          "uses": "The well-marbled rib eye muscle. Premium roasts and steaks — dry heat.",
-          "tenderness": 4, "methods": ["Roast", "Grill", "Pan-sear", "Smoke"],
-          "retail": [
-            { "name": "Prime rib roast", "aka": ["Standing rib roast", "Fore rib (UK)"], "method": "Roast", "note": "Bone-in, ribs 6–12. Ask the butcher to remove the chine for easy carving." },
-            { "name": "Rib eye steak", "aka": ["Scotch fillet (AU)", "Entrecôte", "Delmonico"], "method": "Grill", "note": "Boneless." },
-            { "name": "Bone-in rib steak", "aka": ["Cowboy steak", "Tomahawk (long bone)", "Côte de boeuf (UK/FR)"], "method": "Grill", "note": "" },
-            { "name": "Rib cap", "aka": ["Spinalis", "Rib eye cap", "Deckle"], "method": "Grill", "note": "The richest muscle on the steer — roll and tie or cut into pinwheels." },
-            { "name": "Back ribs", "aka": ["Beef back ribs", "Dino ribs (plate)"], "method": "Smoke", "note": "Left over after boning a rib roast." }
-          ],
-          "tip": "Count ribs from the front. The 6th rib is where the rib eye gets its spinalis cap; by the 12th the eye is larger and leaner."
-        },
-        {
-          "id": "loin", "names": { "CA": "Loin", "US": "Short Loin" }, "group": "loin",
-          "location": "Middle of the back behind the ribs — from the 13th rib back to the sirloin.",
-          "separation": "Cut from the rib between the 12th and 13th ribs, and from the sirloin just in front of the hip (pelvic) bone.",
-          "bones": "The 13th rib and the lumbar vertebrae — the T-shaped bone in a T-bone steak.",
-          "uses": "The least-worked muscles on the animal, so the most tender steaks: strip loin on top of the T-bone, tenderloin underneath.",
-          "tenderness": 5, "methods": ["Grill", "Pan-sear", "Roast"],
-          "retail": [
-            { "name": "Strip loin steak", "aka": ["New York strip (US)", "Kansas City strip", "Sirloin steak (UK)", "Striploin"], "method": "Grill", "note": "The UK calls this 'sirloin' — a common naming trap." },
-            { "name": "T-bone steak", "aka": [], "method": "Grill", "note": "Strip and tenderloin on the bone, from the middle of the loin." },
-            { "name": "Porterhouse steak", "aka": [], "method": "Grill", "note": "From the rear of the loin where the tenderloin is widest." },
-            { "name": "Wing steak", "aka": ["Club steak", "Bone-in strip (front end)"], "method": "Grill", "note": "Canadian term for the first steaks off the front of the loin, with little or no tenderloin." },
-            { "name": "Strip loin roast", "aka": ["Striploin roast"], "method": "Roast", "note": "" }
-          ],
-          "tip": "Decide early: if you want a whole tenderloin you give up T-bones and porterhouses — the tenderloin is pulled out before steaks are cut."
-        },
-        {
-          "id": "sirloin", "names": { "CA": "Sirloin", "US": "Sirloin" }, "group": "sirloin",
-          "location": "Between the loin and the hip, over the front of the hip bone.",
-          "separation": "Cut from the loin just in front of the hip bone and from the hip/round through the hip joint. Top and bottom sirloin split along a natural seam.",
-          "bones": "The hip (pelvic) bone — its shape gives pin-bone, flat-bone and wedge-bone sirloin steaks.",
-          "uses": "Great flavour, moderately tender. Steaks, roasts and kebabs.",
-          "tenderness": 3, "methods": ["Grill", "Roast", "Pan-sear", "Stir-fry"],
-          "retail": [
-            { "name": "Top sirloin steak", "aka": ["Rump steak (UK)", "Sirloin steak (CA/US)"], "method": "Grill", "note": "" },
-            { "name": "Top sirloin cap", "aka": ["Picanha", "Coulotte", "Rump cap (UK)"], "method": "Roast", "note": "Keep the fat cap on; slice across the grain." },
-            { "name": "Tri-tip", "aka": ["Bottom sirloin tri-tip", "Triangle roast"], "method": "Smoke", "note": "The grain changes direction halfway — slice in two directions." },
-            { "name": "Bottom sirloin ball tip", "aka": [], "method": "Roast", "note": "" },
-            { "name": "Sirloin kebabs", "aka": ["Sirloin cubes"], "method": "Grill", "note": "" }
-          ],
-          "tip": "Bone in, the sirloin is cut on a band saw. Boneless, it's easier to separate top sirloin, cap, tri-tip and ball tip by seam."
-        },
-        {
-          "id": "hip", "names": { "CA": "Hip", "US": "Round" }, "group": "leg",
-          "location": "Hind leg and rump, behind the sirloin.",
-          "separation": "Separated from the sirloin through the hip joint and from the flank along the crease of the leg. The hind shank comes off at the stifle (knee).",
-          "bones": "Leg bone (femur, the 'round bone'), the aitch bone (part of the pelvis), the knee cap, and tail bones at the rump.",
-          "uses": "Big, lean, hard-working muscles. Roasts, marinating steaks, jerky, stir-fry strips and lean ground beef.",
-          "tenderness": 2, "methods": ["Roast", "Braise", "Marinate", "Grind", "Stir-fry"],
-          "retail": [
-            { "name": "Inside round", "aka": ["Top round (US)", "Topside (UK)"], "method": "Roast", "note": "The most tender of the round muscles." },
-            { "name": "Outside round", "aka": ["Bottom round (US)", "Silverside (UK)"], "method": "Roast", "note": "Roast to medium-rare and slice thin, or braise." },
-            { "name": "Eye of round", "aka": ["Eye round"], "method": "Roast", "note": "Very lean — good for roast beef and jerky." },
-            { "name": "Sirloin tip", "aka": ["Knuckle (US)", "Thick flank (UK)"], "method": "Roast", "note": "Despite the name it's in the hip/round, not the sirloin." },
-            { "name": "Rump roast", "aka": ["Round rump"], "method": "Braise", "note": "" },
-            { "name": "Marinating steak & jerky strips", "aka": ["Round steak"], "method": "Marinate", "note": "Slice across the grain." }
-          ],
-          "tip": "Break the hip into its four main muscles (inside, outside, eye, sirloin tip) along the seams before cutting steaks — each muscle cooks differently."
-        },
-        {
-          "id": "brisket", "names": { "CA": "Brisket", "US": "Brisket" }, "group": "brisket",
-          "location": "Lower chest between the front legs, below the chuck.",
-          "separation": "Removed from the chuck with the cut just above the elbow joint, and from the plate between the 5th and 6th ribs.",
-          "bones": "Breastbone (sternum) and rib cartilages.",
-          "uses": "Two muscles: the lean flat and the fatty point (deckle). Smoking, braising, corned beef and pastrami.",
-          "tenderness": 1, "methods": ["Smoke", "Braise", "Cure", "Slow cook"],
-          "retail": [
-            { "name": "Whole brisket", "aka": ["Packer brisket"], "method": "Smoke", "note": "Point and flat together." },
-            { "name": "Brisket flat", "aka": ["First cut", "Brisket plate (CA)"], "method": "Braise", "note": "" },
-            { "name": "Brisket point", "aka": ["Deckle", "Second cut"], "method": "Smoke", "note": "Burnt ends come from the point." },
-            { "name": "Corned beef", "aka": ["Salt beef (UK)"], "method": "Cure", "note": "" }
-          ],
-          "tip": "Leave about 6 mm (¼ in) of fat on a smoking brisket; trim the hard fat between the point and flat."
-        },
-        {
-          "id": "plate", "names": { "CA": "Plate", "US": "Short Plate" }, "group": "belly",
-          "location": "Belly below the rib, behind the brisket.",
-          "separation": "Cut from the rib by a straight cut across the ribs, from the brisket between ribs 5 and 6, and from the flank behind the last rib.",
-          "bones": "Lower ends of ribs 6–12 and rib cartilage.",
-          "uses": "Fatty with long-grained muscles: short ribs, skirt steak and ground beef.",
-          "tenderness": 2, "methods": ["Braise", "Smoke", "Grill", "Grind"],
-          "retail": [
-            { "name": "Short ribs", "aka": ["English cut (thick, one bone)", "Flanken (thin, across the bones)", "Jacob's ladder (UK)"], "method": "Braise", "note": "" },
-            { "name": "Outside skirt steak", "aka": ["Skirt", "Fajita steak"], "method": "Grill", "note": "Very hot and fast, slice across the grain." },
-            { "name": "Inside skirt", "aka": [], "method": "Grill", "note": "" },
-            { "name": "Hanger steak", "aka": ["Butcher's steak", "Hanging tender", "Onglet (UK/FR)"], "method": "Grill", "note": "One per animal, hangs from the diaphragm. Remove the centre sinew." },
-            { "name": "Plate ribs", "aka": ["Dino ribs"], "method": "Smoke", "note": "" }
-          ],
-          "tip": "The skirt is part of the diaphragm — peel the tough membrane before cooking."
-        },
-        {
-          "id": "flank", "names": { "CA": "Flank", "US": "Flank" }, "group": "flank",
-          "location": "Lower belly behind the plate, in front of the hind leg.",
-          "separation": "Cut from the loin and sirloin along a line from the 13th rib toward the hip, and from the hip/round along the crease of the leg.",
-          "bones": "Boneless — abdominal muscles only.",
-          "uses": "Flat, lean steak with strong grain. Marinate, grill hot and slice thin across the grain.",
-          "tenderness": 2, "methods": ["Grill", "Marinate", "Stir-fry", "Grind"],
-          "retail": [
-            { "name": "Flank steak", "aka": ["London broil (US)", "Bavette (UK/FR)", "Flank marinating steak (CA)"], "method": "Grill", "note": "One per side." },
-            { "name": "Stir-fry strips", "aka": [], "method": "Stir-fry", "note": "" },
-            { "name": "Lean ground beef", "aka": [], "method": "Grind", "note": "Flank trim." }
-          ],
-          "tip": "Score both sides lightly in a cross-hatch before marinating — it helps the marinade and shortens the fibres."
-        },
-        {
-          "id": "foreshank", "names": { "CA": "Shank (Fore)", "US": "Fore Shank" }, "group": "shank",
-          "location": "Front leg (forearm) below the chuck and brisket.",
-          "separation": "Removed from the chuck and brisket with the cut just above the elbow joint.",
-          "bones": "The forearm bones (radius and ulna) and the lower end of the arm bone.",
-          "uses": "Very lean, tough and full of collagen. Cross-cut for osso buco, soup, stew and ground beef.",
-          "tenderness": 1, "methods": ["Braise", "Stew", "Slow cook"],
-          "retail": [
-            { "name": "Shank cross-cut", "aka": ["Osso buco"], "method": "Braise", "note": "Cut on a band saw, about 4 cm (1½ in) thick." },
-            { "name": "Shank centre cut", "aka": ["Shin (UK)"], "method": "Braise", "note": "" },
-            { "name": "Stewing beef", "aka": [], "method": "Stew", "note": "" },
-            { "name": "Marrow bones", "aka": [], "method": "Roast", "note": "" }
-          ],
-          "tip": "Shank collagen turns to gelatin after a few hours of low, moist heat — perfect for rich stocks."
-        },
-        {
-          "id": "hindshank", "names": { "CA": "Hind Shank (part of Hip)", "US": "Hind Shank (part of Round)" }, "group": "shank",
-          "location": "Hind leg below the round, between the stifle (knee) and the hock.",
-          "separation": "Cut off the hip/round at the stifle joint. The lower leg below the hock is removed at slaughter.",
-          "bones": "Shin bone (tibia).",
-          "uses": "Like the fore shank but slightly meatier. Braise, stew, soup.",
-          "tenderness": 1, "methods": ["Braise", "Stew", "Slow cook"],
-          "retail": [
-            { "name": "Hind shank cross-cut", "aka": ["Osso buco"], "method": "Braise", "note": "" },
-            { "name": "Shin meat", "aka": ["Leg of beef (UK)"], "method": "Stew", "note": "Great for consommé." }
-          ],
-          "tip": "Tie a cross-cut shank around its edge with butcher's twine so it holds together while braising."
-        },
-        {
-          "id": "tenderloin", "names": { "CA": "Tenderloin", "US": "Tenderloin" }, "group": "tenderloin",
-          "location": "Inside the body cavity, under the backbone, running through the loin and the sirloin. Turn on X-ray to see it.",
-          "separation": "Lifted out along natural seams from the backbone and the hip bone. The side strip ('chain') and silver skin are trimmed off.",
-          "bones": "Lies against the lumbar vertebrae and the hip bone — no bone in the muscle itself.",
-          "uses": "The most tender muscle on the animal because it does almost no work. Lean and mild.",
-          "tenderness": 5, "methods": ["Roast", "Grill", "Pan-sear"],
-          "retail": [
-            { "name": "Whole tenderloin", "aka": ["PSMO (peeled, side muscle on)"], "method": "Roast", "note": "" },
-            { "name": "Filet mignon", "aka": ["Tenderloin steak", "Fillet steak (UK)", "Tournedos"], "method": "Pan-sear", "note": "" },
-            { "name": "Chateaubriand", "aka": ["Centre-cut tenderloin roast"], "method": "Roast", "note": "" },
-            { "name": "Tenderloin tips", "aka": [], "method": "Stir-fry", "note": "From the thin tail end." }
-          ],
-          "tip": "Tuck the thin tail under and tie the roast so it cooks evenly."
-        },
-        {
-          "id": "head", "names": { "CA": "Head (Cheek & Tongue)", "US": "Head (Cheek & Tongue)" }, "group": "head",
-          "location": "Head.",
-          "separation": "Removed at the first neck joint (atlas) at slaughter.",
-          "bones": "Skull and jaw.",
-          "uses": "Cheeks and tongue are excellent braising meats. Tongue is simmered, then peeled. In Canada the skull, brain and some other tissues of cattle 30 months or older are specified risk material and must be removed.",
-          "tenderness": 1, "methods": ["Braise", "Slow cook"],
-          "retail": [
-            { "name": "Beef cheeks", "aka": ["Ox cheek (UK)"], "method": "Braise", "note": "" },
-            { "name": "Beef tongue", "aka": ["Ox tongue (UK)"], "method": "Slow cook", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "oxtail", "names": { "CA": "Oxtail", "US": "Oxtail" }, "group": "tail",
-          "location": "Tail.",
-          "separation": "Removed at slaughter at the first tail joint; cut into segments between the vertebrae.",
-          "bones": "Tail vertebrae.",
-          "uses": "Gelatin-rich — braises, soups and stews.",
-          "tenderness": 1, "methods": ["Braise", "Stew"],
-          "retail": [ { "name": "Oxtail segments", "aka": [], "method": "Braise", "note": "Cut through the soft cartilage between bones — feel for the gap with your knife tip." } ],
-          "tip": ""
-        }
-      ],
-      "breakdown": [
-        { "title": "Split into sides", "detail": "The carcass is split down the middle of the backbone into two sides. The model shows both sides — every cut exists on the left and right.", "remove": [], "highlight": [] },
-        { "title": "Quarter the side", "detail": "Cut between the 12th and 13th ribs to separate the front quarter (chuck, rib, brisket, plate, shank) from the hind quarter.", "remove": [], "highlight": ["chuck", "rib", "brisket", "plate", "foreshank"] },
-        { "title": "Remove the flank", "detail": "On the hind quarter, take the flank off along the crease of the leg and up toward the 13th rib.", "remove": ["flank"], "highlight": [] },
-        { "title": "Take off the hip (round)", "detail": "Cut through the hip joint just in front of the aitch bone to remove the hip/round, then cut the hind shank off at the stifle.", "remove": ["hip", "hindshank", "oxtail"], "highlight": [] },
-        { "title": "Separate the sirloin", "detail": "Cut in front of the hip bone. Pull the tenderloin first if you want it whole instead of T-bones and porterhouses.", "remove": ["sirloin", "tenderloin"], "highlight": [] },
-        { "title": "Plate, brisket & shank", "detail": "On the front quarter: a straight cut across the ribs removes the plate; the brisket and fore shank come off with a cut just above the elbow.", "remove": ["plate", "brisket", "foreshank"], "highlight": [] },
-        { "title": "Chuck from rib", "detail": "Cut between the 5th and 6th ribs to free the chuck. Left behind: the rib and the loin — the two premium primals.", "remove": ["chuck", "head"], "highlight": ["rib", "loin"] }
-      ]
+      {
+       "name": "Cross rib roast",
+       "aka": [
+        "English roast / Boston cut (US)",
+        "Thick rib (UK)"
+       ],
+       "method": "Braise",
+       "note": "Canadian name — from the lower chuck between the blade and brisket."
+      },
+      {
+       "name": "Flat iron steak",
+       "aka": [
+        "Top blade steak (US)",
+        "Feather blade (UK)",
+        "Oyster blade (AU)"
+       ],
+       "method": "Grill",
+       "note": "Very tender. Cut out the thick sinew that runs down the middle."
+      },
+      {
+       "name": "Chuck eye steak",
+       "aka": [
+        "Poor man's rib eye"
+       ],
+       "method": "Grill",
+       "note": "The rib eye muscle continues into the chuck at the 5th rib."
+      },
+      {
+       "name": "Denver steak",
+       "aka": [
+        "Chuck under-blade steak"
+       ],
+       "method": "Grill",
+       "note": "From the serratus ventralis under the blade."
+      },
+      {
+       "name": "Shoulder pot roast",
+       "aka": [
+        "Clod roast",
+        "Arm roast"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Chuck short ribs",
+       "aka": [
+        "Braising ribs"
+       ],
+       "method": "Braise",
+       "note": "From ribs 2–5."
+      },
+      {
+       "name": "Stewing beef & ground chuck",
+       "aka": [
+        "Medium ground beef"
+       ],
+       "method": "Stew",
+       "note": "Trim and neck meat."
+      }
+     ],
+     "tip": "Follow the seams: the chuck roll, the blade (flat iron) and the shoulder clod all come apart along natural seams with very little knife work.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.1,
+          0.0
+         ],
+         [
+          0.1,
+          0.6382
+         ],
+         [
+          0,
+          0.62
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Bone out the neck; trim the heavy sinew and cut 2.5 cm (1 in) cubes or grind.",
+       "cut": "Stewing beef & ground chuck"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.25
+         ],
+         [
+          0.1,
+          0.0
+         ],
+         [
+          0.24,
+          0.0
+         ],
+         [
+          0.24,
+          0.25
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "how": "The chuck roll: seam it off the backbone and ribs, tie it and cut 1.5–2 kg roasts.",
+       "cut": "Blade roast"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.24,
+          0.25
+         ],
+         [
+          0.24,
+          0.0
+         ],
+         [
+          0.33,
+          0
+         ],
+         [
+          0.33,
+          0.25
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "sliceT": 0.03,
+       "how": "The last few inches of the chuck roll next to the rib — cut 2.5 cm (1 in) steaks.",
+       "cut": "Chuck eye steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.25
+         ],
+         [
+          0.1,
+          0.0
+         ],
+         [
+          0.33,
+          0
+         ],
+         [
+          0.33,
+          0.25
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Chine & feather bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.42
+         ],
+         [
+          0.1,
+          0.25
+         ],
+         [
+          0.33,
+          0.25
+         ],
+         [
+          0.33,
+          0.42
+         ]
+        ]
+       ],
+       "r": [
+        0.6,
+        1
+       ],
+       "sliceT": 0.035,
+       "how": "Lift the top blade off the shoulder blade, split it along the centre sinew, and cut steaks.",
+       "cut": "Flat iron steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.42
+         ],
+         [
+          0.1,
+          0.25
+         ],
+         [
+          0.33,
+          0.25
+         ],
+         [
+          0.33,
+          0.42
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        0.6
+       ],
+       "how": "The under-blade muscle (serratus ventralis) — trim and cut steaks across the grain.",
+       "cut": "Denver steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.42
+         ],
+         [
+          0.1,
+          0.25
+         ],
+         [
+          0.33,
+          0.25
+         ],
+         [
+          0.33,
+          0.42
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "how": "Ribs 2–5: saw into 3-bone plates or single English-cut ribs.",
+       "cut": "Chuck short ribs"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.52
+         ],
+         [
+          0.1,
+          0.42
+         ],
+         [
+          0.33,
+          0.42
+         ],
+         [
+          0.33,
+          0.52
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Remove from between the blade and brisket; tie as a pot roast.",
+       "cut": "Cross rib roast"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.1,
+          0.52
+         ],
+         [
+          0.33,
+          0.52
+         ],
+         [
+          0.33,
+          0.6
+         ],
+         [
+          0.22,
+          0.66
+         ],
+         [
+          0.1,
+          0.6382
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The shoulder clod — seam out and cut into pot roasts.",
+       "cut": "Shoulder pot roast"
+      },
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Shoulder pot roast"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Arm bone (humerus)"
+      }
+     ]
     },
     {
-      "id": "uk",
-      "standards": ["UK"],
-      "note": "UK butchery cuts the hind quarter differently: the sirloin is the North American strip loin area, the rump sits over the hip, and the leg is split into topside, silverside and thick flank.",
-      "torso": [
-        { "part": "neck_clod", "t": [0.0, 0.14], "a": [0.0, 1.0] },
-        { "part": "chuck_blade", "t": [0.14, 0.36], "a": [0.0, 0.5] },
-        { "part": "thick_rib", "t": [0.14, 0.36], "a": [0.5, 0.72] },
-        { "part": "brisket", "t": [0.14, 0.36], "a": [0.72, 1.0] },
-        { "part": "fore_rib", "t": [0.36, 0.5], "a": [0.0, 0.55] },
-        { "part": "flat_rib", "t": [0.36, 0.58], "a": [0.55, 1.0] },
-        { "part": "sirloin", "t": [0.5, 0.72], "a": [0.0, 0.55] },
-        { "part": "thin_flank", "t": [0.58, 0.8], "a": [0.55, 1.0] },
-        { "part": "rump", "t": [0.72, 0.84], "a": [0.0, 0.55] },
-        { "part": "thick_flank", "t": [0.8, 1.0], "a": [0.55, 1.0] },
-        { "part": "topside_silverside", "t": [0.84, 1.0], "a": [0.0, 0.55] }
-      ],
-      "slots": {
-        "head": "head",
-        "tail": "oxtail",
-        "foreleg_upper": "shin",
-        "hindleg_upper": "leg",
-        "tenderloin": "fillet"
+     "id": "rib",
+     "names": {
+      "CA": "Rib",
+      "US": "Rib"
+     },
+     "group": "rib",
+     "location": "Upper back between the chuck and the loin — ribs 6 to 12.",
+     "separation": "Cut from the chuck between the 5th and 6th ribs and from the loin between the 12th and 13th ribs. A straight cut across the ribs below the rib eye takes off the plate.",
+     "bones": "Ribs 6–12, their backbone (chine) and the finger-like feather bones on top of the spine.",
+     "uses": "The well-marbled rib eye muscle. Premium roasts and steaks — dry heat.",
+     "tenderness": 4,
+     "methods": [
+      "Roast",
+      "Grill",
+      "Pan-sear",
+      "Smoke"
+     ],
+     "retail": [
+      {
+       "name": "Prime rib roast",
+       "aka": [
+        "Standing rib roast",
+        "Fore rib (UK)"
+       ],
+       "method": "Roast",
+       "note": "Bone-in, ribs 6–12. Ask the butcher to remove the chine for easy carving."
       },
-      "parts": [
-        {
-          "id": "neck_clod", "names": { "UK": "Neck & Clod" }, "group": "neck",
-          "location": "Neck and lower neck in front of the shoulder.",
-          "separation": "Cut off across the neck in front of the first rib.",
-          "bones": "Neck vertebrae.",
-          "uses": "Lean but sinewy — stewing steak and mince.",
-          "tenderness": 1, "methods": ["Stew", "Braise", "Grind"],
-          "retail": [
-            { "name": "Diced stewing steak", "aka": ["Stewing beef (CA/US)"], "method": "Stew", "note": "" },
-            { "name": "Beef mince", "aka": ["Ground beef (CA/US)"], "method": "Grind", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "chuck_blade", "names": { "UK": "Chuck & Blade" }, "group": "shoulder",
-          "location": "Upper shoulder over the shoulder blade.",
-          "separation": "Separated from the fore rib a few ribs back; the blade muscles lift off the shoulder blade along seams.",
-          "bones": "Shoulder blade, the first ribs and their vertebrae.",
-          "uses": "Braising steak and pot roasts. The feather blade (flat iron) is the tender exception.",
-          "tenderness": 2, "methods": ["Braise", "Slow cook", "Grill"],
-          "retail": [
-            { "name": "Chuck steak", "aka": ["Braising steak", "Blade steak (CA/US)"], "method": "Braise", "note": "" },
-            { "name": "Feather blade", "aka": ["Flat iron", "Top blade (US)"], "method": "Grill", "note": "Remove the centre sinew to get two flat iron steaks." },
-            { "name": "Blade pot roast", "aka": ["Chuck roast (CA/US)"], "method": "Braise", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "thick_rib", "names": { "UK": "Thick Rib" }, "group": "shoulder",
-          "location": "Lower shoulder above the brisket.",
-          "separation": "Taken from below the chuck & blade and above the brisket.",
-          "bones": "Lower ribs of the forequarter (often sold boned).",
-          "uses": "Braising joints and steaks.",
-          "tenderness": 2, "methods": ["Braise", "Slow cook"],
-          "retail": [ { "name": "Thick rib joint", "aka": ["Top rib", "Cross rib roast (CA)"], "method": "Braise", "note": "" } ],
-          "tip": ""
-        },
-        {
-          "id": "brisket", "names": { "UK": "Brisket" }, "group": "brisket",
-          "location": "Lower chest between the front legs.",
-          "separation": "Removed from the thick rib above and the shin below.",
-          "bones": "Breastbone and rib cartilage.",
-          "uses": "Slow-cooked pot roasts, salt beef, smoking.",
-          "tenderness": 1, "methods": ["Braise", "Smoke", "Cure"],
-          "retail": [
-            { "name": "Rolled brisket", "aka": [], "method": "Braise", "note": "" },
-            { "name": "Salt beef", "aka": ["Corned beef (CA/US)"], "method": "Cure", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "fore_rib", "names": { "UK": "Fore Rib" }, "group": "rib",
-          "location": "Upper back behind the chuck & blade.",
-          "separation": "Cut from the chuck & blade in front and the sirloin behind; the thin rib comes off underneath.",
-          "bones": "Rib bones and their backbone.",
-          "uses": "The classic Sunday roast and rib-eye steaks.",
-          "tenderness": 4, "methods": ["Roast", "Grill", "Pan-sear"],
-          "retail": [
-            { "name": "Fore rib joint", "aka": ["Prime rib / Standing rib roast (CA/US)"], "method": "Roast", "note": "" },
-            { "name": "Rib-eye steak", "aka": [], "method": "Grill", "note": "" },
-            { "name": "Côte de boeuf", "aka": ["Bone-in rib steak", "Cowboy steak (US)"], "method": "Grill", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "flat_rib", "names": { "UK": "Thin Rib & Flat Rib" }, "group": "belly",
-          "location": "Lower ribs below the fore rib — the North American plate.",
-          "separation": "Cut off the fore rib straight across the ribs.",
-          "bones": "Lower rib ends.",
-          "uses": "Short ribs and mince.",
-          "tenderness": 2, "methods": ["Braise", "Smoke", "Grind"],
-          "retail": [ { "name": "Short ribs", "aka": ["Jacob's ladder", "Plate short ribs (CA/US)"], "method": "Braise", "note": "" } ],
-          "tip": ""
-        },
-        {
-          "id": "sirloin", "names": { "UK": "Sirloin" }, "group": "loin",
-          "location": "Back behind the ribs to the rump — the North American short loin plus the front of the sirloin.",
-          "separation": "Cut from the fore rib at the last ribs and from the rump in front of the hip.",
-          "bones": "Lumbar vertebrae (and the last rib).",
-          "uses": "Prime steaks and roasting joints.",
-          "tenderness": 5, "methods": ["Grill", "Pan-sear", "Roast"],
-          "retail": [
-            { "name": "Sirloin steak", "aka": ["Strip loin (CA)", "New York strip (US)"], "method": "Grill", "note": "UK 'sirloin steak' = North American strip loin." },
-            { "name": "T-bone & Porterhouse", "aka": [], "method": "Grill", "note": "Cut bone-in with the fillet attached." },
-            { "name": "Sirloin joint", "aka": ["Strip loin roast (CA/US)"], "method": "Roast", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "thin_flank", "names": { "UK": "Thin Flank" }, "group": "flank",
-          "location": "Belly in front of the hind leg.",
-          "separation": "Cut off the sirloin and rump along the belly line.",
-          "bones": "Boneless.",
-          "uses": "Bavette and skirt steaks, mince.",
-          "tenderness": 2, "methods": ["Grill", "Marinate", "Grind"],
-          "retail": [
-            { "name": "Bavette", "aka": ["Flank steak (CA/US)"], "method": "Grill", "note": "Slice across the grain." },
-            { "name": "Skirt", "aka": [], "method": "Grill", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "rump", "names": { "UK": "Rump" }, "group": "sirloin",
-          "location": "Over the hip between the sirloin and the leg.",
-          "separation": "Cut from the sirloin in front of the hip and from the topside/silverside behind.",
-          "bones": "Hip (pelvic) bone — usually boned.",
-          "uses": "Full-flavoured steaks and roasts.",
-          "tenderness": 3, "methods": ["Grill", "Roast", "Pan-sear"],
-          "retail": [
-            { "name": "Rump steak", "aka": ["Top sirloin (CA/US)"], "method": "Grill", "note": "" },
-            { "name": "Picanha", "aka": ["Rump cap", "Top sirloin cap (CA/US)"], "method": "Roast", "note": "" },
-            { "name": "Tri-tip", "aka": ["Bottom sirloin (US)"], "method": "Roast", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "topside_silverside", "names": { "UK": "Topside & Silverside" }, "group": "leg",
-          "location": "Upper hind leg — topside on the inside, silverside on the outside.",
-          "separation": "Separated from the rump at the hip joint; topside and silverside split along their natural seam.",
-          "bones": "Leg bone (femur) and aitch bone.",
-          "uses": "Lean roasting joints; silverside is traditionally salted and boiled.",
-          "tenderness": 2, "methods": ["Roast", "Braise", "Cure"],
-          "retail": [
-            { "name": "Topside joint", "aka": ["Inside round (CA)", "Top round (US)"], "method": "Roast", "note": "" },
-            { "name": "Silverside", "aka": ["Outside round (CA)", "Bottom round (US)"], "method": "Braise", "note": "" },
-            { "name": "Minute steaks", "aka": [], "method": "Pan-sear", "note": "Thin, quick-fried." }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "thick_flank", "names": { "UK": "Thick Flank (Knuckle)" }, "group": "leg",
-          "location": "Front of the hind leg above the knee.",
-          "separation": "Seamed out of the leg from in front of the femur.",
-          "bones": "Sits on the knee cap and femur.",
-          "uses": "Roasting joints and frying steaks.",
-          "tenderness": 2, "methods": ["Roast", "Braise"],
-          "retail": [ { "name": "Thick flank joint", "aka": ["Sirloin tip (CA)", "Knuckle (US)"], "method": "Roast", "note": "" } ],
-          "tip": ""
-        },
-        {
-          "id": "shin", "names": { "UK": "Shin" }, "group": "shank",
-          "location": "Front lower leg.",
-          "separation": "Cut off above the elbow.",
-          "bones": "Forearm bones.",
-          "uses": "Slow-cooked stews and stock.",
-          "tenderness": 1, "methods": ["Braise", "Stew"],
-          "retail": [ { "name": "Shin of beef", "aka": ["Fore shank (CA/US)", "Osso buco"], "method": "Braise", "note": "" } ],
-          "tip": ""
-        },
-        {
-          "id": "leg", "names": { "UK": "Leg" }, "group": "shank",
-          "location": "Hind lower leg.",
-          "separation": "Cut off at the stifle (knee).",
-          "bones": "Shin bone (tibia).",
-          "uses": "Stewing and stock.",
-          "tenderness": 1, "methods": ["Braise", "Stew"],
-          "retail": [ { "name": "Leg of beef", "aka": ["Hind shank (CA/US)"], "method": "Stew", "note": "" } ],
-          "tip": ""
-        },
-        {
-          "id": "fillet", "names": { "UK": "Fillet" }, "group": "tenderloin",
-          "location": "Inside the body cavity under the sirloin and rump. Turn on X-ray to see it.",
-          "separation": "Lifted out along its seams from the backbone and hip bone.",
-          "bones": "No bone in the muscle.",
-          "uses": "The most tender cut — steaks and Beef Wellington.",
-          "tenderness": 5, "methods": ["Pan-sear", "Roast"],
-          "retail": [
-            { "name": "Fillet steak", "aka": ["Filet mignon", "Tenderloin steak (CA/US)"], "method": "Pan-sear", "note": "" },
-            { "name": "Chateaubriand", "aka": [], "method": "Roast", "note": "" }
-          ],
-          "tip": ""
-        },
-        {
-          "id": "head", "names": { "UK": "Ox Cheek & Tongue" }, "group": "head",
-          "location": "Head.", "separation": "Removed at slaughter.", "bones": "Skull and jaw.",
-          "uses": "Braised ox cheek and pressed tongue.",
-          "tenderness": 1, "methods": ["Braise"],
-          "retail": [ { "name": "Ox cheek", "aka": ["Beef cheeks (CA/US)"], "method": "Braise", "note": "" } ],
-          "tip": ""
-        },
-        {
-          "id": "oxtail", "names": { "UK": "Oxtail" }, "group": "tail",
-          "location": "Tail.", "separation": "Cut between the tail vertebrae.", "bones": "Tail vertebrae.",
-          "uses": "Soup and braises.", "tenderness": 1, "methods": ["Braise", "Stew"],
-          "retail": [ { "name": "Oxtail", "aka": [], "method": "Braise", "note": "" } ],
-          "tip": ""
-        }
-      ],
-      "breakdown": [
-        { "title": "Split into sides", "detail": "The carcass is split down the backbone into two sides.", "remove": [], "highlight": [] },
-        { "title": "Forequarter & hindquarter", "detail": "Each side is cut between the ribs into a forequarter and a hindquarter. The exact rib varies by cutting style.", "remove": [], "highlight": ["neck_clod", "chuck_blade", "thick_rib", "brisket", "fore_rib", "flat_rib", "shin"] },
-        { "title": "Thin flank off", "detail": "Remove the thin flank from the hindquarter along the belly line.", "remove": ["thin_flank"], "highlight": [] },
-        { "title": "The leg", "detail": "Take off the leg at the hip joint, then seam it into topside, silverside and thick flank. The leg (shin) comes off at the stifle.", "remove": ["topside_silverside", "thick_flank", "leg", "oxtail"], "highlight": [] },
-        { "title": "Rump & fillet", "detail": "Cut the rump from the sirloin in front of the hip and lift out the fillet.", "remove": ["rump", "fillet"], "highlight": [] },
-        { "title": "Forequarter lower cuts", "detail": "Remove the brisket, thin & flat rib and the shin.", "remove": ["brisket", "flat_rib", "shin"], "highlight": [] },
-        { "title": "Shoulder cuts", "detail": "Take off the neck & clod, thick rib and chuck & blade. Left: fore rib and sirloin.", "remove": ["neck_clod", "thick_rib", "chuck_blade", "head"], "highlight": ["fore_rib", "sirloin"] }
-      ]
+      {
+       "name": "Rib eye steak",
+       "aka": [
+        "Scotch fillet (AU)",
+        "Entrecôte",
+        "Delmonico"
+       ],
+       "method": "Grill",
+       "note": "Boneless."
+      },
+      {
+       "name": "Bone-in rib steak",
+       "aka": [
+        "Cowboy steak",
+        "Tomahawk (long bone)",
+        "Côte de boeuf (UK/FR)"
+       ],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Rib cap",
+       "aka": [
+        "Spinalis",
+        "Rib eye cap",
+        "Deckle"
+       ],
+       "method": "Grill",
+       "note": "The richest muscle on the steer — roll and tie or cut into pinwheels."
+      },
+      {
+       "name": "Back ribs",
+       "aka": [
+        "Beef back ribs",
+        "Dino ribs (plate)"
+       ],
+       "method": "Smoke",
+       "note": "Left over after boning a rib roast."
+      },
+      {
+       "name": "Lifter meat & rib trim",
+       "aka": [
+        "Blade meat"
+       ],
+       "method": "Grind",
+       "note": "Muscles over the lower ribs."
+      }
+     ],
+     "tip": "Count ribs from the front. The 6th rib is where the rib eye gets its spinalis cap; by the 12th the eye is larger and leaner.",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.08
+         ],
+         [
+          0.33,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Saw off the chine (backbone) so the roast carves easily.",
+       "label": "Chine & feather bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.32
+         ],
+         [
+          0.33,
+          0.08
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.88,
+        1
+       ],
+       "how": "The spinalis — peel it off the eye along the fat seam; roll and tie or cut pinwheels.",
+       "cut": "Rib cap"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.32
+         ],
+         [
+          0.33,
+          0.08
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        0.88
+       ],
+       "sliceT": 0.024,
+       "how": "Cut 2.5–3 cm (1–1¼ in) steaks, or leave whole and bone-in as a prime rib roast.",
+       "cut": "Rib eye steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.32
+         ],
+         [
+          0.33,
+          0.08
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "how": "Removed when boning out the rib eye — keep the meat between the bones.",
+       "cut": "Back ribs"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.32
+         ],
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.33,
+          0.58
+         ]
+        ]
+       ],
+       "r": [
+        0.5,
+        1
+       ],
+       "how": "The cap and lifter muscles over the lower ribs — trim for grind or stew.",
+       "cut": "Lifter meat & rib trim"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.32
+         ],
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.33,
+          0.58
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.5
+       ],
+       "cut": "Back ribs"
+      }
+     ]
+    },
+    {
+     "id": "loin",
+     "names": {
+      "CA": "Loin",
+      "US": "Short Loin"
+     },
+     "group": "loin",
+     "location": "Middle of the back behind the ribs — from the 13th rib back to the sirloin.",
+     "separation": "Cut from the rib between the 12th and 13th ribs, and from the sirloin just in front of the hip (pelvic) bone.",
+     "bones": "The 13th rib and the lumbar vertebrae — the T-shaped bone in a T-bone steak.",
+     "uses": "The least-worked muscles on the animal, so the most tender steaks: strip loin on top of the T-bone, tenderloin underneath.",
+     "tenderness": 5,
+     "methods": [
+      "Grill",
+      "Pan-sear",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Strip loin steak",
+       "aka": [
+        "New York strip (US)",
+        "Kansas City strip",
+        "Sirloin steak (UK)",
+        "Striploin"
+       ],
+       "method": "Grill",
+       "note": "The UK calls this 'sirloin' — a common naming trap."
+      },
+      {
+       "name": "T-bone steak",
+       "aka": [],
+       "method": "Grill",
+       "note": "Strip and tenderloin on the bone, from the middle of the loin."
+      },
+      {
+       "name": "Porterhouse steak",
+       "aka": [],
+       "method": "Grill",
+       "note": "From the rear of the loin where the tenderloin is widest."
+      },
+      {
+       "name": "Wing steak",
+       "aka": [
+        "Club steak",
+        "Bone-in strip (front end)"
+       ],
+       "method": "Grill",
+       "note": "Canadian term for the first steaks off the front of the loin, with little or no tenderloin."
+      },
+      {
+       "name": "Strip loin roast",
+       "aka": [
+        "Striploin roast"
+       ],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "Decide early: if you want a whole tenderloin you give up T-bones and porterhouses — the tenderloin is pulled out before steaks are cut.",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.66,
+          0
+         ],
+         [
+          0.66,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Lumbar vertebrae (the T in a T-bone)"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.54,
+          0.08
+         ],
+         [
+          0.54,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "how": "The first steaks off the front of the loin, with little or no tenderloin.",
+       "cut": "Wing steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.54,
+          0.32
+         ],
+         [
+          0.54,
+          0.08
+         ],
+         [
+          0.66,
+          0.08
+         ],
+         [
+          0.66,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "sliceT": 0.03,
+       "how": "Boneless: cut 2.5–3 cm (1–1¼ in) steaks. Bone-in with the tenderloin attached they become T-bones, and porterhouses at the rear.",
+       "cut": "Strip loin steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.66,
+          0.08
+         ],
+         [
+          0.66,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Lumbar vertebrae (the T in a T-bone)"
+      },
+      {
+       "kind": "trim",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.66,
+          0.32
+         ],
+         [
+          0.66,
+          0.5
+         ],
+         [
+          0.58,
+          0.51
+         ],
+         [
+          0.5,
+          0.52
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The thin belly edge below the eye — trim for grind.",
+       "label": "Loin tail (trim)"
+      }
+     ]
+    },
+    {
+     "id": "sirloin",
+     "names": {
+      "CA": "Sirloin",
+      "US": "Sirloin"
+     },
+     "group": "sirloin",
+     "location": "Between the loin and the hip, over the front of the hip bone.",
+     "separation": "Cut from the loin just in front of the hip bone and from the hip/round through the hip joint. Top and bottom sirloin split along a natural seam.",
+     "bones": "The hip (pelvic) bone — its shape gives pin-bone, flat-bone and wedge-bone sirloin steaks.",
+     "uses": "Great flavour, moderately tender. Steaks, roasts and kebabs.",
+     "tenderness": 3,
+     "methods": [
+      "Grill",
+      "Roast",
+      "Pan-sear",
+      "Stir-fry"
+     ],
+     "retail": [
+      {
+       "name": "Top sirloin steak",
+       "aka": [
+        "Rump steak (UK)",
+        "Sirloin steak (CA/US)"
+       ],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Top sirloin cap",
+       "aka": [
+        "Picanha",
+        "Coulotte",
+        "Rump cap (UK)"
+       ],
+       "method": "Roast",
+       "note": "Keep the fat cap on; slice across the grain."
+      },
+      {
+       "name": "Tri-tip",
+       "aka": [
+        "Bottom sirloin tri-tip",
+        "Triangle roast"
+       ],
+       "method": "Smoke",
+       "note": "The grain changes direction halfway — slice in two directions."
+      },
+      {
+       "name": "Bottom sirloin ball tip",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Sirloin kebabs",
+       "aka": [
+        "Sirloin cubes"
+       ],
+       "method": "Grill",
+       "note": ""
+      }
+     ],
+     "tip": "Bone in, the sirloin is cut on a band saw. Boneless, it's easier to separate top sirloin, cap, tri-tip and ball tip by seam.",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.66,
+          0.08
+         ],
+         [
+          0.66,
+          0
+         ],
+         [
+          0.82,
+          0
+         ],
+         [
+          0.8152,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Hip bone & backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.66,
+          0.32
+         ],
+         [
+          0.66,
+          0.08
+         ],
+         [
+          0.73,
+          0.08
+         ],
+         [
+          0.73,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "sliceT": 0.035,
+       "how": "Cut boneless top sirloin into 2.5–4 cm (1–1½ in) steaks across the grain.",
+       "cut": "Top sirloin steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.73,
+          0.32
+         ],
+         [
+          0.73,
+          0.08
+         ],
+         [
+          0.8152,
+          0.08
+         ],
+         [
+          0.8008,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.85,
+        1
+       ],
+       "how": "Separate the cap along its seam; keep the fat on for picanha.",
+       "cut": "Top sirloin cap"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.73,
+          0.32
+         ],
+         [
+          0.73,
+          0.08
+         ],
+         [
+          0.8152,
+          0.08
+         ],
+         [
+          0.8008,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        0.85
+       ],
+       "sliceT": 0.035,
+       "cut": "Top sirloin steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.66,
+          0.32
+         ],
+         [
+          0.66,
+          0.08
+         ],
+         [
+          0.8152,
+          0.08
+         ],
+         [
+          0.8008,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "label": "Hip bone & backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.66,
+          0.32
+         ],
+         [
+          0.72,
+          0.32
+         ],
+         [
+          0.72,
+          0.5
+         ],
+         [
+          0.66,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "how": "Seam out the ball tip; roast whole or cut kebabs.",
+       "cut": "Bottom sirloin ball tip"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.72,
+          0.32
+         ],
+         [
+          0.8008,
+          0.32
+         ],
+         [
+          0.79,
+          0.5
+         ],
+         [
+          0.72,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "how": "Remove the triangle muscle, trim the fat and silverskin; roast or smoke whole.",
+       "cut": "Tri-tip"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.66,
+          0.32
+         ],
+         [
+          0.8008,
+          0.32
+         ],
+         [
+          0.79,
+          0.5
+         ],
+         [
+          0.66,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "how": "Flap meat and trim — cube for kebabs.",
+       "cut": "Sirloin kebabs"
+      }
+     ]
+    },
+    {
+     "id": "hip",
+     "names": {
+      "CA": "Hip",
+      "US": "Round"
+     },
+     "group": "leg",
+     "location": "Hind leg and rump, behind the sirloin.",
+     "separation": "Separated from the sirloin through the hip joint and from the flank along the crease of the leg. The hind shank comes off at the stifle (knee).",
+     "bones": "Leg bone (femur, the 'round bone'), the aitch bone (part of the pelvis), the knee cap, and tail bones at the rump.",
+     "uses": "Big, lean, hard-working muscles. Roasts, marinating steaks, jerky, stir-fry strips and lean ground beef.",
+     "tenderness": 2,
+     "methods": [
+      "Roast",
+      "Braise",
+      "Marinate",
+      "Grind",
+      "Stir-fry"
+     ],
+     "retail": [
+      {
+       "name": "Inside round",
+       "aka": [
+        "Top round (US)",
+        "Topside (UK)"
+       ],
+       "method": "Roast",
+       "note": "The most tender of the round muscles."
+      },
+      {
+       "name": "Outside round",
+       "aka": [
+        "Bottom round (US)",
+        "Silverside (UK)"
+       ],
+       "method": "Roast",
+       "note": "Roast to medium-rare and slice thin, or braise."
+      },
+      {
+       "name": "Eye of round",
+       "aka": [
+        "Eye round"
+       ],
+       "method": "Roast",
+       "note": "Very lean — good for roast beef and jerky."
+      },
+      {
+       "name": "Sirloin tip",
+       "aka": [
+        "Knuckle (US)",
+        "Thick flank (UK)"
+       ],
+       "method": "Roast",
+       "note": "Despite the name it's in the hip/round, not the sirloin."
+      },
+      {
+       "name": "Rump roast",
+       "aka": [
+        "Round rump"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Marinating steak & jerky strips",
+       "aka": [
+        "Round steak"
+       ],
+       "method": "Marinate",
+       "note": "Slice across the grain."
+      }
+     ],
+     "tip": "Break the hip into its four main muscles (inside, outside, eye, sirloin tip) along the seams before cutting steaks — each muscle cooks differently.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.799,
+          0.35
+         ],
+         [
+          0.82,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.0,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "how": "Cut from the top of the hip; bone out and tie.",
+       "cut": "Rump roast"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.799,
+          0.35
+         ],
+         [
+          0.82,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.0,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Aitch bone & tail bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.799,
+          0.35
+         ],
+         [
+          1.0,
+          0.35
+         ],
+         [
+          1.0,
+          0.75
+         ],
+         [
+          0.775,
+          0.75
+         ],
+         [
+          0.79,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The bottom round — seam out, remove the heel and silverskin.",
+       "cut": "Outside round"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          1.0,
+          0.75
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.76,
+          1
+         ],
+         [
+          0.775,
+          0.75
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The top round — the most tender round muscle; roast or cut steaks.",
+       "cut": "Inside round"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.45,
+          0.875
+         ],
+         [
+          0.45,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0
+         ],
+         [
+          0.45,
+          0.125
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "how": "The knuckle — seam it off the front of the femur.",
+       "cut": "Sirloin tip"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0.45,
+          0.125
+         ],
+         [
+          0.45,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Outside round"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.45,
+          0.4
+         ],
+         [
+          0.45,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "how": "Seam out between the outside round and the bone; roast or slice for jerky.",
+       "cut": "Eye of round"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.45,
+          0.6
+         ],
+         [
+          0.45,
+          0.875
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Inside round"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0
+         ],
+         [
+          0.45,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Round bone (femur)"
+      }
+     ]
+    },
+    {
+     "id": "brisket",
+     "names": {
+      "CA": "Brisket",
+      "US": "Brisket"
+     },
+     "group": "brisket",
+     "location": "Lower chest between the front legs, below the chuck.",
+     "separation": "Removed from the chuck with the cut just above the elbow joint, and from the plate between the 5th and 6th ribs.",
+     "bones": "Breastbone (sternum) and rib cartilages.",
+     "uses": "Two muscles: the lean flat and the fatty point (deckle). Smoking, braising, corned beef and pastrami.",
+     "tenderness": 1,
+     "methods": [
+      "Smoke",
+      "Braise",
+      "Cure",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Whole brisket",
+       "aka": [
+        "Packer brisket"
+       ],
+       "method": "Smoke",
+       "note": "Point and flat together."
+      },
+      {
+       "name": "Brisket flat",
+       "aka": [
+        "First cut",
+        "Brisket plate (CA)"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Brisket point",
+       "aka": [
+        "Deckle",
+        "Second cut"
+       ],
+       "method": "Smoke",
+       "note": "Burnt ends come from the point."
+      },
+      {
+       "name": "Corned beef",
+       "aka": [
+        "Salt beef (UK)"
+       ],
+       "method": "Cure",
+       "note": ""
+      }
+     ],
+     "tip": "Leave about 6 mm (¼ in) of fat on a smoking brisket; trim the hard fat between the point and flat.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0.62
+         ],
+         [
+          0.2,
+          0.6564
+         ],
+         [
+          0.2,
+          1.0
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "how": "The thick, fatty end (deckle) — smoke for burnt ends.",
+       "cut": "Brisket point"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.2,
+          0.6564
+         ],
+         [
+          0.22,
+          0.66
+         ],
+         [
+          0.22,
+          1
+         ],
+         [
+          0.2,
+          1.0
+         ]
+        ],
+        [
+         [
+          0.22,
+          0.66
+         ],
+         [
+          0.33,
+          0.6
+         ],
+         [
+          0.33,
+          1
+         ],
+         [
+          0.22,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "how": "The lean end — braise, corn or smoke. Slice across the grain.",
+       "cut": "Brisket flat"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0.62
+         ],
+         [
+          0.22,
+          0.66
+         ],
+         [
+          0.22,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.22,
+          0.66
+         ],
+         [
+          0.33,
+          0.6
+         ],
+         [
+          0.33,
+          1
+         ],
+         [
+          0.22,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Breastbone & cartilage"
+      }
+     ]
+    },
+    {
+     "id": "plate",
+     "names": {
+      "CA": "Plate",
+      "US": "Short Plate"
+     },
+     "group": "belly",
+     "location": "Belly below the rib, behind the brisket.",
+     "separation": "Cut from the rib by a straight cut across the ribs, from the brisket between ribs 5 and 6, and from the flank behind the last rib.",
+     "bones": "Lower ends of ribs 6–12 and rib cartilage.",
+     "uses": "Fatty with long-grained muscles: short ribs, skirt steak and ground beef.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Smoke",
+      "Grill",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Short ribs",
+       "aka": [
+        "English cut (thick, one bone)",
+        "Flanken (thin, across the bones)",
+        "Jacob's ladder (UK)"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Outside skirt steak",
+       "aka": [
+        "Skirt",
+        "Fajita steak"
+       ],
+       "method": "Grill",
+       "note": "Very hot and fast, slice across the grain."
+      },
+      {
+       "name": "Inside skirt",
+       "aka": [],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Hanger steak",
+       "aka": [
+        "Butcher's steak",
+        "Hanging tender",
+        "Onglet (UK/FR)"
+       ],
+       "method": "Grill",
+       "note": "One per animal, hangs from the diaphragm. Remove the centre sinew."
+      },
+      {
+       "name": "Plate ribs",
+       "aka": [
+        "Dino ribs"
+       ],
+       "method": "Smoke",
+       "note": ""
+      }
+     ],
+     "tip": "The skirt is part of the diaphragm — peel the tough membrane before cooking.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.78
+         ],
+         [
+          0.33,
+          0.58
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.5,
+          0.78
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "sliceT": 0.042,
+       "how": "Saw across 3 bones for English cut, or thin across the bones for flanken.",
+       "cut": "Short ribs"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.78
+         ],
+         [
+          0.33,
+          0.58
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.5,
+          0.78
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Rib bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.78
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.58,
+          0.51
+         ],
+         [
+          0.58,
+          0.78
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "how": "Big 3-bone plates — smoke low and slow.",
+       "cut": "Plate ribs"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.78
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.5,
+          0.52
+         ],
+         [
+          0.58,
+          0.51
+         ],
+         [
+          0.58,
+          0.78
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "how": "Hangs from the diaphragm by the kidney; split it off the centre sinew.",
+       "cut": "Hanger steak"
+      },
+      {
+       "kind": "trim",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.78
+         ],
+         [
+          0.58,
+          0.78
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.33,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.5,
+        1
+       ],
+       "label": "Plate trim (ground beef)"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.33,
+          0.78
+         ],
+         [
+          0.47,
+          0.78
+         ],
+         [
+          0.47,
+          1.0
+         ],
+         [
+          0.33,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.5
+       ],
+       "how": "Peel the membrane; cut with the grain into hand-length pieces.",
+       "cut": "Inside skirt"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.47,
+          0.78
+         ],
+         [
+          0.58,
+          0.78
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.47,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.5
+       ],
+       "how": "The diaphragm muscle — peel both membranes; grill hot.",
+       "cut": "Outside skirt steak"
+      }
+     ]
+    },
+    {
+     "id": "flank",
+     "names": {
+      "CA": "Flank",
+      "US": "Flank"
+     },
+     "group": "flank",
+     "location": "Lower belly behind the plate, in front of the hind leg.",
+     "separation": "Cut from the loin and sirloin along a line from the 13th rib toward the hip, and from the hip/round along the crease of the leg.",
+     "bones": "Boneless — abdominal muscles only.",
+     "uses": "Flat, lean steak with strong grain. Marinate, grill hot and slice thin across the grain.",
+     "tenderness": 2,
+     "methods": [
+      "Grill",
+      "Marinate",
+      "Stir-fry",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Flank steak",
+       "aka": [
+        "London broil (US)",
+        "Bavette (UK/FR)",
+        "Flank marinating steak (CA)"
+       ],
+       "method": "Grill",
+       "note": "One per side."
+      },
+      {
+       "name": "Stir-fry strips",
+       "aka": [],
+       "method": "Stir-fry",
+       "note": ""
+      },
+      {
+       "name": "Lean ground beef",
+       "aka": [],
+       "method": "Grind",
+       "note": "Flank trim."
+      }
+     ],
+     "tip": "Score both sides lightly in a cross-hatch before marinating — it helps the marinade and shortens the fibres.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.58,
+          0.51
+         ],
+         [
+          0.66,
+          0.5
+         ],
+         [
+          0.79,
+          0.5
+         ],
+         [
+          0.784,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Cut thin strips across the grain.",
+       "cut": "Stir-fry strips"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.9
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.784,
+          0.6
+         ],
+         [
+          0.766,
+          0.9
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "how": "Peel off as one flat steak; trim the fat and membrane.",
+       "cut": "Flank steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.9
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.784,
+          0.6
+         ],
+         [
+          0.766,
+          0.9
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "cut": "Lean ground beef"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.9
+         ],
+         [
+          0.766,
+          0.9
+         ],
+         [
+          0.76,
+          1
+         ],
+         [
+          0.58,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Lean ground beef"
+      }
+     ]
+    },
+    {
+     "id": "foreshank",
+     "names": {
+      "CA": "Shank (Fore)",
+      "US": "Fore Shank"
+     },
+     "group": "shank",
+     "location": "Front leg (forearm) below the chuck and brisket.",
+     "separation": "Removed from the chuck and brisket with the cut just above the elbow joint.",
+     "bones": "The forearm bones (radius and ulna) and the lower end of the arm bone.",
+     "uses": "Very lean, tough and full of collagen. Cross-cut for osso buco, soup, stew and ground beef.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Stew",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Shank cross-cut",
+       "aka": [
+        "Osso buco"
+       ],
+       "method": "Braise",
+       "note": "Cut on a band saw, about 4 cm (1½ in) thick."
+      },
+      {
+       "name": "Shank centre cut",
+       "aka": [
+        "Shin (UK)"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Stewing beef",
+       "aka": [],
+       "method": "Stew",
+       "note": ""
+      },
+      {
+       "name": "Marrow bones",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "Shank collagen turns to gelatin after a few hours of low, moist heat — perfect for rich stocks.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "sliceT": 0.12,
+       "how": "Saw across the bone into 4 cm (1½ in) osso buco slices.",
+       "cut": "Shank cross-cut"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "cut": "Marrow bones"
+      }
+     ]
+    },
+    {
+     "id": "hindshank",
+     "names": {
+      "CA": "Hind Shank (part of Hip)",
+      "US": "Hind Shank (part of Round)"
+     },
+     "group": "shank",
+     "location": "Hind leg below the round, between the stifle (knee) and the hock.",
+     "separation": "Cut off the hip/round at the stifle joint. The lower leg below the hock is removed at slaughter.",
+     "bones": "Shin bone (tibia).",
+     "uses": "Like the fore shank but slightly meatier. Braise, stew, soup.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Stew",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Hind shank cross-cut",
+       "aka": [
+        "Osso buco"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Shin meat",
+       "aka": [
+        "Leg of beef (UK)"
+       ],
+       "method": "Stew",
+       "note": "Great for consommé."
+      }
+     ],
+     "tip": "Tie a cross-cut shank around its edge with butcher's twine so it holds together while braising.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.45,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.45,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "sliceT": 0.12,
+       "how": "Saw across the bone into 4 cm (1½ in) slices.",
+       "cut": "Hind shank cross-cut"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.45,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.45,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shin bone (marrow)"
+      }
+     ]
+    },
+    {
+     "id": "tenderloin",
+     "names": {
+      "CA": "Tenderloin",
+      "US": "Tenderloin"
+     },
+     "group": "tenderloin",
+     "location": "Inside the body cavity, under the backbone, running through the loin and the sirloin. Turn on X-ray to see it.",
+     "separation": "Lifted out along natural seams from the backbone and the hip bone. The side strip ('chain') and silver skin are trimmed off.",
+     "bones": "Lies against the lumbar vertebrae and the hip bone — no bone in the muscle itself.",
+     "uses": "The most tender muscle on the animal because it does almost no work. Lean and mild.",
+     "tenderness": 5,
+     "methods": [
+      "Roast",
+      "Grill",
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Whole tenderloin",
+       "aka": [
+        "PSMO (peeled, side muscle on)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Filet mignon",
+       "aka": [
+        "Tenderloin steak",
+        "Fillet steak (UK)",
+        "Tournedos"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      },
+      {
+       "name": "Chateaubriand",
+       "aka": [
+        "Centre-cut tenderloin roast"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Tenderloin tips",
+       "aka": [],
+       "method": "Stir-fry",
+       "note": "From the thin tail end."
+      },
+      {
+       "name": "Tenderloin butt",
+       "aka": [
+        "Head of tenderloin"
+       ],
+       "method": "Roast",
+       "note": "The thick rear end of the tenderloin."
+      }
+     ],
+     "tip": "Tuck the thin tail under and tie the roast so it cooks evenly.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.25,
+          0.0
+         ],
+         [
+          0.25,
+          1.0
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The thin tail — tips for stir-fry or tuck under and tie.",
+       "cut": "Tenderloin tips"
+      },
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0.25,
+          0.0
+         ],
+         [
+          0.62,
+          0.0
+         ],
+         [
+          0.62,
+          1.0
+         ],
+         [
+          0.25,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "sliceT": 0.075,
+       "how": "Cut 4–5 cm (1½–2 in) steaks from the centre.",
+       "cut": "Filet mignon"
+      },
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0.62,
+          0.0
+         ],
+         [
+          0.85,
+          0.0
+         ],
+         [
+          0.85,
+          1.0
+         ],
+         [
+          0.62,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The thick centre-to-head section — roast whole.",
+       "cut": "Chateaubriand"
+      },
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0.85,
+          0.0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.85,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "The head end — roast or cut into steaks after removing the side chain.",
+       "cut": "Tenderloin butt"
+      }
+     ]
+    },
+    {
+     "id": "head",
+     "names": {
+      "CA": "Head (Cheek & Tongue)",
+      "US": "Head (Cheek & Tongue)"
+     },
+     "group": "head",
+     "location": "Head.",
+     "separation": "Removed at the first neck joint (atlas) at slaughter.",
+     "bones": "Skull and jaw.",
+     "uses": "Cheeks and tongue are excellent braising meats. Tongue is simmered, then peeled. In Canada the skull, brain and some other tissues of cattle 30 months or older are specified risk material and must be removed.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Beef cheeks",
+       "aka": [
+        "Ox cheek (UK)"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Beef tongue",
+       "aka": [
+        "Ox tongue (UK)"
+       ],
+       "method": "Slow cook",
+       "note": ""
+      }
+     ],
+     "tip": ""
+    },
+    {
+     "id": "oxtail",
+     "names": {
+      "CA": "Oxtail",
+      "US": "Oxtail"
+     },
+     "group": "tail",
+     "location": "Tail.",
+     "separation": "Removed at slaughter at the first tail joint; cut into segments between the vertebrae.",
+     "bones": "Tail vertebrae.",
+     "uses": "Gelatin-rich — braises, soups and stews.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Stew"
+     ],
+     "retail": [
+      {
+       "name": "Oxtail segments",
+       "aka": [],
+       "method": "Braise",
+       "note": "Cut through the soft cartilage between bones — feel for the gap with your knife tip."
+      }
+     ],
+     "tip": ""
     }
-  ]
+   ],
+   "breakdown": [
+    {
+     "title": "Split into sides",
+     "detail": "The carcass is split down the middle of the backbone into two sides. The model shows both sides — every cut exists on the left and right.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Quarter the side",
+     "detail": "Cut between the 12th and 13th ribs to separate the front quarter (chuck, rib, brisket, plate, shank) from the hind quarter.",
+     "remove": [],
+     "highlight": [
+      "chuck",
+      "rib",
+      "brisket",
+      "plate",
+      "foreshank"
+     ]
+    },
+    {
+     "title": "Remove the flank",
+     "detail": "On the hind quarter, take the flank off along the crease of the leg and up toward the 13th rib.",
+     "remove": [
+      "flank"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Take off the hip (round)",
+     "detail": "Cut through the hip joint just in front of the aitch bone to remove the hip/round, then cut the hind shank off at the stifle.",
+     "remove": [
+      "hip",
+      "hindshank",
+      "oxtail"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Separate the sirloin",
+     "detail": "Cut in front of the hip bone. Pull the tenderloin first if you want it whole instead of T-bones and porterhouses.",
+     "remove": [
+      "sirloin",
+      "tenderloin"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Plate, brisket & shank",
+     "detail": "On the front quarter: a straight cut across the ribs removes the plate; the brisket and fore shank come off with a cut just above the elbow.",
+     "remove": [
+      "plate",
+      "brisket",
+      "foreshank"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Chuck from rib",
+     "detail": "Cut between the 5th and 6th ribs to free the chuck. Left behind: the rib and the loin — the two premium primals.",
+     "remove": [
+      "chuck",
+      "head"
+     ],
+     "highlight": [
+      "rib",
+      "loin"
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "part": "chuck",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.33,
+        0
+       ],
+       [
+        0.33,
+        0.6
+       ],
+       [
+        0.22,
+        0.66
+       ],
+       [
+        0,
+        0.62
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "brisket",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0.62
+       ],
+       [
+        0.22,
+        0.66
+       ],
+       [
+        0.22,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        0.22,
+        0.66
+       ],
+       [
+        0.33,
+        0.6
+       ],
+       [
+        0.33,
+        1
+       ],
+       [
+        0.22,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "rib",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.33,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        0.52
+       ],
+       [
+        0.33,
+        0.58
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "plate",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.33,
+        0.58
+       ],
+       [
+        0.5,
+        0.52
+       ],
+       [
+        0.58,
+        0.51
+       ],
+       [
+        0.58,
+        1
+       ],
+       [
+        0.33,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "loin",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.5,
+        0
+       ],
+       [
+        0.66,
+        0
+       ],
+       [
+        0.66,
+        0.5
+       ],
+       [
+        0.58,
+        0.51
+       ],
+       [
+        0.5,
+        0.52
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "sirloin",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.66,
+        0
+       ],
+       [
+        0.82,
+        0
+       ],
+       [
+        0.79,
+        0.5
+       ],
+       [
+        0.66,
+        0.5
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "flank",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.58,
+        0.51
+       ],
+       [
+        0.66,
+        0.5
+       ],
+       [
+        0.79,
+        0.5
+       ],
+       [
+        0.76,
+        1
+       ],
+       [
+        0.58,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "hip",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.82,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.76,
+        1
+       ],
+       [
+        0.79,
+        0.5
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "chuck",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        0
+       ],
+       [
+        0.3,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "foreshank",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0.3,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.3,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "hip",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.45,
+        0
+       ],
+       [
+        0.45,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "hindshank",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0.45,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.45,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "tenderloin",
+     "loft": "tenderloin",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "standards": [
+    "UK"
+   ],
+   "note": "UK butchery cuts the hind quarter differently: the sirloin is the North American strip loin area, the rump sits over the hip, and the leg is split into topside, silverside and thick flank.",
+   "slots": {
+    "head": "head",
+    "tail": "oxtail"
+   },
+   "parts": [
+    {
+     "id": "neck_clod",
+     "names": {
+      "UK": "Neck & Clod"
+     },
+     "group": "neck",
+     "location": "Neck and lower neck in front of the shoulder.",
+     "separation": "Cut off across the neck in front of the first rib.",
+     "bones": "Neck vertebrae.",
+     "uses": "Lean but sinewy — stewing steak and mince.",
+     "tenderness": 1,
+     "methods": [
+      "Stew",
+      "Braise",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Diced stewing steak",
+       "aka": [
+        "Stewing beef (CA/US)"
+       ],
+       "method": "Stew",
+       "note": ""
+      },
+      {
+       "name": "Beef mince",
+       "aka": [
+        "Ground beef (CA/US)"
+       ],
+       "method": "Grind",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.14,
+          0
+         ],
+         [
+          0.14,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Bone out and dice.",
+       "cut": "Diced stewing steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Diced stewing steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Arm bone"
+      }
+     ]
+    },
+    {
+     "id": "chuck_blade",
+     "names": {
+      "UK": "Chuck & Blade"
+     },
+     "group": "shoulder",
+     "location": "Upper shoulder over the shoulder blade.",
+     "separation": "Separated from the fore rib a few ribs back; the blade muscles lift off the shoulder blade along seams.",
+     "bones": "Shoulder blade, the first ribs and their vertebrae.",
+     "uses": "Braising steak and pot roasts. The feather blade (flat iron) is the tender exception.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Slow cook",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Chuck steak",
+       "aka": [
+        "Braising steak",
+        "Blade steak (CA/US)"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Feather blade",
+       "aka": [
+        "Flat iron",
+        "Top blade (US)"
+       ],
+       "method": "Grill",
+       "note": "Remove the centre sinew to get two flat iron steaks."
+      },
+      {
+       "name": "Blade pot roast",
+       "aka": [
+        "Chuck roast (CA/US)"
+       ],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.08
+         ],
+         [
+          0.14,
+          0
+         ],
+         [
+          0.36,
+          0
+         ],
+         [
+          0.36,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Chine bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.25
+         ],
+         [
+          0.14,
+          0.08
+         ],
+         [
+          0.36,
+          0.08
+         ],
+         [
+          0.36,
+          0.25
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "sliceT": 0.04,
+       "how": "Cut braising steaks across the grain.",
+       "cut": "Chuck steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.25
+         ],
+         [
+          0.14,
+          0.08
+         ],
+         [
+          0.36,
+          0.08
+         ],
+         [
+          0.36,
+          0.25
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "cut": "Blade pot roast"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.25
+         ],
+         [
+          0.36,
+          0.25
+         ],
+         [
+          0.36,
+          0.5
+         ],
+         [
+          0.14,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0.55,
+        1
+       ],
+       "sliceT": 0.035,
+       "how": "Lift off the blade bone and split along the sinew for flat irons.",
+       "cut": "Feather blade"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.25
+         ],
+         [
+          0.36,
+          0.25
+         ],
+         [
+          0.36,
+          0.5
+         ],
+         [
+          0.14,
+          0.5
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.55
+       ],
+       "cut": "Blade pot roast"
+      }
+     ]
+    },
+    {
+     "id": "thick_rib",
+     "names": {
+      "UK": "Thick Rib"
+     },
+     "group": "shoulder",
+     "location": "Lower shoulder above the brisket.",
+     "separation": "Taken from below the chuck & blade and above the brisket.",
+     "bones": "Lower ribs of the forequarter (often sold boned).",
+     "uses": "Braising joints and steaks.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Thick rib joint",
+       "aka": [
+        "Top rib",
+        "Cross rib roast (CA)"
+       ],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.5
+         ],
+         [
+          0.36,
+          0.5
+         ],
+         [
+          0.36,
+          0.72
+         ],
+         [
+          0.14,
+          0.72
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "how": "Bone and roll as a braising joint.",
+       "cut": "Thick rib joint"
+      }
+     ]
+    },
+    {
+     "id": "brisket",
+     "names": {
+      "UK": "Brisket"
+     },
+     "group": "brisket",
+     "location": "Lower chest between the front legs.",
+     "separation": "Removed from the thick rib above and the shin below.",
+     "bones": "Breastbone and rib cartilage.",
+     "uses": "Slow-cooked pot roasts, salt beef, smoking.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Smoke",
+      "Cure"
+     ],
+     "retail": [
+      {
+       "name": "Rolled brisket",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Salt beef",
+       "aka": [
+        "Corned beef (CA/US)"
+       ],
+       "method": "Cure",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.72
+         ],
+         [
+          0.36,
+          0.72
+         ],
+         [
+          0.36,
+          1
+         ],
+         [
+          0.14,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "how": "Bone out, roll and tie.",
+       "cut": "Rolled brisket"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.14,
+          0.72
+         ],
+         [
+          0.36,
+          0.72
+         ],
+         [
+          0.36,
+          1
+         ],
+         [
+          0.14,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Breastbone"
+      }
+     ]
+    },
+    {
+     "id": "fore_rib",
+     "names": {
+      "UK": "Fore Rib"
+     },
+     "group": "rib",
+     "location": "Upper back behind the chuck & blade.",
+     "separation": "Cut from the chuck & blade in front and the sirloin behind; the thin rib comes off underneath.",
+     "bones": "Rib bones and their backbone.",
+     "uses": "The classic Sunday roast and rib-eye steaks.",
+     "tenderness": 4,
+     "methods": [
+      "Roast",
+      "Grill",
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Fore rib joint",
+       "aka": [
+        "Prime rib / Standing rib roast (CA/US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Rib-eye steak",
+       "aka": [],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Côte de boeuf",
+       "aka": [
+        "Bone-in rib steak",
+        "Cowboy steak (US)"
+       ],
+       "method": "Grill",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.36,
+          0.08
+         ],
+         [
+          0.36,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Chine bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.36,
+          0.32
+         ],
+         [
+          0.36,
+          0.08
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "sliceT": 0.024,
+       "how": "Cut steaks, or leave bone-in as a fore rib joint / côte de boeuf.",
+       "cut": "Rib-eye steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.36,
+          0.32
+         ],
+         [
+          0.36,
+          0.08
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "label": "Rib bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.36,
+          0.32
+         ],
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.55
+         ],
+         [
+          0.36,
+          0.55
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Fore rib joint"
+      }
+     ]
+    },
+    {
+     "id": "flat_rib",
+     "names": {
+      "UK": "Thin Rib & Flat Rib"
+     },
+     "group": "belly",
+     "location": "Lower ribs below the fore rib — the North American plate.",
+     "separation": "Cut off the fore rib straight across the ribs.",
+     "bones": "Lower rib ends.",
+     "uses": "Short ribs and mince.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Smoke",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Short ribs",
+       "aka": [
+        "Jacob's ladder",
+        "Plate short ribs (CA/US)"
+       ],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.36,
+          0.55
+         ],
+         [
+          0.58,
+          0.55
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.36,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "sliceT": 0.045,
+       "how": "Saw into Jacob's ladder strips.",
+       "cut": "Short ribs"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.36,
+          0.55
+         ],
+         [
+          0.58,
+          0.55
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.36,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Rib ends"
+      }
+     ]
+    },
+    {
+     "id": "sirloin",
+     "names": {
+      "UK": "Sirloin"
+     },
+     "group": "loin",
+     "location": "Back behind the ribs to the rump — the North American short loin plus the front of the sirloin.",
+     "separation": "Cut from the fore rib at the last ribs and from the rump in front of the hip.",
+     "bones": "Lumbar vertebrae (and the last rib).",
+     "uses": "Prime steaks and roasting joints.",
+     "tenderness": 5,
+     "methods": [
+      "Grill",
+      "Pan-sear",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Sirloin steak",
+       "aka": [
+        "Strip loin (CA)",
+        "New York strip (US)"
+       ],
+       "method": "Grill",
+       "note": "UK 'sirloin steak' = North American strip loin."
+      },
+      {
+       "name": "T-bone & Porterhouse",
+       "aka": [],
+       "method": "Grill",
+       "note": "Cut bone-in with the fillet attached."
+      },
+      {
+       "name": "Sirloin joint",
+       "aka": [
+        "Strip loin roast (CA/US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.72,
+          0
+         ],
+         [
+          0.72,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.72,
+          0.08
+         ],
+         [
+          0.72,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "sliceT": 0.03,
+       "how": "Cut 2.5–3 cm steaks; bone-in with the fillet they are T-bones.",
+       "cut": "Sirloin steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.5,
+          0.08
+         ],
+         [
+          0.72,
+          0.08
+         ],
+         [
+          0.72,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.5,
+          0.32
+         ],
+         [
+          0.72,
+          0.32
+         ],
+         [
+          0.72,
+          0.55
+         ],
+         [
+          0.5,
+          0.55
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Sirloin joint"
+      }
+     ]
+    },
+    {
+     "id": "thin_flank",
+     "names": {
+      "UK": "Thin Flank"
+     },
+     "group": "flank",
+     "location": "Belly in front of the hind leg.",
+     "separation": "Cut off the sirloin and rump along the belly line.",
+     "bones": "Boneless.",
+     "uses": "Bavette and skirt steaks, mince.",
+     "tenderness": 2,
+     "methods": [
+      "Grill",
+      "Marinate",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Bavette",
+       "aka": [
+        "Flank steak (CA/US)"
+       ],
+       "method": "Grill",
+       "note": "Slice across the grain."
+      },
+      {
+       "name": "Skirt",
+       "aka": [],
+       "method": "Grill",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.85
+         ],
+         [
+          0.58,
+          0.55
+         ],
+         [
+          0.8,
+          0.55
+         ],
+         [
+          0.8,
+          0.85
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "how": "Peel off as one flat steak.",
+       "cut": "Bavette"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.85
+         ],
+         [
+          0.58,
+          0.55
+         ],
+         [
+          0.8,
+          0.55
+         ],
+         [
+          0.8,
+          0.85
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "cut": "Skirt"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.85
+         ],
+         [
+          0.8,
+          0.85
+         ],
+         [
+          0.8,
+          1
+         ],
+         [
+          0.58,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Skirt"
+      }
+     ]
+    },
+    {
+     "id": "rump",
+     "names": {
+      "UK": "Rump"
+     },
+     "group": "sirloin",
+     "location": "Over the hip between the sirloin and the leg.",
+     "separation": "Cut from the sirloin in front of the hip and from the topside/silverside behind.",
+     "bones": "Hip (pelvic) bone — usually boned.",
+     "uses": "Full-flavoured steaks and roasts.",
+     "tenderness": 3,
+     "methods": [
+      "Grill",
+      "Roast",
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Rump steak",
+       "aka": [
+        "Top sirloin (CA/US)"
+       ],
+       "method": "Grill",
+       "note": ""
+      },
+      {
+       "name": "Picanha",
+       "aka": [
+        "Rump cap",
+        "Top sirloin cap (CA/US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Tri-tip",
+       "aka": [
+        "Bottom sirloin (US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.72,
+          0.08
+         ],
+         [
+          0.72,
+          0
+         ],
+         [
+          0.84,
+          0
+         ],
+         [
+          0.84,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Hip bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.72,
+          0.35
+         ],
+         [
+          0.72,
+          0.08
+         ],
+         [
+          0.84,
+          0.08
+         ],
+         [
+          0.84,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.85,
+        1
+       ],
+       "how": "Remove the cap with its fat.",
+       "cut": "Picanha"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.72,
+          0.35
+         ],
+         [
+          0.72,
+          0.08
+         ],
+         [
+          0.84,
+          0.08
+         ],
+         [
+          0.84,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        0.85
+       ],
+       "sliceT": 0.035,
+       "cut": "Rump steak"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.72,
+          0.35
+         ],
+         [
+          0.72,
+          0.08
+         ],
+         [
+          0.84,
+          0.08
+         ],
+         [
+          0.84,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Hip bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.72,
+          0.35
+         ],
+         [
+          0.84,
+          0.35
+         ],
+         [
+          0.84,
+          0.55
+         ],
+         [
+          0.72,
+          0.55
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Tri-tip"
+      }
+     ]
+    },
+    {
+     "id": "topside_silverside",
+     "names": {
+      "UK": "Topside & Silverside"
+     },
+     "group": "leg",
+     "location": "Upper hind leg — topside on the inside, silverside on the outside.",
+     "separation": "Separated from the rump at the hip joint; topside and silverside split along their natural seam.",
+     "bones": "Leg bone (femur) and aitch bone.",
+     "uses": "Lean roasting joints; silverside is traditionally salted and boiled.",
+     "tenderness": 2,
+     "methods": [
+      "Roast",
+      "Braise",
+      "Cure"
+     ],
+     "retail": [
+      {
+       "name": "Topside joint",
+       "aka": [
+        "Inside round (CA)",
+        "Top round (US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      },
+      {
+       "name": "Silverside",
+       "aka": [
+        "Outside round (CA)",
+        "Bottom round (US)"
+       ],
+       "method": "Braise",
+       "note": ""
+      },
+      {
+       "name": "Minute steaks",
+       "aka": [],
+       "method": "Pan-sear",
+       "note": "Thin, quick-fried."
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.84,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          0.55
+         ],
+         [
+          0.84,
+          0.55
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Silverside"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.84,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          0.55
+         ],
+         [
+          0.84,
+          0.55
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Aitch bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.45,
+          0.875
+         ],
+         [
+          0.45,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0
+         ],
+         [
+          0.45,
+          0.125
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Thick flank joint"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0.45,
+          0.125
+         ],
+         [
+          0.45,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Silverside"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.45,
+          0.4
+         ],
+         [
+          0.45,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Minute steaks"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.45,
+          0.6
+         ],
+         [
+          0.45,
+          0.875
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Topside joint"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.45,
+          0
+         ],
+         [
+          0.45,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Femur"
+      }
+     ]
+    },
+    {
+     "id": "thick_flank",
+     "names": {
+      "UK": "Thick Flank (Knuckle)"
+     },
+     "group": "leg",
+     "location": "Front of the hind leg above the knee.",
+     "separation": "Seamed out of the leg from in front of the femur.",
+     "bones": "Sits on the knee cap and femur.",
+     "uses": "Roasting joints and frying steaks.",
+     "tenderness": 2,
+     "methods": [
+      "Roast",
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Thick flank joint",
+       "aka": [
+        "Sirloin tip (CA)",
+        "Knuckle (US)"
+       ],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.8,
+          0.55
+         ],
+         [
+          1,
+          0.55
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.8,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Thick flank joint"
+      }
+     ]
+    },
+    {
+     "id": "shin",
+     "names": {
+      "UK": "Shin"
+     },
+     "group": "shank",
+     "location": "Front lower leg.",
+     "separation": "Cut off above the elbow.",
+     "bones": "Forearm bones.",
+     "uses": "Slow-cooked stews and stock.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Stew"
+     ],
+     "retail": [
+      {
+       "name": "Shin of beef",
+       "aka": [
+        "Fore shank (CA/US)",
+        "Osso buco"
+       ],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "sliceT": 0.12,
+       "cut": "Shin of beef"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shin bone"
+      }
+     ]
+    },
+    {
+     "id": "leg",
+     "names": {
+      "UK": "Leg"
+     },
+     "group": "shank",
+     "location": "Hind lower leg.",
+     "separation": "Cut off at the stifle (knee).",
+     "bones": "Shin bone (tibia).",
+     "uses": "Stewing and stock.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Stew"
+     ],
+     "retail": [
+      {
+       "name": "Leg of beef",
+       "aka": [
+        "Hind shank (CA/US)"
+       ],
+       "method": "Stew",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.45,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.45,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "sliceT": 0.12,
+       "cut": "Leg of beef"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.45,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.45,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shin bone"
+      }
+     ]
+    },
+    {
+     "id": "fillet",
+     "names": {
+      "UK": "Fillet"
+     },
+     "group": "tenderloin",
+     "location": "Inside the body cavity under the sirloin and rump. Turn on X-ray to see it.",
+     "separation": "Lifted out along its seams from the backbone and hip bone.",
+     "bones": "No bone in the muscle.",
+     "uses": "The most tender cut — steaks and Beef Wellington.",
+     "tenderness": 5,
+     "methods": [
+      "Pan-sear",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Fillet steak",
+       "aka": [
+        "Filet mignon",
+        "Tenderloin steak (CA/US)"
+       ],
+       "method": "Pan-sear",
+       "note": ""
+      },
+      {
+       "name": "Chateaubriand",
+       "aka": [],
+       "method": "Roast",
+       "note": ""
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "trim",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.25,
+          0.0
+         ],
+         [
+          0.25,
+          1.0
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Fillet tail"
+      },
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0.25,
+          0.0
+         ],
+         [
+          0.65,
+          0.0
+         ],
+         [
+          0.65,
+          1.0
+         ],
+         [
+          0.25,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "sliceT": 0.075,
+       "cut": "Fillet steak"
+      },
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0.65,
+          0.0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.65,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Chateaubriand"
+      }
+     ]
+    },
+    {
+     "id": "head",
+     "names": {
+      "UK": "Ox Cheek & Tongue"
+     },
+     "group": "head",
+     "location": "Head.",
+     "separation": "Removed at slaughter.",
+     "bones": "Skull and jaw.",
+     "uses": "Braised ox cheek and pressed tongue.",
+     "tenderness": 1,
+     "methods": [
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Ox cheek",
+       "aka": [
+        "Beef cheeks (CA/US)"
+       ],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": ""
+    },
+    {
+     "id": "oxtail",
+     "names": {
+      "UK": "Oxtail"
+     },
+     "group": "tail",
+     "location": "Tail.",
+     "separation": "Cut between the tail vertebrae.",
+     "bones": "Tail vertebrae.",
+     "uses": "Soup and braises.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Stew"
+     ],
+     "retail": [
+      {
+       "name": "Oxtail",
+       "aka": [],
+       "method": "Braise",
+       "note": ""
+      }
+     ],
+     "tip": ""
+    }
+   ],
+   "breakdown": [
+    {
+     "title": "Split into sides",
+     "detail": "The carcass is split down the backbone into two sides.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Forequarter & hindquarter",
+     "detail": "Each side is cut between the ribs into a forequarter and a hindquarter. The exact rib varies by cutting style.",
+     "remove": [],
+     "highlight": [
+      "neck_clod",
+      "chuck_blade",
+      "thick_rib",
+      "brisket",
+      "fore_rib",
+      "flat_rib",
+      "shin"
+     ]
+    },
+    {
+     "title": "Thin flank off",
+     "detail": "Remove the thin flank from the hindquarter along the belly line.",
+     "remove": [
+      "thin_flank"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "The leg",
+     "detail": "Take off the leg at the hip joint, then seam it into topside, silverside and thick flank. The leg (shin) comes off at the stifle.",
+     "remove": [
+      "topside_silverside",
+      "thick_flank",
+      "leg",
+      "oxtail"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Rump & fillet",
+     "detail": "Cut the rump from the sirloin in front of the hip and lift out the fillet.",
+     "remove": [
+      "rump",
+      "fillet"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Forequarter lower cuts",
+     "detail": "Remove the brisket, thin & flat rib and the shin.",
+     "remove": [
+      "brisket",
+      "flat_rib",
+      "shin"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Shoulder cuts",
+     "detail": "Take off the neck & clod, thick rib and chuck & blade. Left: fore rib and sirloin.",
+     "remove": [
+      "neck_clod",
+      "thick_rib",
+      "chuck_blade",
+      "head"
+     ],
+     "highlight": [
+      "fore_rib",
+      "sirloin"
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "part": "neck_clod",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.14,
+        0
+       ],
+       [
+        0.14,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "chuck_blade",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.14,
+        0
+       ],
+       [
+        0.36,
+        0
+       ],
+       [
+        0.36,
+        0.5
+       ],
+       [
+        0.14,
+        0.5
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "thick_rib",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.14,
+        0.5
+       ],
+       [
+        0.36,
+        0.5
+       ],
+       [
+        0.36,
+        0.72
+       ],
+       [
+        0.14,
+        0.72
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "brisket",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.14,
+        0.72
+       ],
+       [
+        0.36,
+        0.72
+       ],
+       [
+        0.36,
+        1
+       ],
+       [
+        0.14,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "fore_rib",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.36,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        0.55
+       ],
+       [
+        0.36,
+        0.55
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "flat_rib",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.36,
+        0.55
+       ],
+       [
+        0.58,
+        0.55
+       ],
+       [
+        0.58,
+        1
+       ],
+       [
+        0.36,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "sirloin",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.5,
+        0
+       ],
+       [
+        0.72,
+        0
+       ],
+       [
+        0.72,
+        0.55
+       ],
+       [
+        0.5,
+        0.55
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "thin_flank",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.58,
+        0.55
+       ],
+       [
+        0.8,
+        0.55
+       ],
+       [
+        0.8,
+        1
+       ],
+       [
+        0.58,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "rump",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.72,
+        0
+       ],
+       [
+        0.84,
+        0
+       ],
+       [
+        0.84,
+        0.55
+       ],
+       [
+        0.72,
+        0.55
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "thick_flank",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.8,
+        0.55
+       ],
+       [
+        1,
+        0.55
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.8,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "topside_silverside",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.84,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.55
+       ],
+       [
+        0.84,
+        0.55
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "neck_clod",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        0
+       ],
+       [
+        0.3,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shin",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0.3,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.3,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "topside_silverside",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.45,
+        0
+       ],
+       [
+        0.45,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "leg",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0.45,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.45,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "fillet",
+     "loft": "tenderloin",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "lofts": {
+  "foreleg": {
+   "knots": [
+    [
+     0.58,
+     0.98,
+     0.2,
+     0.15,
+     0.2
+    ],
+    [
+     0.57,
+     0.75,
+     0.21,
+     0.13,
+     0.17
+    ],
+    [
+     0.56,
+     0.58,
+     0.2,
+     0.09,
+     0.11
+    ],
+    [
+     0.56,
+     0.42,
+     0.19,
+     0.072,
+     0.082
+    ]
+   ]
+  },
+  "hindleg": {
+   "knots": [
+    [
+     -0.68,
+     1.0,
+     0.16,
+     0.21,
+     0.3
+    ],
+    [
+     -0.66,
+     0.78,
+     0.21,
+     0.18,
+     0.25
+    ],
+    [
+     -0.73,
+     0.6,
+     0.2,
+     0.12,
+     0.15
+    ],
+    [
+     -0.8,
+     0.46,
+     0.18,
+     0.072,
+     0.088
+    ]
+   ]
+  },
+  "tenderloin": {
+   "internal": true,
+   "knots": [
+    [
+     -0.06,
+     1.26,
+     0.07,
+     0.035,
+     0.03
+    ],
+    [
+     -0.3,
+     1.25,
+     0.08,
+     0.06,
+     0.05
+    ],
+    [
+     -0.5,
+     1.24,
+     0.085,
+     0.075,
+     0.065
+    ],
+    [
+     -0.63,
+     1.22,
+     0.08,
+     0.07,
+     0.06
+    ]
+   ]
+  }
+ }
 }
