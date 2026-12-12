@@ -56,18 +56,25 @@ enum CutModelBuilder {
         var fallback = UIColor(red: 0.65, green: 0.15, blue: 0.16, alpha: 1)
         var spec: CGFloat = 0.35
         var shine: CGFloat = 0.5
+        var nrm: UIImage?
+        var bump: CGFloat = 0.6
         switch mat {
         case "fat":
             img = TextureLibrary.fat(animalId == "chicken" ? "pork" : animalId)
+            nrm = TextureLibrary.normal(TextureLibrary.fatName(animalId == "chicken" ? "pork" : animalId))
+            bump = 0.45
             scale = 9
             fallback = UIColor(red: 0.95, green: 0.9, blue: 0.78, alpha: 1)
             spec = 0.25
         case "bone":
-            img = TextureLibrary.bone
+            // sawn face shows spongy bone and marrow; the sides are the bone's outside
+            img = face ? TextureLibrary.boneCut(animalId) : TextureLibrary.boneOuter
+            nrm = TextureLibrary.normal(face ? (animalId == "chicken" ? "bone_cut_chicken" : "bone_cut") : "bone_outer")
+            bump = face ? 0.8 : 0.6
             scale = 8
             fallback = UIColor(red: 0.92, green: 0.88, blue: 0.78, alpha: 1)
-            spec = 0.12
-            shine = 0.2
+            spec = face ? 0.22 : 0.12
+            shine = face ? 0.4 : 0.2
         case "marrow":
             img = TextureLibrary.fat("lamb")
             scale = 10
@@ -94,6 +101,14 @@ enum CutModelBuilder {
             m.diffuse.wrapT = .repeat
             m.diffuse.mipFilter = .linear
             m.diffuse.contentsTransform = SCNMatrix4MakeScale(scale, scale, 1)
+            if let nrm {
+                m.normal.contents = nrm
+                m.normal.wrapS = .repeat
+                m.normal.wrapT = .repeat
+                m.normal.mipFilter = .linear
+                m.normal.contentsTransform = SCNMatrix4MakeScale(scale, scale, 1)
+                m.normal.intensity = bump
+            }
         } else {
             m.diffuse.contents = fallback
         }

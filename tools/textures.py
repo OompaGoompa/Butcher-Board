@@ -117,6 +117,89 @@ def cut_face(name, dark, light, fat_col, marbling, seed, bundles=900, fibres=Fal
     save(name, rgb)
 
 
+def height_to_normal(name, h, strength=2.0):
+    """Tangent-space normal map from a periodic height field (0..1)."""
+    gx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * strength * N / 64
+    gy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * strength * N / 64
+    n = np.stack([-gx, gy, np.ones_like(h)], axis=-1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    save(name, (n * 0.5 + 0.5) * 255, q=90)
+
+
+def bone_cut(name, seed, marrow=(150, 52, 50), marrow_light=(214, 150, 132), strut=(240, 230, 208)):
+    """Sawn bone face: a mesh of ivory trabecular struts around red, fatty marrow, with denser cortical patches."""
+    w1, w2 = noise(3, 10, seed + 8), noise(3, 10, seed + 9)
+    e1 = warp(cells(2600, seed), w1, w2, 18)
+    e2 = warp(cells(700, seed + 1), w1, w2, 18)
+    struts = 1 - smooth(0.04, 0.2, e1 + 0.08 * noise(30, 120, seed + 10))   # irregular walls between pores
+    walls2 = 1 - smooth(0.0, 0.08, e2)
+    dense = smooth(0.55, 0.75, noise(2, 6, seed + 2))   # cortical (solid) patches
+    redness = noise(2, 7, seed + 3)
+    hole = mix(col(marrow), col(marrow_light), np.clip(redness * 1.2 - 0.1 + noise(20, 80, seed + 4) * 0.3, 0, 1))
+    # depth shading inside each pore
+    hole *= (0.72 + 0.35 * smooth(0.0, 0.5, 1 - e1))[..., None]
+    ivory = col(strut) * (0.93 + 0.1 * noise(60, 200, seed + 5))[..., None]
+    solid = np.clip(struts + walls2 * 0.8 + dense, 0, 1)
+    rgb = mix(hole, ivory, solid)
+    # saw marks: faint parallel scoring across the face
+    yy = np.mgrid[0:N, 0:N][0] / N
+    saw = 0.5 + 0.5 * np.sin((yy * 64 + noise(2, 6, seed + 6) * 1.5) * 2 * np.pi)
+    rgb *= (0.95 + 0.06 * saw)[..., None]
+    # bone dust / smear over the marrow
+    rgb = mix(rgb, col((228, 206, 190)), smooth(0.7, 0.95, noise(5, 20, seed + 7)) * 0.35)
+    save(name, rgb)
+    height_to_normal(name + "_n", np.clip(solid * 0.8 + saw * 0.1, 0, 1), strength=2.2)
+
+
+def bone_outer(name, seed):
+    """Outside of a bone: ivory with lengthwise grain, pink periosteum, blood blush and scraps of meat."""
+    grain = noise(10, 60, seed, aniso=(0.08, 3.0))
+    base = noise(2, 8, seed + 1)
+    rgb = mix(col((206, 192, 164)), col((242, 234, 214)), np.clip(base * 0.7 + grain * 0.45 - 0.08, 0, 1))
+    blush = smooth(0.45, 0.85, noise(1.5, 5, seed + 2))
+    rgb = mix(rgb, col((214, 160, 144)), blush * 0.45)            # periosteum / blood blush
+    vessels = 1 - np.abs(2 * warp(noise(4, 12, seed + 3), noise(3, 9, seed + 4), noise(3, 9, seed + 5), 30) - 1)
+    rgb = mix(rgb, col((184, 96, 86)), smooth(0.975, 0.995, vessels) * 0.35)
+    meat = smooth(0.8, 0.9, noise(2, 8, seed + 6)) * 0.6          # scraps of attached meat
+    m_rgb = mix(col((118, 24, 28)), col((170, 50, 50)), noise(20, 80, seed + 7))
+    rgb = mix(rgb, m_rgb, meat * 0.9)
+    pores = smooth(0.9, 0.95, noise(90, 220, seed + 8))
+    rgb = mix(rgb, col((150, 126, 100)), pores * 0.5)
+    save(name, rgb)
+    height_to_normal(name + "_n", np.clip(grain * 0.5 + meat * 0.6 - pores * 0.3 + 0.3, 0, 1), strength=1.4)
+
+
+def muscle_outer(name, dark, light, fat_col, seed, fat_amt=0.4):
+    """Outside of a seamed-out muscle: lengthwise fibres under a thin glossy membrane, with specks of seam fat."""
+    base = noise(2, 8, seed)
+    fib = noise(20, 90, seed + 1, aniso=(0.25, 2.0))
+    rgb = mix(col(dark), col(light), np.clip(base * 0.8 + fib * 0.4 - 0.1, 0, 1))
+    # silvery connective film in streaks
+    film = smooth(0.5, 0.9, noise(2, 10, seed + 2, aniso=(0.3, 2.0)))
+    film_col = mix(rgb, col((236, 214, 214)), np.full((N, N), 0.5))
+    rgb = mix(rgb, film_col, film * 0.3)
+    if fat_amt > 0:
+        f = smooth(1 - fat_amt * 0.3, 1 - fat_amt * 0.3 + 0.06, noise(4, 16, seed + 3, aniso=(0.5, 1.4)))
+        rgb = mix(rgb, col(fat_col), f * 0.9)
+    rgb *= (0.94 + 0.1 * noise(90, 220, seed + 4))[..., None]
+    save(name, rgb)
+
+
+def fat_lobes(name, c1, c2, seed, blood=0.0, contrast=1.2):
+    """Fat: soft lobules with faint connective borders, a little colour drift and the odd blood streak."""
+    n = noise(4, 30, seed)
+    rgb = mix(col(c1), col(c2), np.clip((n - 0.5) * contrast + 0.5, 0, 1))
+    e = cells(520, seed + 1)
+    border = 1 - smooth(0.0, 0.04, e)
+    rgb = mix(rgb, col(c1) * np.array([0.97, 0.93, 0.88])[None, None, :], border * 0.3)
+    rgb *= (0.96 + 0.05 * smooth(0.0, 0.6, e))[..., None]
+    if blood > 0:
+        streak = 1 - np.abs(2 * warp(noise(4, 14, seed + 2), noise(3, 9, seed + 3), noise(3, 9, seed + 4), 40) - 1)
+        rgb = mix(rgb, col((196, 110, 100)), smooth(1 - blood * 0.03, 1 - blood * 0.03 + 0.01, streak) * 0.5)
+    save(name, rgb)
+    height_to_normal(name + "_n", np.clip(smooth(0.0, 0.5, e), 0, 1), strength=0.45)
+
+
 def belly(name, meat_dark, meat_light, fat_col, seed):
     yy = np.mgrid[0:N, 0:N][0] / N
     n = noise(2, 6, seed)
@@ -183,12 +266,23 @@ def main():
     meat("chicken_meat_white", (226, 176, 160), (246, 214, 198), (252, 240, 210), 0.0, 51)
     meat("chicken_meat_dark", (176, 106, 96), (214, 146, 132), (252, 240, 210), 0.1, 52)
     # Fat, bone, rind, skin
-    flat("fat_beef", (232, 218, 186), (250, 242, 222), 4, 30, 61, pores=0.08, pore_col=(220, 200, 170), contrast=1.2)
-    flat("fat_white", (238, 232, 218), (252, 250, 244), 4, 30, 62, pores=0.06, pore_col=(226, 218, 204))
+    fat_lobes("fat_beef", (230, 214, 178), (250, 240, 216), 61, blood=0.6)
+    fat_lobes("fat_white", (236, 228, 212), (252, 249, 242), 62, blood=0.4, contrast=1.0)
     flat("bone", (214, 202, 176), (242, 236, 220), 6, 40, 63, pores=0.12, pore_col=(160, 138, 110), contrast=1.4)
     flat("pork_rind", (232, 196, 180), (248, 224, 210), 5, 40, 64, pores=0.1, pore_col=(200, 160, 146))
     flat("chicken_skin", (234, 204, 160), (250, 228, 190), 6, 50, 65, pores=0.22, pore_col=(214, 178, 132), contrast=1.3)
     flat("silverskin", (150, 40, 44), (190, 120, 124), 3, 20, 66, aniso=(0.3, 2.0), contrast=1.5)
+    # Bone for retail pieces: sawn faces and outer surfaces
+    bone_cut("bone_cut", 401)
+    bone_cut("bone_cut_chicken", 402, marrow=(128, 48, 56), marrow_light=(190, 118, 118), strut=(236, 224, 204))
+    bone_outer("bone_outer", 403)
+    # Outside of muscles separated along their seams
+    muscle_outer("out_beef", (128, 22, 28), (182, 52, 52), (244, 232, 214), 501, 0.5)
+    muscle_outer("out_pork", (196, 116, 112), (234, 164, 156), (250, 244, 236), 502, 0.35)
+    muscle_outer("out_lamb", (136, 32, 38), (188, 70, 68), (246, 240, 226), 503, 0.45)
+    muscle_outer("out_venison", (84, 14, 20), (138, 34, 38), (236, 228, 214), 504, 0.1)
+    muscle_outer("out_chicken_white", (224, 178, 164), (246, 214, 200), (252, 240, 210), 505, 0.05)
+    muscle_outer("out_chicken_dark", (178, 100, 92), (214, 144, 130), (252, 240, 210), 506, 0.2)
     # Live animal coats
     hair("hide_beef", (78, 38, 22), (150, 82, 48), 71)
     flat("hide_pork", (226, 164, 154), (246, 196, 186), 6, 60, 72, pores=0.06, pore_col=(210, 150, 140))

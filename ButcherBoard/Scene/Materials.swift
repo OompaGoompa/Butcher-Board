@@ -71,6 +71,37 @@ enum TextureLibrary {
 
     static func hide(_ animalId: String) -> UIImage? { image("hide_\(animalId)") }
     static var bone: UIImage? { image("bone") }
+
+    /// Sawn bone face: spongy bone with red marrow.
+    static func boneCut(_ animalId: String) -> UIImage? {
+        (animalId == "chicken" ? image("bone_cut_chicken") : nil) ?? image("bone_cut") ?? bone
+    }
+
+    /// Outside of a bone: ivory with periosteum and scraps of meat.
+    static var boneOuter: UIImage? { image("bone_outer") ?? bone }
+
+    /// Outside of a muscle that was separated along its seams (membrane, grain, seam fat).
+    static func muscleOuter(_ animalId: String, _ level: String?) -> UIImage? {
+        let name: String
+        switch animalId {
+        case "chicken": name = level == "white" ? "out_chicken_white" : "out_chicken_dark"
+        default: name = "out_" + species(animalId)
+        }
+        return image(name) ?? meat(animalId, level)
+    }
+
+    /// The cut face of a piece of meat, at the same scale as the close-ups (belly keeps its layers).
+    static func cutFace(_ animalId: String, _ level: String?) -> UIImage? {
+        if level == "belly", let b = image("pork_belly") { return b }
+        return closeup(animalId, level)
+    }
+
+    /// Normal map that goes with a texture, if there is one ("<name>_n").
+    static func normal(_ name: String) -> UIImage? { image(name + "_n") }
+
+    static func fatName(_ animalId: String) -> String {
+        animalId == "beef" ? "fat_beef" : "fat_white"
+    }
 }
 
 /// How a node should be drawn this frame.
@@ -141,7 +172,8 @@ enum Painter {
         }
     }
 
-    private static func setTexture(_ m: SCNMaterial, _ img: UIImage?, scale: Float, fallback: UIColor) {
+    static func setTexture(_ m: SCNMaterial, _ img: UIImage?, scale: Float, fallback: UIColor,
+                           normal: UIImage? = nil, bump: CGFloat = 0.7) {
         if let img {
             m.diffuse.contents = img
             m.diffuse.wrapS = .repeat
@@ -152,15 +184,33 @@ enum Painter {
             m.diffuse.contents = fallback
             m.diffuse.contentsTransform = SCNMatrix4Identity
         }
+        if let normal, img != nil {
+            m.normal.contents = normal
+            m.normal.wrapS = .repeat
+            m.normal.wrapT = .repeat
+            m.normal.contentsTransform = SCNMatrix4MakeScale(scale, scale, 1)
+            m.normal.mipFilter = .linear
+            m.normal.intensity = bump
+        } else {
+            m.normal.contents = nil
+        }
+    }
+
+    private static func fatNormal(_ animalId: String) -> UIImage? {
+        animalId == "chicken" ? nil : TextureLibrary.normal(TextureLibrary.fatName(animalId))
     }
 
     private static func configure(_ m: SCNMaterial, element i: Int, node: PartNode, look: ModelLook,
                                   animalId: String, primitive: Bool) {
         m.lightingModel = .blinn
         m.isDoubleSided = true
+        m.normal.contents = nil
         // primitives (spheres/cones) have 0..1 UVs; generated meshes use metres
         let meatScale: Float = primitive ? 2 : 5
         let skinScale: Float = primitive ? 3 : 6
+        // cut faces and bone use the close-up (steak-scale) textures at the close-up's scale
+        let faceScale: Float = primitive ? 2 : 6
+        let boneScale: Float = primitive ? 3 : 8
 
         if look == .chart {
             m.diffuse.contents = i == 0 ? node.baseColor
@@ -191,7 +241,8 @@ enum Painter {
             } else if animalId == "deer" {
                 setTexture(m, TextureLibrary.image("silverskin"), scale: skinScale, fallback: Palette.fat)
             } else {
-                setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat)
+                setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat,
+                           normal: fatNormal(animalId), bump: 0.5)
             }
             m.specular.contents = UIColor(white: 0.2, alpha: 1)
             return
@@ -201,20 +252,43 @@ enum Painter {
         case .piece:
             switch node.kind {
             case "bone":
-                setTexture(m, TextureLibrary.bone, scale: meatScale, fallback: Palette.bone)
-                m.specular.contents = UIColor(white: 0.15, alpha: 1)
+                if i == 0 {
+                    // outside of the bone
+                    setTexture(m, TextureLibrary.boneOuter, scale: boneScale, fallback: Palette.bone,
+                               normal: TextureLibrary.normal("bone_outer"), bump: 0.6)
+                    m.specular.contents = UIColor(white: 0.14, alpha: 1)
+                    m.shininess = 0.3
+                } else {
+                    // sawn face: spongy bone and marrow, a little wet
+                    setTexture(m, TextureLibrary.boneCut(animalId), scale: boneScale, fallback: Palette.bone,
+                               normal: TextureLibrary.normal(animalId == "chicken" ? "bone_cut_chicken" : "bone_cut"), bump: 0.8)
+                    m.specular.contents = UIColor(white: 0.24, alpha: 1)
+                    m.shininess = 0.4
+                }
             case "fat":
-                setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat)
+                setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat,
+                           normal: fatNormal(animalId), bump: 0.5)
+                m.specular.contents = UIColor(white: 0.22, alpha: 1)
             default:
                 if i == 0 && node.outerIsSurface {
-                    setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat)
+                    setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat,
+                               normal: animalId == "beef" || animalId == "lamb" ? fatNormal(animalId) : nil, bump: 0.5)
+                } else if i == 0 {
+                    // the muscle's own outside, where it was seamed away from its neighbours
+                    setTexture(m, TextureLibrary.muscleOuter(animalId, node.texLevel), scale: meatScale, fallback: Palette.core)
+                    m.specular.contents = UIColor(white: 0.4, alpha: 1)
+                    m.shininess = 0.55
                 } else {
-                    setTexture(m, TextureLibrary.meat(animalId, node.texLevel), scale: meatScale, fallback: Palette.core)
+                    setTexture(m, TextureLibrary.cutFace(animalId, node.texLevel), scale: faceScale, fallback: Palette.core)
                 }
             }
         case .region:
             if node.isInternalPart {
-                setTexture(m, TextureLibrary.meat(animalId, "lean"), scale: meatScale, fallback: Palette.core)
+                if i == 0 {
+                    setTexture(m, TextureLibrary.muscleOuter(animalId, "lean"), scale: meatScale, fallback: Palette.core)
+                } else {
+                    setTexture(m, TextureLibrary.cutFace(animalId, "lean"), scale: faceScale, fallback: Palette.core)
+                }
             } else if look == .live && (i == 0 ? node.outerIsSurface : true) {
                 // live animal: hide everywhere, including the seams between cuts
                 setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
@@ -224,8 +298,10 @@ enum Painter {
                 let lean = node.texLevel == "lean" && (animalId == "beef" || animalId == "lamb")
                 setTexture(m, lean ? TextureLibrary.image("silverskin") : TextureLibrary.carcassOuter(animalId),
                            scale: skinScale, fallback: Palette.fat)
+            } else if i == 0 {
+                setTexture(m, TextureLibrary.muscleOuter(animalId, node.texLevel), scale: meatScale, fallback: Palette.core)
             } else {
-                setTexture(m, TextureLibrary.meat(animalId, i == 0 ? node.texLevel : "med"), scale: meatScale, fallback: Palette.core)
+                setTexture(m, TextureLibrary.cutFace(animalId, node.texLevel), scale: faceScale, fallback: Palette.core)
             }
         case .shape:
             if look == .live {
