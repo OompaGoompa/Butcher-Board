@@ -200,6 +200,13 @@ def fat_lobes(name, c1, c2, seed, blood=0.0, contrast=1.2):
     height_to_normal(name + "_n", np.clip(smooth(0.0, 0.5, e), 0, 1), strength=0.45)
 
 
+def skin_bumps(name, seed, lo, hi, amount, strength):
+    """Normal map for rind or poultry skin: small raised follicles and soft creases."""
+    follicles = smooth(1 - amount, 1 - amount + 0.06, noise(lo, hi, seed))
+    creases = noise(3, 12, seed + 1, aniso=(0.4, 1.5))
+    height_to_normal(name, np.clip(follicles * 0.7 + creases * 0.3, 0, 1), strength=strength)
+
+
 def belly(name, meat_dark, meat_light, fat_col, seed):
     yy = np.mgrid[0:N, 0:N][0] / N
     n = noise(2, 6, seed)
@@ -276,6 +283,8 @@ def main():
     bone_cut("bone_cut", 401)
     bone_cut("bone_cut_chicken", 402, marrow=(128, 48, 56), marrow_light=(190, 118, 118), strut=(236, 224, 204))
     bone_outer("bone_outer", 403)
+    skin_bumps("pork_rind_n", 601, 90, 220, 0.12, 0.8)
+    skin_bumps("chicken_skin_n", 602, 50, 130, 0.25, 1.4)
     # Outside of muscles separated along their seams
     muscle_outer("out_beef", (128, 22, 28), (182, 52, 52), (244, 232, 214), 501, 0.5)
     muscle_outer("out_pork", (196, 116, 112), (234, 164, 156), (250, 244, 236), 502, 0.35)

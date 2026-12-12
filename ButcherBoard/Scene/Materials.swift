@@ -197,7 +197,17 @@ enum Painter {
     }
 
     private static func fatNormal(_ animalId: String) -> UIImage? {
-        animalId == "chicken" ? nil : TextureLibrary.normal(TextureLibrary.fatName(animalId))
+        animalId == "chicken" ? TextureLibrary.normal("chicken_skin") : TextureLibrary.normal(TextureLibrary.fatName(animalId))
+    }
+
+    /// Bump for the outside of a dressed carcass (fat cap, rind or skin).
+    private static func outerNormal(_ animalId: String) -> UIImage? {
+        switch animalId {
+        case "pork": return TextureLibrary.normal("pork_rind")
+        case "chicken": return TextureLibrary.normal("chicken_skin")
+        case "deer": return nil
+        default: return TextureLibrary.normal(TextureLibrary.fatName(animalId))
+        }
     }
 
     private static func configure(_ m: SCNMaterial, element i: Int, node: PartNode, look: ModelLook,
@@ -242,7 +252,7 @@ enum Painter {
                 setTexture(m, TextureLibrary.image("silverskin"), scale: skinScale, fallback: Palette.fat)
             } else {
                 setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat,
-                           normal: fatNormal(animalId), bump: 0.5)
+                           normal: fatNormal(animalId), bump: 0.3)
             }
             m.specular.contents = UIColor(white: 0.2, alpha: 1)
             return
@@ -267,19 +277,21 @@ enum Painter {
                 }
             case "fat":
                 setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat,
-                           normal: fatNormal(animalId), bump: 0.5)
+                           normal: fatNormal(animalId), bump: 0.3)
                 m.specular.contents = UIColor(white: 0.22, alpha: 1)
             default:
                 if i == 0 && node.outerIsSurface {
                     setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat,
-                               normal: animalId == "beef" || animalId == "lamb" ? fatNormal(animalId) : nil, bump: 0.5)
+                               normal: outerNormal(animalId), bump: 0.3)
                 } else if i == 0 {
                     // the muscle's own outside, where it was seamed away from its neighbours
                     setTexture(m, TextureLibrary.muscleOuter(animalId, node.texLevel), scale: meatScale, fallback: Palette.core)
                     m.specular.contents = UIColor(white: 0.4, alpha: 1)
                     m.shininess = 0.55
                 } else {
-                    setTexture(m, TextureLibrary.cutFace(animalId, node.texLevel), scale: faceScale, fallback: Palette.core)
+                    // belly layers read better a little wider than the steak-scale faces
+                    setTexture(m, TextureLibrary.cutFace(animalId, node.texLevel),
+                               scale: node.texLevel == "belly" ? faceScale * 0.7 : faceScale, fallback: Palette.core)
                 }
             }
         case .region:
