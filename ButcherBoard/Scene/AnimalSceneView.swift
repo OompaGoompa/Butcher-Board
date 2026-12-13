@@ -136,7 +136,9 @@ struct AnimalSceneView: UIViewRepresentable {
             guard let b = built, let part = map?.part(partId), part.hasPieces else { return [] }
             let (lo, hi) = b.partBounds[partId] ?? (b.center, b.center)
             let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2,
-                                                 capT: SceneBuilder.capThickness(animalId))
+                                                 capT: SceneBuilder.capThickness(animalId),
+                                                 section: PrimalSections.section(animal: animalId, map: mapId, part: partId),
+                                                 animalId: animalId)
             for n in nodes {
                 n.basePos = n.simdPosition
                 n.isHidden = true
@@ -331,6 +333,10 @@ struct AnimalSceneView: UIViewRepresentable {
                     if st.flashCut == n.pieceName {
                         style.flash = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C")
                     }
+                    // realistic looks show the piece as it comes off the carcass; the chart keeps the colour blocks
+                    let real = st.look != .chart
+                    n.wedgeNode?.isHidden = real && (n.realNode != nil || n.realElsewhere)
+                    n.realNode?.isHidden = !real
                     Painter.paint(n, look: st.look, animalId: animalId, style: style)
                     let e = Float(st.explode)
                     let spread = n.explodeDir * scale * (0.012 + e * 0.1)
@@ -340,10 +346,25 @@ struct AnimalSceneView: UIViewRepresentable {
                     for slab in n.slabs {
                         slab.node.simdPosition = slab.dir * slab.index * scale * e * 0.012
                     }
+                    // real steaks turn their cut face to the viewer and shingle out along the primal
+                    let tip = real ? Self.smooth((e - 0.04) / 0.36) : 0
+                    let turn = simd_quatf(angle: -1.13 * tip, axis: SIMD3<Float>(0, 1, 0))
+                    let lean = simd_quatf(angle: -0.22 * tip, axis: simd_act(turn, SIMD3<Float>(0, 0, 1)))
+                    for t in n.tips {
+                        let k: Float = t.turns ? tip : 0
+                        let step = scale * e * 0.012 * 3.2 + t.width * 0.5 * k
+                        t.node.simdPosition = t.centre + t.dir * t.index * step
+                        t.node.simdOrientation = t.turns ? lean * turn : simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
+                    }
                 }
             }
             SCNTransaction.commit()
             lastState = st
+        }
+
+        static func smooth(_ x: Float) -> Float {
+            let c = min(max(x, 0), 1)
+            return c * c * (3 - 2 * c)
         }
 
         // MARK: Taps
