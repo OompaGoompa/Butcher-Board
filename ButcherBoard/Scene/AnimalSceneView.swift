@@ -376,9 +376,59 @@ struct AnimalSceneView: UIViewRepresentable {
                     }
                 }
             }
+            if let bp = st.breakPart, st.look != .chart, let nodes = pieceCache[bp], let bb = b.partBounds[bp] {
+                let e = Float(st.explode)
+                Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, tip: Self.smooth((e - 0.04) / 0.36), e: e)
+            }
             cutter.update(st, built: b, pieces: st.breakPart.flatMap { pieceCache[$0] } ?? [])
             SCNTransaction.commit()
             lastState = st
+        }
+
+        /// Lays every turned steak out on shelves above the primal, one row per cut, so no steak
+        /// sits inside another and each cut face is seen whole.
+        static func shelveSteaks(_ nodes: [PieceNode], lo: SIMD3<Float>, hi: SIMD3<Float>, tip: Float, e: Float) {
+            guard tip > 0.001 else { return }
+            let rows: [(PieceNode, [RealCutBuilder.Slab])] = nodes.compactMap { n in
+                let ts = n.tips.filter { $0.turns && abs($0.dir.y) <= 0.5 }
+                return ts.isEmpty ? nil : (n, ts)
+            }
+            guard !rows.isEmpty else { return }
+            let grow = 1 + max(0, e - 0.45) * 1.2
+            let ext = hi - lo
+            let centre = (lo + hi) / 2
+            // keep each shelf no longer than about twice the primal so it stays in frame
+            let maxLen = max(ext.x, ext.z) * 1.9
+            var y = hi.y
+            var first = true
+            for (n, ts) in rows {
+                var along = SIMD3<Float>(ts[0].dir.x, 0, ts[0].dir.z)
+                along = simd_length(along) > 1e-4 ? simd_normalize(along) : SIMD3<Float>(1, 0, 0)
+                if along.x < 0 { along = -along }
+                let sorted = ts.sorted { $0.index < $1.index }
+                // footprint of a steak once it is turned to face the viewer
+                let foot = sorted.map { $0.width * 0.91 + $0.thick * 0.43 }.max() ?? 0.1
+                let tall = sorted.map { max($0.height, $0.width * 0.5) }.max() ?? 0.1
+                let step = (foot * 1.12 + 0.01) * grow
+                let cols = max(1, min(sorted.count, Int(maxLen / step)))
+                let lines = (sorted.count + cols - 1) / cols
+                let pitch = (tall * 1.08 + 0.01) * grow
+                y += (first ? tall * 0.45 : 0) + pitch * 0.5
+                first = false
+                for line in 0..<lines {
+                    let start = line * cols
+                    let count = min(cols, sorted.count - start)
+                    for j in 0..<count {
+                        let t = sorted[start + j]
+                        let off = (Float(j) - Float(count - 1) / 2) * step
+                        let world = SIMD3<Float>(centre.x, y, centre.z) + along * off
+                        let target = world - n.simdPosition
+                        t.node.simdPosition = simd_mix(t.node.simdPosition, target, SIMD3<Float>(repeating: tip))
+                    }
+                    y += pitch
+                }
+                y -= pitch * 0.5
+            }
         }
 
         static func smooth(_ x: Float) -> Float {

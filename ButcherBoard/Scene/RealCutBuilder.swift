@@ -61,6 +61,9 @@ enum RealCutBuilder {
         let width: Float
         /// Whether the slab turns to show its cut face.
         let turns: Bool
+        /// How tall the cut face is, and how thick the slab is along the primal.
+        var height: Float = 0
+        var thick: Float = 0
     }
 
     struct Result {
@@ -158,7 +161,8 @@ enum RealCutBuilder {
                 slabs.append(Slab(node: holder, centre: c, dir: simd_normalize(axis),
                                   index: Float(k) - Float(cuts.count - 1) / 2,
                                   width: max(Float(mx.z - mn.z), Float(mx.y - mn.y) * 0.6),
-                                  turns: section.tip ?? false))
+                                  turns: section.tip ?? false,
+                                  height: Float(mx.y - mn.y), thick: Float(mx.x - mn.x)))
             } else {
                 container.addChildNode(slab)
             }

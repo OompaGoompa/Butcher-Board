@@ -181,7 +181,8 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
            eye=(13.5, 34.2, 8.3, 4.0, -7), eye_pieces=None, cap_piece=None, cap_scale=1.0,
            chine_piece=None, rib_piece=None, lateral_piece=None, lateral_kind="lifter",
            lumbar_count=6, grade_eye="hi", grade_cap="hi", grade_lat="med", complexus=True,
-           tp_piece=None, lateral_fat_piece=None, void_lateral=False, rim=1.0, trim=None, trim_lat=1.1):
+           tp_piece=None, lateral_fat_piece=None, void_lateral=False, rim=1.0, trim=None, trim_lat=1.1,
+           spine_piece=None):
     """A cross-section of the back for one side. Coordinates are written for a beef-sized body and scaled by s."""
     S = Section(key, W, H, a1, part=p)
     S.tip = True   # steaks and chops: turn their cut faces to the viewer in the spread view
@@ -311,8 +312,12 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
     S.paint(eye_g, "meat", grade_eye, eye_m, group="eye", gap=X(0.25))
     seam = X(0.32)
     # multifidus against the spine
+    # spine_piece: the small muscles against the spine come off with the chine as trim (beef steaks),
+    # so the steak shows just the eye and its cap and nothing reads as a second eye beside it
+    spine_m = M(spine_piece) if spine_piece else eye_m
+    spine_group = "spine" if spine_piece else "eye"
     mf = ell(X(3.4), ey - ery * 0.2, X(2.2), ery * 0.75)
-    S.paint(mf, "meat", "med", eye_m, group="eye", gap=seam)
+    S.paint(mf, "meat", "med", spine_m, group=spine_group, gap=seam)
     if cap_piece:
         capm = M(cap_piece)
         capzone = box(X(1.1), ey - ery * 0.1, ex + erx * 0.45, 2 * H).difference(_outer.buffer(X(0.3)))
@@ -322,12 +327,12 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
         if complexus:
             cx_len = (T1 - T0) * 0.4
             cplx = ell(X(2.2), ey + ery * 1.25, X(1.7), X(2.2))
-            S.paint(cplx, "meat", "med", [(eye_pieces[0], [[round(T0, 4), round(T0 + cx_len, 4)]])], gap=seam)
+            S.paint(cplx, "meat", "med", spine_m if spine_piece else [(eye_pieces[0], [[round(T0, 4), round(T0 + cx_len, 4)]])], gap=seam)
     else:
         # spinalis / multifidus over the spine where there is no separate cap (pork, lamb, deer, loin)
         medzone = box(X(1.1), ey - ery * 0.2, ex - erx * 0.15, 2 * H).difference(_outer.buffer(X(0.3)))
         med = medzone.intersection(eye_g.buffer(X(2.8))).difference(eye_g).buffer(X(0.5)).buffer(-X(0.5))
-        S.paint(med, "meat", "med", eye_m, group="eye", gap=seam)
+        S.paint(med, "meat", "med", spine_m, group=spine_group, gap=seam)
     # iliocostalis: the small muscle at the lateral tail of the eye
     il = ell(ex + erx * 1.08, ey - ery * 0.55, X(2.3), X(1.6), -30)
     S.paint(il, "meat", "med", eye_m, group="eye", gap=seam)
@@ -479,7 +484,8 @@ def build():
     p = part(beef, "na", "rib")
     out["beef/na/rib"] = dorsal("beef/na/rib", beef, p, W=35, H=47, a1=0.58, kind="thoracic",
                                 eye_pieces=["Rib eye steak"], cap_piece="Rib cap", chine_piece="Chine & feather bones",
-                                rib_piece="Back ribs", lateral_piece="Lifter meat & rib trim", trim=1.0).export()
+                                rib_piece="Back ribs", lateral_piece="Lifter meat & rib trim", trim=1.0,
+                                spine_piece="Chine & feather bones").export()
 
     p = part(beef, "uk", "fore_rib")
     out["beef/uk/fore_rib"] = dorsal("beef/uk/fore_rib", beef, p, W=35, H=47, a1=0.55, kind="thoracic",
@@ -490,7 +496,8 @@ def build():
     out["beef/na/loin"] = dorsal("beef/na/loin", beef, p, W=37, H=47, a1=0.52, kind="lumbar",
                                  eye=(11.5, 0, 8.3, 3.5, -5), eye_pieces=["Wing steak", "Strip loin steak"],
                                  chine_piece="Lumbar vertebrae (the T in a T-bone)", lateral_piece="Loin tail (trim)",
-                                 grade_eye="hi", grade_lat="lean", fat=1.4, fat_lat=1.8, trim=0.9).export()
+                                 grade_eye="hi", grade_lat="lean", fat=1.4, fat_lat=1.8, trim=0.9,
+                                 spine_piece="Lumbar vertebrae (the T in a T-bone)").export()
 
     p = part(beef, "uk", "sirloin")
     out["beef/uk/sirloin"] = dorsal("beef/uk/sirloin", beef, p, W=37, H=47, a1=0.55, kind="lumbar",
