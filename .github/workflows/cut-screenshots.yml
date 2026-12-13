@@ -61,6 +61,15 @@ jobs:
           shot s-veal-closeup -look real -openAnimal veal -retail rib -cut "Veal rib chop" -closeup
           shot s-turkey-breast -look real -openAnimal turkey -selectPart breast
           shot s-bison-live-side -look live -openAnimal bison -selectPart chuck
+          shot m-more -tab 4
+          shot m-apprentice -tab 4 -more apprentice
+          shot m-cuttest -tab 4 -more cutTest -demo
+          shot m-cuttest-weight -tab 4 -more cutTest -demo -scrollTo weight
+          shot m-cuttest-money -tab 4 -more cutTest -demo -scrollTo money
+          shot m-gp -tab 4 -more gp -demo
+          shot m-valuecuts -tab 4 -more valueCuts
+          shot m-flatiron -tab 4 -more valueCuts -valueCut flat_iron
+          shot m-flatiron-calc -tab 4 -more valueCuts -valueCut flat_iron -demo -scrollTo calc
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |

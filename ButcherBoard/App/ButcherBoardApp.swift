@@ -6,6 +6,7 @@ struct ButcherBoardApp: App {
     @StateObject private var settings = AppSettings()
     @StateObject private var media = MediaStore()
     @StateObject private var sheets = CutSheetStore()
+    @StateObject private var cuttingTests = CuttingTestStore()
 
     var body: some Scene {
         WindowGroup {
@@ -14,6 +15,7 @@ struct ButcherBoardApp: App {
                 .environmentObject(settings)
                 .environmentObject(media)
                 .environmentObject(sheets)
+                .environmentObject(cuttingTests)
                 .tint(Theme.accent)
         }
     }

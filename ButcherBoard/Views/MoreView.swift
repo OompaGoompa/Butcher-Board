@@ -2,10 +2,12 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum MoreRoute: String, Hashable {
-    case quiz, quizRun, sheets, yield, tools, settings
+    case quiz, quizRun, sheets, yield, tools, settings, apprentice, cutTest, gp, valueCuts
 }
 
 struct MoreView: View {
+    @EnvironmentObject var content: ContentStore
+    @EnvironmentObject var settings: AppSettings
     @State private var path = NavigationPath()
 
     var body: some View {
@@ -13,12 +15,15 @@ struct MoreView: View {
             List {
                 Section("Practice") {
                     NavigationLink(value: MoreRoute.quiz) { Label("Quiz", systemImage: "questionmark.circle") }
+                    NavigationLink(value: MoreRoute.apprentice) { Label("Apprentice mode", systemImage: "graduationcap") }
                 }
                 Section("Planning") {
                     NavigationLink(value: MoreRoute.sheets) { Label("Cut sheets", systemImage: "doc.text") }
                     NavigationLink(value: MoreRoute.yield) { Label("Yield calculator", systemImage: "scalemass") }
+                    NavigationLink(value: MoreRoute.gp) { Label("GP calculator", systemImage: "percent") }
                 }
                 Section("Reference") {
+                    NavigationLink(value: MoreRoute.valueCuts) { Label("Value cuts", systemImage: "star.circle") }
                     NavigationLink(value: MoreRoute.tools) { Label("Knives & tools", systemImage: "wrench.and.screwdriver") }
                 }
                 Section {
@@ -34,12 +39,24 @@ struct MoreView: View {
                 case .yield: YieldCalculatorView()
                 case .tools: ToolsGuideView()
                 case .settings: SettingsView()
+                case .apprentice: ApprenticeHomeView()
+                case .cutTest: CuttingTestView(test: LaunchArgs.has("-demo")
+                    ? CuttingTest.demo(content: content, settings: settings)
+                    : CuttingTest.new(content: content, settings: settings))
+                case .gp: GPCalculatorView()
+                case .valueCuts: ValueCutsView()
                 }
             }
+            .navigationDestination(for: CuttingTest.self) { CuttingTestView(test: $0) }
+            .navigationDestination(for: ValueCut.self) { ValueCutDetailView(cut: $0) }
             .navigationDestination(for: PartRoute.self) { PartDetailView(route: $0) }
             .navigationDestination(for: Animal.self) { AnimalViewerView(animal: $0) }
             .onAppear {
-                if path.isEmpty, let r = LaunchArgs.value("-more").flatMap(MoreRoute.init(rawValue:)) { path.append(r) }
+                if path.isEmpty, let r = LaunchArgs.value("-more").flatMap(MoreRoute.init(rawValue:)) {
+                    path.append(r)
+                    if r == .valueCuts, let id = LaunchArgs.value("-valueCut"),
+                       let c = ValueCutsFile.shared.cuts.first(where: { $0.id == id }) { path.append(c) }
+                }
             }
         }
     }
