@@ -75,7 +75,8 @@ struct CutSession {
             }
             st.explode = 0
             var lay = CutPieceLayout(pulled: Set(steps[..<index].flatMap(\.moving)), sliced: sliced)
-            if let s = step, stage == .done { lay.pulled.formUnion(s.moving) }
+            if let s = step, stage != .cutting { lay.pulled.formUnion(s.moving) }
+            if let s = step, stage == .slicing { lay.follow = s.moving.first }
             st.cutPieces = lay
             if let s = step { st.selectedCuts = Set(s.moving) }
         } else {

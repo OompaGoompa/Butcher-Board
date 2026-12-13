@@ -23,6 +23,8 @@ struct CutGuide: Equatable {
 struct CutPieceLayout: Equatable {
     var pulled: Set<String> = []
     var sliced: Set<String> = []
+    /// Move the knife lines with this piece (slicing a piece that has been lifted out).
+    var follow: String? = nil
 }
 
 enum CutEvent {
@@ -103,9 +105,16 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
             if g.finished && !old.finished { markAll() }
         }
         root.isHidden = g == nil
+        var offset = SIMD3<Float>(repeating: 0)
         if let lay = st.cutPieces, st.breakPart != nil {
             layout(pieces: pieces, lay: lay, look: st.look, scale: max(built.size, 0.6))
+            // the lines are drawn on the right side (+z): follow that side's copy of the piece
+            if let name = lay.follow,
+               let n = pieces.filter({ $0.pieceName == name }).max(by: { $0.basePos.z < $1.basePos.z }) {
+                offset = n.simdPosition - n.basePos
+            }
         }
+        root.simdPosition = offset
     }
 
     private func clear() {
@@ -204,13 +213,14 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
             n += d.point.normal
         }
         c /= Float(dots.count)
+        c += root.simdPosition
         var dir = simd_length(n) > 1e-4 ? simd_normalize(n) : SIMD3<Float>(0, 0, 1)
         // keep looking from the animal's right side and a little from above
         dir.z = max(dir.z, 0.55)
         dir.y = min(max(dir.y + 0.25, 0.15), 0.8)
         dir = simd_normalize(dir)
         let ext = simd_length(hi - lo)
-        let dist = min(max(ext * 1.5 + size * 0.25, size * 0.42), size * 1.5)
+        let dist = min(max(ext * 1.5 + size * 0.3, size * 0.62), size * 1.5)
         // aim a little low so the line sits above the bottom panel
         let look = c - SIMD3<Float>(0, dist * 0.12, 0)
         SCNTransaction.begin()
@@ -270,7 +280,8 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
 
     private func project(_ p: SIMD3<Float>) -> CGPoint? {
         guard let view else { return nil }
-        let s = view.projectPoint(SCNVector3(p.x, p.y, p.z))
+        let w = p + root.simdPosition
+        let s = view.projectPoint(SCNVector3(w.x, w.y, w.z))
         guard s.z > 0, s.z < 1 else { return nil }
         return CGPoint(x: CGFloat(s.x), y: CGFloat(s.y))
     }
