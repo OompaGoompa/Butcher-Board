@@ -222,14 +222,28 @@ struct AnimalSceneView: UIViewRepresentable {
             move(to: look + dir * dist, look: look, animated: animated)
         }
 
+        /// The look the spread view was last drawn in (the focus frames the steak shelves in real looks).
+        private var shelfLook: ModelLook = .real
+
         private func focus(on partId: String, animated: Bool) {
             guard let b = built else { return }
             guard let bb = b.partBounds[partId] else { return }
-            let lo = bb.0, hi = bb.1
+            var lo = bb.0, hi = bb.1
+            let full = b.bboxMax - b.bboxMin
+            // in the real looks the steaks sit on shelves above the primal: keep them in frame too
+            if shelfLook != .chart, let pcs = pieceCache[partId] {
+                let c0 = (lo + hi) / 2
+                let side0: Float = c0.x < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
+                let cam = simd_normalize(SIMD3<Float>(0.45 * side0, 0.4, 0.8))
+                for s in Self.shelfPlan(pcs, lo: bb.0, hi: bb.1, cam: cam, grow: 1) {
+                    let r = SIMD3<Float>(s.half.x, s.half.y, s.half.x)
+                    lo = simd_min(lo, s.pos - r)
+                    hi = simd_max(hi, s.pos + r)
+                }
+            }
             let centre = (lo + hi) / 2
             let ext = hi - lo
-            let full = b.bboxMax - b.bboxMin
-            var dist = distance(for: ext, margin: 2.1)
+            var dist = distance(for: SIMD3<Float>(max(ext.x, ext.y * 1.15), ext.y, ext.z), margin: 2.1)
             dist = max(dist, full.x * 0.38)
             // aim a little below the primal so it sits above the bottom panel
             let look = centre - SIMD3<Float>(0, dist * 0.13, 0)
@@ -250,6 +264,7 @@ struct AnimalSceneView: UIViewRepresentable {
 
         func apply(_ st: SceneState, animated: Bool) {
             guard let b = built else { return }
+            shelfLook = st.look
             if let last = lastState, last.resetToken != st.resetToken {
                 if let bp = st.breakPart { focus(on: bp, animated: true) } else { placeCamera(animated: true) }
             }
@@ -378,56 +393,94 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             if let bp = st.breakPart, st.look != .chart, let nodes = pieceCache[bp], let bb = b.partBounds[bp] {
                 let e = Float(st.explode)
-                Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, tip: Self.smooth((e - 0.04) / 0.36), e: e)
+                let mid = (bb.0 + bb.1) / 2
+                let toCam = cameraNode.simdPosition - mid
+                let cam = simd_length(toCam) > 1e-4 ? simd_normalize(toCam) : SIMD3<Float>(0, 0, 1)
+                Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, cam: cam, tip: Self.smooth((e - 0.04) / 0.36), e: e)
             }
             cutter.update(st, built: b, pieces: st.breakPart.flatMap { pieceCache[$0] } ?? [])
             SCNTransaction.commit()
             lastState = st
         }
 
-        /// Lays every turned steak out on shelves above the primal, one row per cut, so no steak
-        /// sits inside another and each cut face is seen whole.
-        static func shelveSteaks(_ nodes: [PieceNode], lo: SIMD3<Float>, hi: SIMD3<Float>, tip: Float, e: Float) {
-            guard tip > 0.001 else { return }
+        /// Where one turned steak sits on the shelves in the spread view.
+        struct ShelfSpot {
+            let node: PieceNode
+            let slab: RealCutBuilder.Slab
+            let pos: SIMD3<Float>
+            let rot: simd_quatf
+            let half: SIMD2<Float>
+        }
+
+        /// Lays every turned steak out on shelves above the primal, one row per cut, each cut face
+        /// turned to the camera, so no steak sits inside another and every face is seen whole.
+        /// `cam` points from the primal towards the camera.
+        static func shelfPlan(_ nodes: [PieceNode], lo: SIMD3<Float>, hi: SIMD3<Float>,
+                              cam: SIMD3<Float>, grow: Float) -> [ShelfSpot] {
             let rows: [(PieceNode, [RealCutBuilder.Slab])] = nodes.compactMap { n in
                 let ts = n.tips.filter { $0.turns && abs($0.dir.y) <= 0.5 }
-                return ts.isEmpty ? nil : (n, ts)
+                return ts.isEmpty ? nil : (n, ts.sorted { $0.index < $1.index })
             }
-            guard !rows.isEmpty else { return }
-            let grow = 1 + max(0, e - 0.45) * 1.2
-            let ext = hi - lo
+            guard !rows.isEmpty else { return [] }
+            let worldUp = SIMD3<Float>(0, 1, 0)
+            var right = simd_cross(worldUp, cam)
+            right = simd_length(right) > 1e-4 ? simd_normalize(right) : SIMD3<Float>(1, 0, 0)
+            let up = simd_normalize(simd_cross(cam, right))
             let centre = (lo + hi) / 2
-            // keep each shelf no longer than about twice the primal so it stays in frame
-            let maxLen = max(ext.x, ext.z) * 1.9
-            var y = hi.y
-            var first = true
-            for (n, ts) in rows {
-                var along = SIMD3<Float>(ts[0].dir.x, 0, ts[0].dir.z)
-                along = simd_length(along) > 1e-4 ? simd_normalize(along) : SIMD3<Float>(1, 0, 0)
-                if along.x < 0 { along = -along }
-                let sorted = ts.sorted { $0.index < $1.index }
-                // footprint of a steak once it is turned to face the viewer
-                let foot = sorted.map { $0.width * 0.91 + $0.thick * 0.43 }.max() ?? 0.1
-                let tall = sorted.map { max($0.height, $0.width * 0.5) }.max() ?? 0.1
-                let step = (foot * 1.12 + 0.01) * grow
-                let cols = max(1, min(sorted.count, Int(maxLen / step)))
-                let lines = (sorted.count + cols - 1) / cols
-                let pitch = (tall * 1.08 + 0.01) * grow
-                y += (first ? tall * 0.45 : 0) + pitch * 0.5
-                first = false
+            var top: Float = 0
+            var halfW: Float = 0
+            for i in 0..<8 {
+                let c = SIMD3<Float>(i & 1 == 0 ? lo.x : hi.x, i & 2 == 0 ? lo.y : hi.y, i & 4 == 0 ? lo.z : hi.z) - centre
+                top = max(top, simd_dot(c, up))
+                halfW = max(halfW, abs(simd_dot(c, right)))
+            }
+            let maxLen = max(halfW * 2 * 1.7, 0.4)
+            // faces look at the camera, turned a touch so the steak's thickness still shows
+            let face = simd_normalize(cam - right * 0.22 + up * 0.05)
+            let faceUp = simd_normalize(up - face * simd_dot(up, face))
+            let target = simd_float3x3(columns: (face, faceUp, simd_cross(face, faceUp)))
+            var out: [ShelfSpot] = []
+            var y = top
+            for (r, (n, ts)) in rows.enumerated() {
+                let foot = ts.map { $0.width + $0.thick * 0.25 }.max() ?? 0.1
+                let tall = ts.map { max($0.height, $0.width * 0.45) }.max() ?? 0.1
+                let step = (foot * 1.1 + 0.012) * grow
+                let pitch = (tall * 1.12 + 0.012) * grow
+                let cols = max(1, min(ts.count, Int(maxLen / step)))
+                let lines = (ts.count + cols - 1) / cols
+                y += (r == 0 ? tall * 0.4 * grow : 0) + pitch * 0.5
                 for line in 0..<lines {
                     let start = line * cols
-                    let count = min(cols, sorted.count - start)
+                    let count = min(cols, ts.count - start)
                     for j in 0..<count {
-                        let t = sorted[start + j]
+                        let t = ts[start + j]
+                        let a0 = simd_normalize(t.dir)
+                        let a = simd_dot(a0, face) >= 0 ? a0 : -a0
+                        var b0 = worldUp - a * simd_dot(worldUp, a)
+                        b0 = simd_length(b0) > 1e-4 ? simd_normalize(b0) : SIMD3<Float>(0, 0, 1)
+                        let local = simd_float3x3(columns: (a, b0, simd_cross(a, b0)))
+                        let rot = simd_quatf(target * local.transpose)
                         let off = (Float(j) - Float(count - 1) / 2) * step
-                        let world = SIMD3<Float>(centre.x, y, centre.z) + along * off
-                        let target = world - n.simdPosition
-                        t.node.simdPosition = simd_mix(t.node.simdPosition, target, SIMD3<Float>(repeating: tip))
+                        out.append(ShelfSpot(node: n, slab: t, pos: centre + up * y + right * off, rot: rot,
+                                             half: SIMD2<Float>(step / 2, pitch / 2)))
                     }
                     y += pitch
                 }
                 y -= pitch * 0.5
+            }
+            return out
+        }
+
+        static func shelveSteaks(_ nodes: [PieceNode], lo: SIMD3<Float>, hi: SIMD3<Float>,
+                                 cam: SIMD3<Float>, tip: Float, e: Float) {
+            guard tip > 0.001 else { return }
+            let grow = 1 + max(0, e - 0.45) * 1.2
+            let still = simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
+            for spot in shelfPlan(nodes, lo: lo, hi: hi, cam: cam, grow: grow) {
+                let target = spot.pos - spot.node.simdPosition
+                let t = spot.slab.node
+                t.simdPosition = simd_mix(t.simdPosition, target, SIMD3<Float>(repeating: tip))
+                t.simdOrientation = simd_slerp(still, spot.rot, tip)
             }
         }
 

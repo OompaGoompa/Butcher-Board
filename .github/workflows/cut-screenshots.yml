@@ -45,7 +45,7 @@ jobs:
           shot p01-beef-rib -look real -openAnimal beef -retail rib
           shot p02-beef-loin -look real -openAnimal beef -retail loin
           shot p03-beef-sirloin -look real -openAnimal beef -retail sirloin
-          shot p04-beef-rib-wide -look real -openAnimal beef -retail rib -explode
+          shot p04-veal-loin -look real -openAnimal veal -retail loin
           shot p05-pork-loin -look real -openAnimal pork -retail loin
           shot p06-lamb-rack -look real -openAnimal lamb -retail rack
           shot p07-lamb-loin -look real -openAnimal lamb -retail loin
