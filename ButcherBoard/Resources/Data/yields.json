@@ -1,0 +1,544 @@
+{
+ "sources": {
+  "psu": {
+   "title": "Penn State Extension: Understanding beef carcass yields and losses during processing",
+   "url": "https://extension.psu.edu/understanding-beef-carcass-yields-and-losses-during-processing"
+  },
+  "msu": {
+   "title": "Montana State University Extension: Beef carcass breakdown",
+   "url": "https://animalrangeextension.montana.edu/beef/documents/CarcassBreakdown.pdf"
+  },
+  "uwhog": {
+   "title": "University of Wisconsin–Madison Extension: How much meat should a hog yield?",
+   "url": "https://livestock.extension.wisc.edu/articles/how-much-meat-should-a-hog-yield/"
+  },
+  "uwlamb": {
+   "title": "University of Wisconsin–Madison Extension: How much meat should a lamb yield?",
+   "url": "https://livestock.extension.wisc.edu/articles/how-much-meat-should-a-lamb-yield"
+  },
+  "uwbird": {
+   "title": "University of Wisconsin–Madison Extension: Bird breakdown, exploring yields and cuts of poultry",
+   "url": "https://livestock.extension.wisc.edu/articles/bird-breakdown-exploring-yields-and-cuts-of-poultry"
+  },
+  "ohio": {
+   "title": "Ohio Division of Wildlife: Venison yield (115 white-tailed deer, 2017 gun season)",
+   "url": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/wild-ohio-harvest-community/Venison%20Yield.pdf"
+  }
+ },
+ "animals": {
+  "beef": {
+   "base": "carcass",
+   "weightLb": 630,
+   "baseNote": "A 630 lb (286 kg) carcass, both sides, from a 1,000 lb steer at 63% dressing.",
+   "sources": [
+    "psu",
+    "msu"
+   ],
+   "maps": {
+    "na": {
+     "chuck": {
+      "pct": 29,
+      "basis": "source"
+     },
+     "rib": {
+      "pct": 9,
+      "basis": "source"
+     },
+     "loin": {
+      "pct": 7,
+      "basis": "split",
+      "note": "The loin, sirloin and tenderloin together are 16% of the carcass."
+     },
+     "sirloin": {
+      "pct": 7,
+      "basis": "split",
+      "note": "The loin, sirloin and tenderloin together are 16% of the carcass."
+     },
+     "tenderloin": {
+      "pct": 2,
+      "basis": "source",
+      "note": "Peeled tenderloin plus butt tender, about 2% of the carcass (Montana State)."
+     },
+     "hip": {
+      "pct": 22,
+      "basis": "source",
+      "note": "Includes the hind shank."
+     },
+     "hindshank": {
+      "pct": null,
+      "basis": "source",
+      "note": "Counted in the hip's 22%."
+     },
+     "brisket": {
+      "pct": 4,
+      "basis": "source"
+     },
+     "plate": {
+      "pct": 9,
+      "basis": "source"
+     },
+     "flank": {
+      "pct": 5,
+      "basis": "source"
+     },
+     "foreshank": {
+      "pct": 3,
+      "basis": "source"
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     },
+     "oxtail": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    },
+    "uk": {
+     "neck_clod": {
+      "pct": 10,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "chuck_blade": {
+      "pct": 12,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "thick_rib": {
+      "pct": 7,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "brisket": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "fore_rib": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "flat_rib": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "sirloin": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "rump": {
+      "pct": 6,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "fillet": {
+      "pct": 2,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "thin_flank": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "topside_silverside": {
+      "pct": 13,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "thick_flank": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "leg": {
+      "pct": 2,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "shin": {
+      "pct": 3,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     },
+     "oxtail": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    }
+   }
+  },
+  "pork": {
+   "base": "carcass",
+   "weightLb": 169,
+   "baseNote": "A 169 lb (77 kg) chilled carcass from a 250 lb hog.",
+   "sources": [
+    "uwhog"
+   ],
+   "maps": {
+    "na": {
+     "shoulder_butt": {
+      "pct": 10,
+      "basis": "source"
+     },
+     "picnic": {
+      "pct": 11,
+      "basis": "source",
+      "note": "Includes the front hock."
+     },
+     "loin": {
+      "pct": 24,
+      "basis": "split",
+      "note": "The loin with its tenderloin is 25% of the carcass."
+     },
+     "tenderloin": {
+      "pct": 1,
+      "basis": "split",
+      "note": "The loin with its tenderloin is 25% of the carcass."
+     },
+     "spareribs": {
+      "pct": 4,
+      "basis": "split",
+      "note": "The side ribs and belly together are 21% of the carcass."
+     },
+     "belly": {
+      "pct": 17,
+      "basis": "split",
+      "note": "The side ribs and belly together are 21% of the carcass."
+     },
+     "ham": {
+      "pct": 25,
+      "basis": "source",
+      "note": "Includes the hind hock."
+     },
+     "hocks": {
+      "pct": null,
+      "basis": "source",
+      "note": "Counted with the picnic and ham."
+     },
+     "trotters": {
+      "pct": null,
+      "basis": "source",
+      "note": "Part of the last 8% with the head, jowl, tail and trim."
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Part of the last 8% with the feet, tail and trim."
+     }
+    },
+    "uk": {
+     "neck_end": {
+      "pct": 10,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "hand_spring": {
+      "pct": 11,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "loin": {
+      "pct": 23,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "belly": {
+      "pct": 21,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "chump": {
+      "pct": 4,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "leg": {
+      "pct": 22,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "tenderloin": {
+      "pct": 1,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "hock": {
+      "pct": null,
+      "basis": "source",
+      "note": "Counted with the hand and leg."
+     },
+     "trotters": {
+      "pct": null,
+      "basis": "source",
+      "note": "Part of the last 8% with the head, tail and trim."
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Part of the last 8% with the feet, tail and trim."
+     }
+    }
+   }
+  },
+  "lamb": {
+   "base": "carcass",
+   "weightLb": 68,
+   "baseNote": "A 68 lb (31 kg) chilled carcass from a 130 lb lamb.",
+   "sources": [
+    "uwlamb"
+   ],
+   "maps": {
+    "na": {
+     "leg": {
+      "pct": 33,
+      "basis": "source",
+      "note": "Includes the hind shank."
+     },
+     "shoulder": {
+      "pct": 20,
+      "basis": "split",
+      "note": "The shoulder and neck together are 23% of the carcass."
+     },
+     "neck": {
+      "pct": 3,
+      "basis": "split",
+      "note": "The shoulder and neck together are 23% of the carcass."
+     },
+     "rack": {
+      "pct": 15,
+      "basis": "source"
+     },
+     "loin": {
+      "pct": 12,
+      "basis": "source",
+      "note": "Includes the tenderloin."
+     },
+     "tenderloin": {
+      "pct": null,
+      "basis": "source",
+      "note": "Counted in the loin's 12%."
+     },
+     "breast": {
+      "pct": 7,
+      "basis": "split",
+      "note": "The breast, flank and fore shank together are 12% of the carcass."
+     },
+     "flank": {
+      "pct": 2,
+      "basis": "split",
+      "note": "The breast, flank and fore shank together are 12% of the carcass."
+     },
+     "shank": {
+      "pct": 3,
+      "basis": "split",
+      "note": "The breast, flank and fore shank together are 12% of the carcass."
+     }
+    },
+    "uk": {
+     "neck": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "shoulder": {
+      "pct": 20,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "best_end": {
+      "pct": 13,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "loin": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "chump": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "leg": {
+      "pct": 28,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "breast": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "shank": {
+      "pct": 6,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "fillet": {
+      "pct": null,
+      "basis": "source",
+      "note": "Counted in the loin."
+     }
+    }
+   }
+  },
+  "deer": {
+   "base": "boneless",
+   "weightLb": 52,
+   "baseNote": "About 52 lb (24 kg) of boneless venison, the average from a 108 lb field-dressed Ohio white-tailed deer (48.5% yield).",
+   "sources": [
+    "ohio"
+   ],
+   "maps": {
+    "na": {
+     "hindquarter": {
+      "pct": 40,
+      "basis": "estimate"
+     },
+     "shoulder": {
+      "pct": 20,
+      "basis": "estimate"
+     },
+     "backstrap": {
+      "pct": 12,
+      "basis": "estimate"
+     },
+     "tenderloin": {
+      "pct": 2,
+      "basis": "estimate"
+     },
+     "neck": {
+      "pct": 8,
+      "basis": "estimate"
+     },
+     "ribs": {
+      "pct": 5,
+      "basis": "estimate"
+     },
+     "flank": {
+      "pct": 4,
+      "basis": "estimate"
+     },
+     "brisket": {
+      "pct": 3,
+      "basis": "estimate"
+     },
+     "shanks": {
+      "pct": 6,
+      "basis": "estimate"
+     }
+    },
+    "uk": {
+     "haunch": {
+      "pct": 40,
+      "basis": "estimate"
+     },
+     "shoulder": {
+      "pct": 20,
+      "basis": "estimate"
+     },
+     "saddle": {
+      "pct": 10,
+      "basis": "estimate"
+     },
+     "best_end": {
+      "pct": 4,
+      "basis": "estimate"
+     },
+     "fillet": {
+      "pct": 2,
+      "basis": "estimate"
+     },
+     "neck": {
+      "pct": 8,
+      "basis": "estimate"
+     },
+     "breast": {
+      "pct": 10,
+      "basis": "estimate"
+     },
+     "shin": {
+      "pct": 6,
+      "basis": "estimate"
+     }
+    }
+   },
+   "estimateNote": "No study we found splits deer yield by cut, so these shares are rough guides. The total comes from the Ohio data."
+  },
+  "chicken": {
+   "base": "carcass",
+   "weightLb": 5,
+   "baseNote": "A 5 lb (2.3 kg) chilled broiler carcass, ready to cook.",
+   "sources": [
+    "uwbird"
+   ],
+   "maps": {
+    "all": {
+     "breast": {
+      "pct": 28,
+      "basis": "split",
+      "note": "The breast quarter (breast, tender and half the back) is 40% of the carcass."
+     },
+     "tender": {
+      "pct": 5,
+      "basis": "split",
+      "note": "The breast quarter (breast, tender and half the back) is 40% of the carcass."
+     },
+     "back": {
+      "pct": 15,
+      "basis": "split",
+      "note": "Split between the breast quarter (40%) and the thigh with its back portion (32%)."
+     },
+     "thigh": {
+      "pct": 24,
+      "basis": "split",
+      "note": "The thigh with its back portion is 32% of the carcass."
+     },
+     "drumstick": {
+      "pct": 16,
+      "basis": "source"
+     },
+     "drumette": {
+      "pct": 5,
+      "basis": "split",
+      "note": "The whole wing is 12% of the carcass."
+     },
+     "flat": {
+      "pct": 4,
+      "basis": "split",
+      "note": "The whole wing is 12% of the carcass."
+     },
+     "wingtip": {
+      "pct": 3,
+      "basis": "split",
+      "note": "The whole wing is 12% of the carcass."
+     },
+     "neck": {
+      "pct": null,
+      "basis": "source",
+      "note": "Packed with the giblets, not part of the ready-to-cook carcass."
+     },
+     "feet": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    }
+   }
+  }
+ }
+}

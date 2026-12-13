@@ -22,6 +22,9 @@ struct SceneState: Equatable {
     var selectedCuts: Set<String> = []
     var flashCut: String? = nil
     var look: ModelLook = .real
+    /// Cut-it-yourself: the knife line to trace, and which pieces of a primal are cut free.
+    var cut: CutGuide? = nil
+    var cutPieces: CutPieceLayout? = nil
 }
 
 final class FitSCNView: SCNView {
@@ -44,6 +47,7 @@ struct AnimalSceneView: UIViewRepresentable {
     var state: SceneState
     var onTap: (TapResult?) -> Void
     var onDebug: ((String) -> Void)? = nil
+    var onCut: ((CutEvent) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -62,6 +66,8 @@ struct AnimalSceneView: UIViewRepresentable {
         context.coordinator.view = view
         context.coordinator.onTap = onTap
         context.coordinator.onDebug = onDebug
+        context.coordinator.cutter.install(on: view)
+        context.coordinator.cutter.onEvent = onCut
         context.coordinator.rebuild(animal: animal, map: map)
         context.coordinator.apply(state, animated: false)
         return view
@@ -71,6 +77,7 @@ struct AnimalSceneView: UIViewRepresentable {
         let c = context.coordinator
         c.onTap = onTap
         c.onDebug = onDebug
+        c.cutter.onEvent = onCut
         if c.animalId != animal.id || c.mapId != map.id {
             c.rebuild(animal: animal, map: map)
             c.apply(state, animated: false)
@@ -87,6 +94,7 @@ struct AnimalSceneView: UIViewRepresentable {
         var lastState: SceneState?
         var onTap: ((TapResult?) -> Void)?
         var onDebug: ((String) -> Void)?
+        let cutter = CutTracker()
         private var map: CutMap?
         private var cameraNode = SCNNode()
         private var needsFit = true
@@ -114,6 +122,7 @@ struct AnimalSceneView: UIViewRepresentable {
             cameraNode.camera = cam
             b.scene.rootNode.addChildNode(cameraNode)
             view.scene = b.scene
+            cutter.attach(to: b.scene)
             if let keepCamera {
                 cameraNode.simdTransform = keepCamera
                 needsFit = false
@@ -368,6 +377,7 @@ struct AnimalSceneView: UIViewRepresentable {
                     }
                 }
             }
+            cutter.update(st, built: b, pieces: st.breakPart.flatMap { pieceCache[$0] } ?? [])
             SCNTransaction.commit()
             lastState = st
         }

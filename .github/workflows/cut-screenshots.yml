@@ -1,0 +1,71 @@
+name: Cut-it-yourself screenshots
+
+# Builds the app for the simulator and captures the cutting mode and yield screens.
+# Screenshots go to the ci-cut-screenshots branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ButcherBoard.xcodeproj -scheme ButcherBoard -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | head -60; exit 1; }
+      - name: Validate data
+        run: python3 tools/validate.py
+      - name: Boot simulator and capture
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16 Pro') or x['name'].startswith('iPhone 16')))")
+          echo "Device $DEVICE"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/ButcherBoard.app
+          mkdir -p shots
+          shot () {
+            name=$1; shift
+            xcrun simctl terminate "$DEVICE" com.oompagoompa.butcherboard 2>/dev/null || true
+            xcrun simctl launch "$DEVICE" com.oompagoompa.butcherboard "$@"
+            sleep 9
+            xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
+          }
+          shot c01-beef-cut-start -look real -openAnimal beef -cutMode carcass -cutProgress 0.4
+          shot c02-beef-cut-step3 -look real -openAnimal beef -cutMode carcass -cutStep 3 -cutProgress 0.3
+          shot c03-beef-cut-step3-done -look real -openAnimal beef -cutMode carcass -cutStep 3 -cutStage done
+          shot c04-beef-cut-summary -look real -openAnimal beef -cutMode carcass -cutStep 99
+          shot c05-loin-cut-start -look real -openAnimal beef -cutMode loin -cutProgress 0.5
+          shot c06-loin-cut-done -look real -openAnimal beef -cutMode loin -cutStep 1 -cutStage done
+          shot c07-loin-slicing -look real -openAnimal beef -cutMode loin -cutStage slicing -cutProgress 0.4
+          shot c08-loin-summary -look real -openAnimal beef -cutMode loin -cutStep 99
+          shot c09-pork-cut -look real -openAnimal pork -cutMode carcass -cutStep 1 -cutProgress 0.5
+          shot c10-chicken-cut -look real -openAnimal chicken -cutMode carcass -cutStep 1 -cutProgress 0.5
+          shot c11-lamb-rack-cut -look real -openAnimal lamb -cutMode rack -cutProgress 0.5
+          shot c12-deer-cut-done -look real -openAnimal deer -cutMode carcass -cutStep 2 -cutStage done
+          shot c13-chuck-yield -look real -openAnimal beef -selectPart chuck
+          shot c14-tbone-yield -look real -openAnimal beef -retail loin -cut "T-bone steak"
+          shot c15-yield-info -look real -openAnimal beef -showInfo
+          shot c17-chuck-detail -look real -openAnimal beef -openPart chuck
+          shot c16-pork-cut-done -look real -openAnimal pork -cutMode carcass -cutStep 2 -cutStage done
+          xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
+      - name: Publish screenshots to the ci-cut-screenshots branch
+        run: |
+          sips -Z 1100 shots/*.png >/dev/null
+          cd shots
+          git init -q
+          git checkout -q -b ci-cut-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Cut screenshots for ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-cut-screenshots

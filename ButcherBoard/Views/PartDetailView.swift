@@ -85,6 +85,8 @@ private struct PartDetailContent: View {
                 VStack(alignment: .leading, spacing: 14) {
                     header
 
+                    PartYieldBlock(animal: animal, map: map, part: part)
+
                     if part.hasPieces { breakdownSection }
 
                     InfoBlock(title: "Where it is", icon: "mappin.and.ellipse", text: part.location)

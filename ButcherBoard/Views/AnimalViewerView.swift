@@ -26,6 +26,7 @@ struct AnimalViewerView: View {
     @State private var cutSheet: RetailCutRef?
     @State private var closeup: RetailCutRef?
     @State private var debugText = ""
+    @State private var cutSession: CutSession?
 
     private var map: CutMap { animal.map(for: settings.standard) }
 
@@ -59,6 +60,17 @@ struct AnimalViewerView: View {
         if let q = quiz, let t = q.revealTarget {
             if q.byCut { st.selectedCuts = [t] } else { st.highlighted = [t] }
         }
+        if let cs = cutSession {
+            st.selected = nil
+            st.highlighted = []
+            st.removedNow = []
+            st.removedPast = []
+            st.selectedCuts = []
+            st.xray = false
+            st.flash = nil
+            st.flashCut = nil
+            cs.apply(to: &st, internalParts: internalParts)
+        }
         return st
     }
 
@@ -66,7 +78,7 @@ struct AnimalViewerView: View {
         ZStack {
             AnimalSceneView(animal: animal, map: map, state: sceneState, onTap: { result in
                 handleTap(result)
-            }, onDebug: LaunchArgs.has("-debug") ? { debugText = $0 } : nil)
+            }, onDebug: LaunchArgs.has("-debug") ? { debugText = $0 } : nil, onCut: { handleCut($0) })
             .ignoresSafeArea(edges: .bottom)
             if !debugText.isEmpty {
                 Text(debugText).font(.system(size: 10, design: .monospaced)).padding(4)
@@ -134,6 +146,28 @@ struct AnimalViewerView: View {
                     }
                 }
             }
+            if LaunchArgs.has("-showInfo") { showInfo = true }
+            if let mode = LaunchArgs.value("-cutMode") {
+                startCut(mode == "carcass" ? nil : mode)
+                if var cs = cutSession {
+                    if let n = LaunchArgs.value("-cutStep").flatMap(Int.init) {
+                        for _ in 0..<min(n, cs.steps.count) {
+                            if cs.stage != .done { cs.finishCut() }
+                            cs.next()
+                        }
+                    }
+                    switch LaunchArgs.value("-cutStage") {
+                    case "done": cs.finishCut()
+                    case "slicing": cs.finishCut(); cs.startSlicing()
+                    default: break
+                    }
+                    if let d = LaunchArgs.value("-cutProgress").flatMap(Double.init) {
+                        cs.demo = d
+                        cs.progress = d
+                    }
+                    cutSession = cs
+                }
+            }
         }
         .animation(.easeInOut(duration: 0.2), value: toast)
         .animation(.easeInOut(duration: 0.2), value: showExplode)
@@ -157,6 +191,9 @@ struct AnimalViewerView: View {
                         .overlay(Capsule().stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
                 }
                 .buttonStyle(.plain)
+                if cutSession != nil {
+                    PillToggle(title: "Cutting", icon: "scissors", isOn: true) { exitCut() }
+                } else {
                 if breakPart == nil {
                     PillToggle(title: "X-ray", icon: "eye", isOn: xray) { xray.toggle() }
                     PillToggle(title: "Bones", icon: "figure.stand", isOn: bones) { bones.toggle() }
@@ -166,6 +203,7 @@ struct AnimalViewerView: View {
                     showExplode.toggle()
                     if !showExplode { explode = 0 } else if explode == 0 { explode = 0.6 }
                 }
+                PillToggle(title: "Cut it", icon: "scissors", isOn: false) { startCut(breakPart) }
                 if breakPart == nil {
                     PillToggle(title: "Breakdown", icon: "list.number", isOn: breakdownIndex != nil) {
                         quiz = nil
@@ -176,9 +214,10 @@ struct AnimalViewerView: View {
                 PillToggle(title: "Quiz", icon: "questionmark.circle", isOn: quiz != nil) {
                     if quiz == nil { beginQuiz() } else { endQuiz() }
                 }
+                }
                 PillToggle(title: "Reset", icon: "arrow.counterclockwise", isOn: false) {
                     resetToken += 1
-                    if breakPart == nil {
+                    if breakPart == nil && cutSession == nil {
                         explode = 0
                         showExplode = false
                     }
@@ -191,7 +230,13 @@ struct AnimalViewerView: View {
 
     @ViewBuilder private var bottomPanel: some View {
         Group {
-            if let q = quiz {
+            if cutSession != nil {
+                CutPanel(session: Binding(get: { cutSession ?? CutSession(partId: nil, steps: []) },
+                                          set: { cutSession = $0 }),
+                         animal: animal, map: map,
+                         onExit: { exitCut() },
+                         onCutPrimal: { startCut($0) })
+            } else if let q = quiz {
                 quizPanel(q)
             } else if let bp = breakPart, let part = map.part(bp) {
                 retailPanel(part)
@@ -245,6 +290,7 @@ struct AnimalViewerView: View {
                 Button { selected = nil } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
             }
             TendernessView(value: part.tenderness)
+            PartYieldLine(animal: animal, map: map, partId: part.id)
             Text(part.location).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
             HStack(spacing: 8) {
                 if part.hasPieces {
@@ -288,6 +334,7 @@ struct AnimalViewerView: View {
             }
             if let cut = selectedCut {
                 RetailCutSummary(animal: animal, map: map, part: part, name: cut, standard: settings.standard)
+                PieceYieldLine(animal: animal, map: map, part: part, name: cut)
                 HStack {
                     if let i = names.firstIndex(of: cut) {
                         Button { selectedCut = names[(i - 1 + names.count) % names.count] } label: { Image(systemName: "chevron.left") }
@@ -356,12 +403,21 @@ struct AnimalViewerView: View {
                         }
                     }
                 }
-                Button {
-                    selectedCut = names.first
-                } label: {
-                    Label("Step through", systemImage: "play.fill").font(.subheadline.weight(.semibold))
+                HStack {
+                    Button {
+                        selectedCut = names.first
+                    } label: {
+                        Label("Step through", systemImage: "play.fill").font(.subheadline.weight(.semibold))
+                    }
+                    .buttonStyle(.bordered)
+                    Button {
+                        startCut(part.id)
+                    } label: {
+                        Label("Cut it yourself", systemImage: "scissors").font(.subheadline.weight(.semibold))
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.accent)
                 }
-                .buttonStyle(.borderedProminent)
             }
         }
     }
@@ -443,6 +499,56 @@ struct AnimalViewerView: View {
         selectedCut = nil
         showExplode = true
         explode = 0.45
+    }
+
+    // MARK: Cut it yourself
+
+    /// Starts cutting the whole animal (nil) or one primal into retail cuts.
+    private func startCut(_ partId: String?) {
+        quiz = nil
+        breakdownIndex = nil
+        selected = nil
+        selectedCut = nil
+        flash = nil
+        flashCut = nil
+        let steps: [CutStep]
+        if let pid = partId, let part = map.part(pid), part.hasPieces {
+            steps = CutPlanner.primalSteps(animal: animal, map: map, part: part)
+            breakPart = pid
+            showExplode = false
+            explode = 0
+        } else {
+            steps = CutPlanner.carcassSteps(animal: animal, map: map)
+            breakPart = nil
+            showExplode = false
+            explode = 0
+        }
+        guard !steps.isEmpty else {
+            showToast("Nothing to cut here.")
+            return
+        }
+        withAnimation { cutSession = CutSession(partId: breakPart, steps: steps) }
+    }
+
+    private func exitCut() {
+        let pid = cutSession?.partId
+        withAnimation { cutSession = nil }
+        if pid != nil {
+            showExplode = true
+            explode = 0.45
+        } else {
+            breakPart = nil
+        }
+    }
+
+    private func handleCut(_ event: CutEvent) {
+        guard cutSession != nil else { return }
+        switch event {
+        case .progress(let p):
+            cutSession?.progress = p
+        case .finished:
+            withAnimation { cutSession?.finishCut() }
+        }
     }
 
     private func exitRetail() {
@@ -661,6 +767,7 @@ struct AnimalInfoSheet: View {
                         Text("Ground \(animal.name.lowercased()): \(settings.tempUnit.format(71))")
                     }
                 }
+                YieldOverviewSection(animal: animal, map: map)
                 Section("How to use the 3D view") {
                     Label("Drag to spin 360°, pinch to zoom, two fingers to pan.", systemImage: "hand.draw")
                     Label("Tap a primal, then Retail cuts to break it into steaks, roasts, bones and trim.", systemImage: "square.split.diagonal.2x2")
@@ -668,6 +775,7 @@ struct AnimalInfoSheet: View {
                     Label("X-ray reveals internal muscles like the tenderloin and the ribs under the belly.", systemImage: "eye")
                     Label("Bones shows the skeleton landmarks used to make cuts.", systemImage: "figure.stand")
                     Label("Breakdown walks through the carcass cutting order step by step.", systemImage: "list.number")
+                    Label("Cut it lets you do the breakdown yourself: drag along the yellow line on the model to make each cut. Inside a primal it cuts out the retail cuts and slices steaks.", systemImage: "scissors")
                     Label("Quiz works on the whole animal, or inside a primal for retail cuts.", systemImage: "questionmark.circle")
                 }
             }
