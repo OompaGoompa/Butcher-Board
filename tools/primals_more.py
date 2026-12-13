@@ -99,6 +99,47 @@ def export(W, H, canvases, **extra):
     return r
 
 
+def trim_fat(C, full, cap, seam=0.35, silver=None, keep=None, skip=()):
+    """Trim a canvas the way a butcher would: a thin fat cap on the outside, thin seams between
+    muscles, and the thick pockets of leftover fat turned into the neighbouring muscle.
+
+    cap: fat cap thickness (cm) left on the outside. seam: half-width of fat seams that stay.
+    silver: area where the outside gets silverskin instead of fat. keep: area whose fat stays as is.
+    skip: pieces left untouched (bones and cartilage)."""
+    grades = {}
+    for piece, mat, grade, g, spans in C.layers:
+        if mat == "meat":
+            grades.setdefault(piece, {}).setdefault(grade, 0.0)
+            grades[piece][grade] += g.area
+    skin = band(full, cap)
+    out = []
+    for piece, mat, grade, g, spans in C.layers:
+        if mat != "fat" or piece in skip:
+            out.append((piece, mat, grade, g, spans))
+            continue
+        kept = clean(g.intersection(keep)) if keep is not None else Polygon()
+        g = clean(g.difference(keep)) if keep is not None else g
+        outer = clean(g.intersection(skin))
+        inner = clean(g.difference(skin))
+        bulk = clean(inner.buffer(-seam).buffer(seam).intersection(inner)) if not inner.is_empty else Polygon()
+        seams = clean(inner.difference(bulk)) if not bulk.is_empty else inner
+        if silver is not None and not outer.is_empty:
+            sv = clean(outer.intersection(silver))
+            outer = clean(outer.difference(silver))
+            if not sv.is_empty:
+                out.append((piece, "silver", None, clean(sv.intersection(band(full, min(cap, 0.25)))), spans))
+                rest = clean(sv.difference(band(full, min(cap, 0.25))))
+                if not rest.is_empty:
+                    bulk = clean(unary_union([bulk, rest]))
+        for gg, m in ((kept, "fat"), (outer, "fat"), (seams, "fat")):
+            if not gg.is_empty:
+                out.append((piece, m, None, gg, spans))
+        if not bulk.is_empty:
+            gr = grades.get(piece)
+            out.append((piece, "meat", max(gr, key=gr.get) if gr else "lean", bulk, spans))
+    C.layers = [l for l in out if not l[3].is_empty]
+
+
 def half_body(W, H):
     return ell(0, 0, W, H).intersection(box(0, -2 * H, 2 * W, 2 * H))
 
@@ -241,6 +282,10 @@ def beef_chuck(d, p):
 
     C.used = C.used.difference(outer)
     C.fill()
+    # trimmed: a thin cap along the top only, bare silverskin over the side, arm and shoulder
+    low = box(0, -2 * H, 2 * W, 22)
+    trim_fat(neck, full, 0.5, silver=low, skip=("Chine & feather bones",))
+    trim_fat(C, full, 0.5, silver=low, skip=("Chine & feather bones", "Chuck short ribs"))
     return export(W, H, [neck, C], tip=False)
 
 
@@ -290,6 +335,9 @@ def beef_brisket(d, p):
     C.layers = []
     for piece, mat, grade, geom, spans in rest:
         C.layers.append((piece, mat, grade, geom, spans))
+    # trimmed to about a quarter inch of fat; the seam between point and flat stays
+    trim_fat(C, full, 0.6, keep=point.buffer(1.0).difference(point), silver=box(9.0, -2 * H, 2 * W, 2 * H),
+             skip=("Breastbone & cartilage",))
     return export(W, H, [C], tip=False)
 
 
@@ -356,6 +404,8 @@ def beef_hip_torso(d, p):
     C.paint(ell(12.5, 6.0, 3.6, 8.0).intersection(full.buffer(-1.6)), "meat", "med", INS, gap=0.35)
     C.used = C.used.difference(fat)
     C.fill()
+    # fat cap over the top of the rump only; the round below shows lean under silverskin
+    trim_fat(C, full, 0.6, silver=box(0, -2 * H, 2 * W, 24), skip=("Aitch bone & tail bones",))
     return export(W, H, [C], tip=False)
 
 
@@ -416,19 +466,9 @@ def beef_round_leg(d, p):
             M("Inside round", (T0, T1)), gap=0.4)
     C.used = C.used.difference(fat)
     C.fill(mat="fat")
-    # the inside of the leg (where the legs meet) has silverskin, not fat
-    out = []
-    for piece, mat, grade, g, spans in C.layers:
-        if mat == "fat":
-            a = clean(g.intersection(box(-2 * W, -2 * H, -W * 0.55, 2 * H)).intersection(band(full, 0.6)))
-            b = clean(g.difference(a)) if not a.is_empty else g
-            if not a.is_empty:
-                out.append((piece, "silver", None, a, spans))
-            if not b.is_empty:
-                out.append((piece, mat, grade, b, spans))
-        else:
-            out.append((piece, mat, grade, g, spans))
-    C.layers = out
+    # trimmed: a thin cap on the outside of the leg, silverskin on the inside where the legs meet
+    trim_fat(C, full, 0.5, silver=box(-2 * W, -2 * H, 2 * W, 2 * H).difference(box(W * 0.35, 0, 2 * W, 2 * H)),
+             skip=("Round bone (femur)",))
     return export(W, H, [C], tip=False, loft="hindleg")
 
 
