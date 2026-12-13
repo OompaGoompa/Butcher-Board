@@ -241,7 +241,7 @@ def beef_chuck(d, p):
 
     C.used = C.used.difference(outer)
     C.fill()
-    return export(W, H, [neck, C], tip=True)
+    return export(W, H, [neck, C], tip=False)
 
 
 # ------------------------------------------------------------------ beef brisket and flank (body wall)
