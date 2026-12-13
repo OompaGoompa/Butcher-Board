@@ -403,8 +403,17 @@ struct AnimalSceneView: UIViewRepresentable {
                 Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, cam: cam, tip: Self.smooth((e - 0.04) / 0.36), e: e)
                 if let onDebug, let pov = view?.pointOfView {
                     let p = pov.simdWorldPosition, f = pov.simdWorldFront
-                    let msg = String(format: "shelf %@ cam=(%.2f,%.2f,%.2f) pov=(%.2f,%.2f,%.2f) front=(%.2f,%.2f,%.2f) isCam=%d",
+                    var msg = String(format: "shelf %@ cam=(%.2f,%.2f,%.2f) pov=(%.2f,%.2f,%.2f) front=(%.2f,%.2f,%.2f) isCam=%d",
                                      bp, cam.x, cam.y, cam.z, p.x, p.y, p.z, f.x, f.y, f.z, pov === cameraNode ? 1 : 0)
+                    let spots = Self.shelfPlan(nodes, lo: bb.0, hi: bb.1, cam: cam, grow: 1)
+                    msg += " n=\(spots.count)"
+                    for sp in spots.prefix(4) {
+                        let w = sp.slab.node.simdWorldPosition
+                        let par = sp.slab.node.parent?.simdWorldPosition ?? .zero
+                        msg += String(format: "\nT(%.2f,%.2f,%.2f) W(%.2f,%.2f,%.2f) P(%.2f,%.2f,%.2f) N(%.2f,%.2f,%.2f) %@",
+                                      sp.pos.x, sp.pos.y, sp.pos.z, w.x, w.y, w.z, par.x, par.y, par.z,
+                                      sp.node.simdPosition.x, sp.node.simdPosition.y, sp.node.simdPosition.z, sp.node.pieceName)
+                    }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2) { onDebug(msg) }
                 }
             }

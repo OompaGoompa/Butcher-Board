@@ -1,16 +1,12 @@
 name: Cut-it-yourself screenshots
-
 # Builds the app for the simulator and captures the cutting mode and yield screens.
 # Screenshots go to the ci-cut-screenshots branch.
-
 on:
   workflow_dispatch:
   push:
     branches: [cut-it-yourself]
-
 permissions:
   contents: write
-
 jobs:
   screenshots:
     runs-on: macos-15
@@ -42,17 +38,8 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
-          shot p01-beef-rib -look real -openAnimal beef -retail rib
-          shot p02-beef-loin -look real -openAnimal beef -retail loin
-          shot p03-beef-sirloin -look real -openAnimal beef -retail sirloin
-          shot p04-veal-loin -look real -openAnimal veal -retail loin
-          shot p05-pork-loin -look real -openAnimal pork -retail loin
-          shot p06-lamb-rack -look real -openAnimal lamb -retail rack
-          shot p07-lamb-loin -look real -openAnimal lamb -retail loin
           shot p08-deer-backstrap -look real -openAnimal deer -retail backstrap
           shot d1-deer-debug -look real -openAnimal deer -retail backstrap -debug
-          shot d2-lamb-rack-debug -look real -openAnimal lamb -retail rack -debug
-          shot d3-lamb-loin-debug -look real -openAnimal lamb -retail loin -debug
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |
