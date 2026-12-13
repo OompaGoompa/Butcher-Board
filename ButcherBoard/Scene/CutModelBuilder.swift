@@ -59,7 +59,7 @@ enum CutModelBuilder {
         var nrm: UIImage?
         var bump: CGFloat = 0.6
         switch mat {
-        case "fat" where animalId == "chicken", "skin" where animalId == "chicken":
+        case "fat" where Species.kind(animalId) == "chicken", "skin" where Species.kind(animalId) == "chicken":
             // poultry fat sits under the skin as a thin yellow layer: draw both as smooth skin
             img = TextureLibrary.image("chicken_skin")
             nrm = TextureLibrary.normal("chicken_skin")
@@ -69,8 +69,8 @@ enum CutModelBuilder {
             spec = 0.3
             shine = 0.45
         case "fat":
-            img = TextureLibrary.fat(animalId == "chicken" ? "pork" : animalId)
-            nrm = TextureLibrary.normal(TextureLibrary.fatName(animalId == "chicken" ? "pork" : animalId))
+            img = TextureLibrary.fat(Species.kind(animalId) == "chicken" ? "pork" : animalId)
+            nrm = TextureLibrary.normal(TextureLibrary.fatName(Species.kind(animalId) == "chicken" ? "pork" : animalId))
             bump = 0.45
             scale = 9
             fallback = UIColor(red: 0.95, green: 0.9, blue: 0.78, alpha: 1)
@@ -78,7 +78,7 @@ enum CutModelBuilder {
         case "bone":
             // sawn face shows spongy bone and marrow; the sides are the bone's outside
             img = face ? TextureLibrary.boneCut(animalId) : TextureLibrary.boneOuter
-            nrm = TextureLibrary.normal(face ? (animalId == "chicken" ? "bone_cut_chicken" : "bone_cut") : "bone_outer")
+            nrm = TextureLibrary.normal(face ? (Species.kind(animalId) == "chicken" ? "bone_cut_chicken" : "bone_cut") : "bone_outer")
             bump = face ? 0.8 : 0.6
             scale = 8
             fallback = UIColor(red: 0.92, green: 0.88, blue: 0.78, alpha: 1)
@@ -96,7 +96,7 @@ enum CutModelBuilder {
             spec = 0.55
             shine = 0.7
         case "skin":
-            img = animalId == "chicken" ? TextureLibrary.image("chicken_skin") : TextureLibrary.image("pork_rind")
+            img = Species.kind(animalId) == "chicken" ? TextureLibrary.image("chicken_skin") : TextureLibrary.image("pork_rind")
             scale = 8
             fallback = UIColor(red: 0.93, green: 0.8, blue: 0.7, alpha: 1)
             spec = 0.2

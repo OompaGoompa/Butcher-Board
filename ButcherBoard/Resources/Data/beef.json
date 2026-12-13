@@ -655,6 +655,19 @@
        "form": "steak"
       },
       {
+       "name": "Vegas strip steak",
+       "aka": [
+        "Vegas strip"
+       ],
+       "method": "Grill",
+       "note": "A newer steak from a chuck muscle that usually goes to grind; looks and eats like a small strip steak.",
+       "model": "beef_flat_iron",
+       "form": "steak",
+       "made": [
+        "Stewing beef & ground chuck"
+       ]
+      },
+      {
        "name": "Shoulder pot roast",
        "aka": [
         "Clod roast",

@@ -1,0 +1,3989 @@
+{
+ "id": "goat",
+ "name": "Goat",
+ "icon": "🐐",
+ "summary": "Goat is broken on the same lines as lamb: neck, shoulder, rack, loin, leg, breast and shanks. Goats lay down very little outside fat, so the carcass is lean and the meat dries out with dry heat. A lot of goat is sold bone-in, cut into cubes for curry and stew, and young kid goat is roasted whole.",
+ "safeTempC": 63,
+ "body": {
+  "xFront": 0.7,
+  "xRear": -0.7,
+  "profile": [
+   [
+    0.0,
+    0.09,
+    0.13,
+    1.01
+   ],
+   [
+    0.1,
+    0.14,
+    0.215,
+    0.955
+   ],
+   [
+    0.22,
+    0.21,
+    0.295,
+    0.895
+   ],
+   [
+    0.45,
+    0.235,
+    0.295,
+    0.875
+   ],
+   [
+    0.7,
+    0.235,
+    0.28,
+    0.88
+   ],
+   [
+    0.88,
+    0.21,
+    0.27,
+    0.9
+   ],
+   [
+    0.96,
+    0.15,
+    0.215,
+    0.915
+   ],
+   [
+    1.0,
+    0.04,
+    0.105,
+    0.925
+   ]
+  ]
+ },
+ "bones": {
+  "ribT": [
+   0.22,
+   0.6
+  ],
+  "ribCount": 13,
+  "pelvisT": 0.86,
+  "scapulaT": 0.25
+ },
+ "shapes": [
+  {
+   "slot": "head",
+   "kind": "loft",
+   "knots": [
+    [
+     0.68,
+     1.1,
+     0,
+     0.075,
+     0.08
+    ],
+    [
+     0.78,
+     1.2,
+     0,
+     0.075,
+     0.085
+    ],
+    [
+     0.86,
+     1.17,
+     0,
+     0.065,
+     0.075
+    ],
+    [
+     0.95,
+     1.08,
+     0,
+     0.048,
+     0.058
+    ],
+    [
+     1.02,
+     1.0,
+     0,
+     0.036,
+     0.042
+    ],
+    [
+     1.05,
+     0.97,
+     0,
+     0.028,
+     0.028
+    ]
+   ]
+  },
+  {
+   "slot": "head",
+   "kind": "loft",
+   "knots": [
+    [
+     0.8,
+     1.19,
+     0.06,
+     0.026,
+     0.012
+    ],
+    [
+     0.82,
+     1.11,
+     0.12,
+     0.03,
+     0.01
+    ],
+    [
+     0.84,
+     1.03,
+     0.14,
+     0.006,
+     0.004
+    ]
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "horn",
+   "kind": "loft",
+   "knots": [
+    [
+     0.82,
+     1.24,
+     0.035,
+     0.018,
+     0.018
+    ],
+    [
+     0.79,
+     1.31,
+     0.05,
+     0.015,
+     0.015
+    ],
+    [
+     0.73,
+     1.36,
+     0.07,
+     0.011,
+     0.011
+    ],
+    [
+     0.67,
+     1.36,
+     0.085,
+     0.005,
+     0.005
+    ]
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "eye",
+   "kind": "ellipsoid",
+   "c": [
+    0.9,
+    1.155,
+    0.058
+   ],
+   "r": [
+    0.018,
+    0.015,
+    0.012
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "nose",
+   "kind": "ellipsoid",
+   "c": [
+    1.055,
+    0.975,
+    0
+   ],
+   "r": [
+    0.011,
+    0.022,
+    0.025
+   ]
+  },
+  {
+   "slot": "dewlap",
+   "kind": "loft",
+   "knots": [
+    [
+     1.0,
+     0.99,
+     0,
+     0.018,
+     0.018
+    ],
+    [
+     0.99,
+     0.92,
+     0,
+     0.016,
+     0.014
+    ],
+    [
+     0.97,
+     0.86,
+     0,
+     0.006,
+     0.006
+    ]
+   ]
+  },
+  {
+   "slot": "foreleg_lower",
+   "kind": "loft",
+   "knots": [
+    [
+     0.35,
+     0.36,
+     0.13,
+     0.04,
+     0.045
+    ],
+    [
+     0.352,
+     0.31,
+     0.13,
+     0.038,
+     0.04
+    ],
+    [
+     0.355,
+     0.2,
+     0.13,
+     0.025,
+     0.025
+    ],
+    [
+     0.358,
+     0.09,
+     0.13,
+     0.024,
+     0.024
+    ],
+    [
+     0.36,
+     0.065,
+     0.13,
+     0.03,
+     0.03
+    ],
+    [
+     0.37,
+     0.04,
+     0.13,
+     0.026,
+     0.026
+    ]
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hindleg_lower",
+   "kind": "loft",
+   "knots": [
+    [
+     -0.56,
+     0.37,
+     0.13,
+     0.04,
+     0.05
+    ],
+    [
+     -0.555,
+     0.3,
+     0.13,
+     0.03,
+     0.035
+    ],
+    [
+     -0.545,
+     0.18,
+     0.13,
+     0.024,
+     0.024
+    ],
+    [
+     -0.535,
+     0.09,
+     0.13,
+     0.024,
+     0.024
+    ],
+    [
+     -0.53,
+     0.065,
+     0.13,
+     0.03,
+     0.03
+    ],
+    [
+     -0.52,
+     0.04,
+     0.13,
+     0.026,
+     0.026
+    ]
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hindleg_lower",
+   "kind": "ellipsoid",
+   "c": [
+    -0.585,
+    0.38,
+    0.13
+   ],
+   "r": [
+    0.025,
+    0.035,
+    0.028
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hoof",
+   "kind": "ellipsoid",
+   "c": [
+    0.385,
+    0.024,
+    0.114
+   ],
+   "r": [
+    0.04,
+    0.027,
+    0.016
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hoof",
+   "kind": "ellipsoid",
+   "c": [
+    0.385,
+    0.024,
+    0.146
+   ],
+   "r": [
+    0.04,
+    0.027,
+    0.016
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hoof",
+   "kind": "ellipsoid",
+   "c": [
+    -0.5,
+    0.024,
+    0.114
+   ],
+   "r": [
+    0.04,
+    0.027,
+    0.016
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "hoof",
+   "kind": "ellipsoid",
+   "c": [
+    -0.5,
+    0.024,
+    0.146
+   ],
+   "r": [
+    0.04,
+    0.027,
+    0.016
+   ],
+   "mirror": true
+  },
+  {
+   "slot": "tail",
+   "kind": "loft",
+   "knots": [
+    [
+     -0.69,
+     1.05,
+     0,
+     0.025,
+     0.02
+    ],
+    [
+     -0.72,
+     1.12,
+     0,
+     0.02,
+     0.016
+    ],
+    [
+     -0.73,
+     1.17,
+     0,
+     0.008,
+     0.006
+    ]
+   ]
+  }
+ ],
+ "yieldInfo": {
+  "start": "Live weight",
+  "stages": [
+   {
+    "label": "Hanging (carcass) weight",
+    "pct": [
+     40,
+     56
+    ],
+    "note": "Dressing percentage (Oklahoma State Extension). Goats carry much of their fat inside, around the organs."
+   },
+   {
+    "label": "Take-home meat",
+    "pct": [
+     63,
+     68
+    ],
+    "note": "Wholesale cuts as a share of hot carcass weight (Oklahoma State Extension). Grinding and boning change it."
+   }
+  ]
+ },
+ "maps": [
+  {
+   "id": "na",
+   "standards": [
+    "CA",
+    "US"
+   ],
+   "note": "Canada and the US use shoulder, rack, loin and leg as the four main goat primals, with breast, flank, shanks and neck as the lower-value cuts.",
+   "slots": {},
+   "parts": [
+    {
+     "id": "neck",
+     "names": {
+      "CA": "Neck",
+      "US": "Neck (part of Shoulder)"
+     },
+     "group": "neck",
+     "location": "Neck in front of the shoulder.",
+     "separation": "Cut off in front of the first rib (in the US it's usually left on the square-cut shoulder).",
+     "bones": "Neck vertebrae.",
+     "uses": "Braise, stew or curry — very flavourful.",
+     "tenderness": 2,
+     "methods": [
+      "Braise",
+      "Stew",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Neck slices",
+       "aka": [
+        "Neck rosettes"
+       ],
+       "method": "Braise",
+       "note": "Cross-cut through the bone.",
+       "model": "lamb_neck_slice",
+       "form": "steak"
+      },
+      {
+       "name": "Neck fillet",
+       "aka": [],
+       "method": "Grill",
+       "note": "Boneless upper neck — surprisingly tender.",
+       "model": "lamb_neck_slice",
+       "form": "steak"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.12,
+          0
+         ],
+         [
+          0.12,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "how": "Bone out the top of the neck in one piece.",
+       "cut": "Neck fillet",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.12,
+          0
+         ],
+         [
+          0.12,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "sliceT": 0.03,
+       "cut": "Neck slices",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.12,
+          0.4
+         ],
+         [
+          0.12,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Neck slices",
+       "tex": "med"
+      }
+     ]
+    },
+    {
+     "id": "shoulder",
+     "names": {
+      "CA": "Shoulder",
+      "US": "Shoulder (Square-cut)"
+     },
+     "group": "shoulder",
+     "location": "Front shoulder over the blade.",
+     "separation": "Cut from the rack a few ribs behind the shoulder blade, and from the breast and shank below.",
+     "bones": "Shoulder blade, arm bone, first ribs.",
+     "uses": "Slow roasts, braises, kebabs and ground goat.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Braise",
+      "Slow cook",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Bone-in shoulder roast",
+       "aka": [],
+       "method": "Roast",
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
+      },
+      {
+       "name": "Blade chops",
+       "aka": [
+        "Shoulder chops"
+       ],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
+      },
+      {
+       "name": "Boneless rolled shoulder",
+       "aka": [],
+       "method": "Roast",
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
+      },
+      {
+       "name": "Ground goat",
+       "aka": [
+        "Goat mince (UK)"
+       ],
+       "method": "Grind",
+       "note": "",
+       "made": [
+        "Boneless rolled shoulder"
+       ],
+       "model": "ground",
+       "form": "pile"
+      },
+      {
+       "name": "Curry cut (bone-in cubes)",
+       "aka": [],
+       "method": "Stew",
+       "note": "Sawn through the bone into 2–3 cm pieces for curry.",
+       "model": "cubes_med",
+       "form": "pile",
+       "made": [
+        "Bone-in shoulder roast"
+       ]
+      }
+     ],
+     "tip": "Shoulder is more forgiving than leg — it stays juicy when slow-roasted well past medium.",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.12,
+          0.08
+         ],
+         [
+          0.12,
+          0
+         ],
+         [
+          0.38,
+          0
+         ],
+         [
+          0.38,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Chine bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.12,
+          0.35
+         ],
+         [
+          0.12,
+          0.08
+         ],
+         [
+          0.38,
+          0.08
+         ],
+         [
+          0.38,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "sliceT": 0.03,
+       "how": "Saw 2 cm (¾ in) chops through the blade.",
+       "cut": "Blade chops",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.12,
+          0.35
+         ],
+         [
+          0.12,
+          0.08
+         ],
+         [
+          0.38,
+          0.08
+         ],
+         [
+          0.38,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "cut": "Bone-in shoulder roast",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.12,
+          0.35
+         ],
+         [
+          0.38,
+          0.35
+         ],
+         [
+          0.38,
+          0.6
+         ],
+         [
+          0.12,
+          0.62
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Boneless rolled shoulder",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Bone-in shoulder roast",
+       "tex": "med"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Arm bone"
+      }
+     ]
+    },
+    {
+     "id": "rack",
+     "names": {
+      "CA": "Rack (Rib)",
+      "US": "Rack (Hotel Rack)"
+     },
+     "group": "rib",
+     "location": "Upper back behind the shoulder — eight ribs.",
+     "separation": "Cut from the shoulder at the front and from the loin at the last rib; split down the backbone into two racks.",
+     "bones": "Rib bones, chine and feather bones.",
+     "uses": "Premium roasts and chops.",
+     "tenderness": 5,
+     "methods": [
+      "Roast",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Frenched rack of goat",
+       "aka": [
+        "Best end (UK)"
+       ],
+       "method": "Roast",
+       "note": "Rib bones scraped clean.",
+       "made": [
+        "Rib chops",
+        "Rib bones"
+       ],
+       "model": "lamb_rack",
+       "form": "rack"
+      },
+      {
+       "name": "Rib chops",
+       "aka": [
+        "Goat cutlets (UK)",
+        "Lollipops"
+       ],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_rib_chop",
+       "form": "steak"
+      },
+      {
+       "name": "Crown roast",
+       "aka": [],
+       "method": "Roast",
+       "note": "Two racks tied in a circle.",
+       "made": [
+        "Rib chops",
+        "Rib bones"
+       ],
+       "model": "lamb_rack",
+       "form": "rack"
+      }
+     ],
+     "tip": "There's little fat on a goat rack, so leave what there is when frenching, and cook it pink.",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.38,
+          0.08
+         ],
+         [
+          0.38,
+          0
+         ],
+         [
+          0.58,
+          0
+         ],
+         [
+          0.58,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Chine & feather bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.38,
+          0.32
+         ],
+         [
+          0.38,
+          0.08
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.58,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "sliceT": 0.025,
+       "how": "Cut between each bone for cutlets, or roast the whole rack.",
+       "cut": "Rib chops",
+       "tex": "med"
+      },
+      {
+       "kind": "fat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.38,
+          0.32
+         ],
+         [
+          0.58,
+          0.32
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.38,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "how": "Removed when Frenching — score 5 cm (2 in) from the tips and scrape the bones clean.",
+       "label": "Fat cap & rib-end trim"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.38,
+          0.08
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.38,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "label": "Rib bones"
+      }
+     ]
+    },
+    {
+     "id": "loin",
+     "names": {
+      "CA": "Loin",
+      "US": "Loin"
+     },
+     "group": "loin",
+     "location": "Back between the rack and the leg.",
+     "separation": "Cut from the rack at the last rib and from the leg in front of the hip bone.",
+     "bones": "Lumbar vertebrae.",
+     "uses": "Small T-bone chops and boneless loin.",
+     "tenderness": 5,
+     "methods": [
+      "Grill",
+      "Pan-sear",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Loin chops",
+       "aka": [
+        "Mini T-bones"
+       ],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_loin_chop",
+       "form": "steak"
+      },
+      {
+       "name": "Saddle of goat",
+       "aka": [
+        "Double loin"
+       ],
+       "method": "Roast",
+       "note": "Both sides, unsplit.",
+       "made": [
+        "Loin chops",
+        "Backbone"
+       ],
+       "model": "lamb_loin_chop",
+       "form": "steak"
+      },
+      {
+       "name": "Boneless loin",
+       "aka": [
+        "Noisettes (UK)"
+       ],
+       "method": "Pan-sear",
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.58,
+          0
+         ],
+         [
+          0.78,
+          0
+         ],
+         [
+          0.7768,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.35
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.7768,
+          0.08
+         ],
+         [
+          0.766,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "sliceT": 0.03,
+       "how": "Saw 2.5–3 cm chops through the backbone.",
+       "cut": "Loin chops",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.35
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.7768,
+          0.08
+         ],
+         [
+          0.766,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.35
+         ],
+         [
+          0.766,
+          0.35
+         ],
+         [
+          0.756,
+          0.6
+         ],
+         [
+          0.58,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Boneless loin",
+       "tex": "lean"
+      }
+     ]
+    },
+    {
+     "id": "leg",
+     "names": {
+      "CA": "Leg",
+      "US": "Leg"
+     },
+     "group": "leg",
+     "location": "Hind legs and rump.",
+     "separation": "Cut from the loin just in front of the hip bone.",
+     "bones": "Hip (aitch) bone, femur, shank bones.",
+     "uses": "Roasts (bone-in or butterflied), steaks and kebabs.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Grill",
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Bone-in leg of goat",
+       "aka": [
+        "Shank half / sirloin half"
+       ],
+       "method": "Roast",
+       "note": "",
+       "model": "lamb_leg",
+       "form": "whole"
+      },
+      {
+       "name": "Butterflied leg",
+       "aka": [
+        "Boneless leg"
+       ],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_leg",
+       "form": "whole"
+      },
+      {
+       "name": "Sirloin chops",
+       "aka": [
+        "Chump chops (UK)"
+       ],
+       "method": "Grill",
+       "note": "From the front of the leg.",
+       "model": "lamb_loin_chop",
+       "form": "steak"
+      },
+      {
+       "name": "Leg steaks & kebab cubes",
+       "aka": [],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_leg_steak",
+       "form": "steak"
+      },
+      {
+       "name": "Curry goat (bone-in leg cubes)",
+       "aka": [],
+       "method": "Stew",
+       "note": "Leg sawn into bone-in cubes for curry goat.",
+       "model": "cubes_med",
+       "form": "pile",
+       "made": [
+        "Bone-in leg of goat"
+       ]
+      }
+     ],
+     "tip": "Goat legs are lean: roast to medium at most, or braise long and slow.",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.766,
+          0.35
+         ],
+         [
+          0.78,
+          0
+         ],
+         [
+          0.86,
+          0.0
+         ],
+         [
+          0.86,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Sirloin chops",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.86,
+          0.35
+         ],
+         [
+          0.86,
+          0.0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.0,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.3,
+        1
+       ],
+       "cut": "Bone-in leg of goat",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.766,
+          0.35
+         ],
+         [
+          0.78,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1.0,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.3
+       ],
+       "label": "Aitch bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.766,
+          0.35
+         ],
+         [
+          1.0,
+          0.35
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.74,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Butterflied leg",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.5,
+          0.875
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          0.125
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Butterflied leg",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0.5,
+          0.125
+         ],
+         [
+          0.5,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Leg steaks & kebab cubes",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.5,
+          0.4
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Leg steaks & kebab cubes",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.5,
+          0.6
+         ],
+         [
+          0.5,
+          0.875
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Bone-in leg of goat",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Leg bone (femur)"
+      }
+     ]
+    },
+    {
+     "id": "breast",
+     "names": {
+      "CA": "Breast",
+      "US": "Breast"
+     },
+     "group": "brisket",
+     "location": "Underside of the chest and ribs.",
+     "separation": "Cut off the shoulder and rack by a straight cut across the ribs.",
+     "bones": "Lower rib ends and breastbone.",
+     "uses": "Fatty — roll and slow-roast, or cut into riblets.",
+     "tenderness": 2,
+     "methods": [
+      "Slow cook",
+      "Braise",
+      "Smoke"
+     ],
+     "retail": [
+      {
+       "name": "Breast of goat",
+       "aka": [],
+       "method": "Slow cook",
+       "note": "Stuff and roll.",
+       "model": "lamb_breast",
+       "form": "roast"
+      },
+      {
+       "name": "Riblets",
+       "aka": [
+        "Denver ribs"
+       ],
+       "method": "Smoke",
+       "note": "",
+       "model": "lamb_breast",
+       "form": "roast"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.12,
+          0.62
+         ],
+         [
+          0.38,
+          0.6
+         ],
+         [
+          0.4,
+          0.6
+         ],
+         [
+          0.4,
+          1.0
+         ],
+         [
+          0.12,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "cut": "Breast of goat",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.6
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.4,
+          1.0
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Riblets",
+       "tex": "med"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.12,
+          0.62
+         ],
+         [
+          0.38,
+          0.6
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.12,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Rib ends & breastbone"
+      }
+     ]
+    },
+    {
+     "id": "flank",
+     "names": {
+      "CA": "Flank",
+      "US": "Flank"
+     },
+     "group": "flank",
+     "location": "Thin belly under the loin.",
+     "separation": "Cut off the loin along the belly line.",
+     "bones": "Boneless.",
+     "uses": "Ground goat and sausage.",
+     "tenderness": 1,
+     "methods": [
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Flank trim",
+       "aka": [],
+       "method": "Grind",
+       "note": "",
+       "model": "ground",
+       "form": "pile"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "trim",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.756,
+          0.6
+         ],
+         [
+          0.74,
+          1
+         ],
+         [
+          0.58,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Flank trim",
+       "tex": "med"
+      }
+     ]
+    },
+    {
+     "id": "shank",
+     "names": {
+      "CA": "Shanks",
+      "US": "Shanks (Fore & Hind)"
+     },
+     "group": "shank",
+     "location": "Lower legs.",
+     "separation": "Front shank cut off the shoulder at the elbow; hind shank off the leg at the stifle.",
+     "bones": "Shank bones.",
+     "uses": "Classic braise until falling off the bone.",
+     "tenderness": 1,
+     "methods": [
+      "Braise",
+      "Slow cook"
+     ],
+     "retail": [
+      {
+       "name": "Goat shank",
+       "aka": [],
+       "method": "Braise",
+       "note": "Hind shanks are meatier.",
+       "model": "lamb_shank",
+       "form": "whole"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Goat shank",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Goat shank",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      }
+     ]
+    },
+    {
+     "id": "tenderloin",
+     "names": {
+      "CA": "Tenderloin",
+      "US": "Tenderloin"
+     },
+     "group": "tenderloin",
+     "location": "Inside under the loin. Turn on X-ray to see it.",
+     "separation": "Very small — usually left in the loin chops.",
+     "bones": "None.",
+     "uses": "Quick sear if removed.",
+     "tenderness": 5,
+     "methods": [
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Goat tenderloin",
+       "aka": [
+        "Goat fillet (UK)"
+       ],
+       "method": "Pan-sear",
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Goat tenderloin",
+       "tex": "lean"
+      }
+     ]
+    }
+   ],
+   "breakdown": [
+    {
+     "title": "Whole carcass",
+     "detail": "Goat is often broken without splitting first — cuts go across both sides at once.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Neck off",
+     "detail": "Cut the neck off in front of the first rib.",
+     "remove": [
+      "neck"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Fore & hind saddle",
+     "detail": "Cut between the last two ribs to separate the fore saddle from the hind saddle.",
+     "remove": [],
+     "highlight": [
+      "shoulder",
+      "rack",
+      "breast"
+     ]
+    },
+    {
+     "title": "Legs off",
+     "detail": "Cut in front of the hip bone to remove the legs, then split between them.",
+     "remove": [
+      "leg"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Breast, flank & shanks",
+     "detail": "A straight cut across the ribs takes off the breast; trim off the flank; remove the shanks at the elbow and stifle.",
+     "remove": [
+      "breast",
+      "flank",
+      "shank"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Shoulder off",
+     "detail": "Cut the shoulders from the rack a few ribs behind the blade.",
+     "remove": [
+      "shoulder"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Rack & loin",
+     "detail": "Split rack from loin at the last rib, then split each down the backbone.",
+     "remove": [
+      "tenderloin"
+     ],
+     "highlight": [
+      "rack",
+      "loin"
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "part": "neck",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.12,
+        0
+       ],
+       [
+        0.12,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.12,
+        0
+       ],
+       [
+        0.38,
+        0
+       ],
+       [
+        0.38,
+        0.6
+       ],
+       [
+        0.12,
+        0.62
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "breast",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.12,
+        0.62
+       ],
+       [
+        0.38,
+        0.6
+       ],
+       [
+        0.58,
+        0.6
+       ],
+       [
+        0.58,
+        1
+       ],
+       [
+        0.12,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "rack",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.38,
+        0
+       ],
+       [
+        0.58,
+        0
+       ],
+       [
+        0.58,
+        0.6
+       ],
+       [
+        0.38,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "loin",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.58,
+        0
+       ],
+       [
+        0.78,
+        0
+       ],
+       [
+        0.756,
+        0.6
+       ],
+       [
+        0.58,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "flank",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.58,
+        0.6
+       ],
+       [
+        0.756,
+        0.6
+       ],
+       [
+        0.74,
+        1
+       ],
+       [
+        0.58,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "leg",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.78,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.74,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        0
+       ],
+       [
+        0.3,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shank",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0.3,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.3,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "leg",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shank",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0.5,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "tenderloin",
+     "loft": "tenderloin",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "standards": [
+    "UK"
+   ],
+   "note": "UK goat is cut into scrag and middle neck, shoulder, best end, loin, chump and leg, with the breast below.",
+   "slots": {},
+   "parts": [
+    {
+     "id": "neck",
+     "names": {
+      "UK": "Scrag End & Middle Neck"
+     },
+     "group": "neck",
+     "location": "Neck.",
+     "separation": "Cut off in front of the shoulder.",
+     "bones": "Neck vertebrae.",
+     "uses": "Irish stew, Lancashire hotpot; neck fillet for grilling.",
+     "tenderness": 2,
+     "methods": [
+      "Stew",
+      "Braise",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Middle neck chops",
+       "aka": [],
+       "method": "Braise",
+       "note": "",
+       "model": "lamb_neck_slice",
+       "form": "steak"
+      },
+      {
+       "name": "Neck fillet",
+       "aka": [],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_neck_slice",
+       "form": "steak"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.18,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "cut": "Neck fillet",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.18,
+          0
+         ],
+         [
+          0.18,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "sliceT": 0.03,
+       "cut": "Middle neck chops",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.18,
+          0.4
+         ],
+         [
+          0.18,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Middle neck chops",
+       "tex": "med"
+      }
+     ]
+    },
+    {
+     "id": "shoulder",
+     "names": {
+      "UK": "Shoulder"
+     },
+     "group": "shoulder",
+     "location": "Front shoulder.",
+     "separation": "Cut from the best end and breast.",
+     "bones": "Blade and arm bone.",
+     "uses": "Slow roasts and mince.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Slow cook",
+      "Grind"
+     ],
+     "retail": [
+      {
+       "name": "Shoulder of goat",
+       "aka": [],
+       "method": "Roast",
+       "note": "",
+       "model": "lamb_shoulder",
+       "form": "steak"
+      },
+      {
+       "name": "Goat mince",
+       "aka": [
+        "Ground goat (CA/US)"
+       ],
+       "method": "Grind",
+       "note": "",
+       "made": [
+        "Shoulder of goat"
+       ],
+       "model": "ground",
+       "form": "pile"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.4,
+          0.6
+         ],
+         [
+          0.18,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Shoulder of goat",
+       "tex": "med"
+      },
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Shoulder of goat",
+       "tex": "med"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Arm bone"
+      }
+     ]
+    },
+    {
+     "id": "best_end",
+     "names": {
+      "UK": "Best End"
+     },
+     "group": "rib",
+     "location": "Ribs behind the shoulder.",
+     "separation": "Cut from the shoulder and loin.",
+     "bones": "Rib bones.",
+     "uses": "Racks and cutlets.",
+     "tenderness": 5,
+     "methods": [
+      "Roast",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Rack of goat",
+       "aka": [
+        "Frenched rack (CA/US)"
+       ],
+       "method": "Roast",
+       "note": "",
+       "model": "lamb_rack",
+       "form": "rack"
+      },
+      {
+       "name": "Cutlets",
+       "aka": [
+        "Rib chops (CA/US)"
+       ],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_rib_chop",
+       "form": "steak"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.08
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.58,
+          0
+         ],
+         [
+          0.58,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Chine bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.32
+         ],
+         [
+          0.4,
+          0.08
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.58,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0.45,
+        1
+       ],
+       "sliceT": 0.025,
+       "cut": "Cutlets",
+       "tex": "med"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.32
+         ],
+         [
+          0.4,
+          0.08
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.58,
+          0.32
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.45
+       ],
+       "label": "Rib bones"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.4,
+          0.32
+         ],
+         [
+          0.58,
+          0.32
+         ],
+         [
+          0.58,
+          0.6
+         ],
+         [
+          0.4,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Rack of goat",
+       "tex": "med"
+      }
+     ]
+    },
+    {
+     "id": "loin",
+     "names": {
+      "UK": "Loin"
+     },
+     "group": "loin",
+     "location": "Back behind the best end.",
+     "separation": "Cut from the best end at the last rib and from the chump.",
+     "bones": "Lumbar vertebrae.",
+     "uses": "Loin chops, noisettes, saddle.",
+     "tenderness": 5,
+     "methods": [
+      "Grill",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Loin chops",
+       "aka": [],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_loin_chop",
+       "form": "steak"
+      },
+      {
+       "name": "Noisettes",
+       "aka": [
+        "Boneless loin"
+       ],
+       "method": "Pan-sear",
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.58,
+          0
+         ],
+         [
+          0.74,
+          0
+         ],
+         [
+          0.74,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.35
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.74,
+          0.08
+         ],
+         [
+          0.74,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0.4,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Loin chops",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.35
+         ],
+         [
+          0.58,
+          0.08
+         ],
+         [
+          0.74,
+          0.08
+         ],
+         [
+          0.74,
+          0.35
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.4
+       ],
+       "label": "Backbone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.58,
+          0.35
+         ],
+         [
+          0.74,
+          0.35
+         ],
+         [
+          0.74,
+          0.6
+         ],
+         [
+          0.58,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Noisettes",
+       "tex": "lean"
+      }
+     ]
+    },
+    {
+     "id": "chump",
+     "names": {
+      "UK": "Chump"
+     },
+     "group": "sirloin",
+     "location": "Over the hip.",
+     "separation": "Cut from the loin and leg.",
+     "bones": "Hip bone.",
+     "uses": "Chump chops and steaks.",
+     "tenderness": 4,
+     "methods": [
+      "Grill",
+      "Roast"
+     ],
+     "retail": [
+      {
+       "name": "Chump chops",
+       "aka": [
+        "Sirloin chops (CA/US)"
+       ],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_loin_chop",
+       "form": "steak"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.74,
+          0.08
+         ],
+         [
+          0.74,
+          0
+         ],
+         [
+          0.82,
+          0
+         ],
+         [
+          0.8168,
+          0.08
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "label": "Hip bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.74,
+          0.08
+         ],
+         [
+          0.8168,
+          0.08
+         ],
+         [
+          0.796,
+          0.6
+         ],
+         [
+          0.74,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "sliceT": 0.03,
+       "cut": "Chump chops",
+       "tex": "lean"
+      }
+     ]
+    },
+    {
+     "id": "leg",
+     "names": {
+      "UK": "Leg"
+     },
+     "group": "leg",
+     "location": "Hind leg.",
+     "separation": "Cut from the chump through the hip.",
+     "bones": "Femur.",
+     "uses": "Roast leg, leg steaks.",
+     "tenderness": 3,
+     "methods": [
+      "Roast",
+      "Grill"
+     ],
+     "retail": [
+      {
+       "name": "Leg of goat",
+       "aka": [],
+       "method": "Roast",
+       "note": "",
+       "model": "lamb_leg",
+       "form": "whole"
+      },
+      {
+       "name": "Leg steaks",
+       "aka": [],
+       "method": "Grill",
+       "note": "",
+       "model": "lamb_leg_steak",
+       "form": "steak"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.82,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.78,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Leg of goat",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.5,
+          0.875
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        [
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          0.125
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Leg of goat",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.0,
+          0.125
+         ],
+         [
+          0.5,
+          0.125
+         ],
+         [
+          0.5,
+          0.4
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Leg steaks",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.0,
+          0.4
+         ],
+         [
+          0.5,
+          0.4
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Leg steaks",
+       "tex": "lean"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.0,
+          0.875
+         ],
+         [
+          0.0,
+          0.6
+         ],
+         [
+          0.5,
+          0.6
+         ],
+         [
+          0.5,
+          0.875
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Leg of goat",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Femur"
+      }
+     ]
+    },
+    {
+     "id": "breast",
+     "names": {
+      "UK": "Breast"
+     },
+     "group": "brisket",
+     "location": "Underside from the shoulder to the leg.",
+     "separation": "Cut across the ribs below the best end and loin.",
+     "bones": "Rib ends.",
+     "uses": "Stuffed rolled breast, riblets.",
+     "tenderness": 2,
+     "methods": [
+      "Slow cook",
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Breast of goat",
+       "aka": [],
+       "method": "Slow cook",
+       "note": "",
+       "model": "lamb_breast",
+       "form": "roast"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.6
+         ],
+         [
+          0.796,
+          0.6
+         ],
+         [
+          0.78,
+          1
+         ],
+         [
+          0.18,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.35,
+        1
+       ],
+       "cut": "Breast of goat",
+       "tex": "med"
+      },
+      {
+       "kind": "bone",
+       "loft": "torso",
+       "polys": [
+        [
+         [
+          0.18,
+          0.6
+         ],
+         [
+          0.796,
+          0.6
+         ],
+         [
+          0.78,
+          1
+         ],
+         [
+          0.18,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.35
+       ],
+       "label": "Rib ends"
+      }
+     ]
+    },
+    {
+     "id": "shank",
+     "names": {
+      "UK": "Shank"
+     },
+     "group": "shank",
+     "location": "Lower legs.",
+     "separation": "Cut off at the joints.",
+     "bones": "Shank bones.",
+     "uses": "Braised shanks.",
+     "tenderness": 1,
+     "methods": [
+      "Braise"
+     ],
+     "retail": [
+      {
+       "name": "Goat shank",
+       "aka": [],
+       "method": "Braise",
+       "note": "",
+       "model": "lamb_shank",
+       "form": "whole"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Goat shank",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "foreleg",
+       "polys": [
+        [
+         [
+          0.3,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.3,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      },
+      {
+       "kind": "meat",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0.25,
+        1
+       ],
+       "cut": "Goat shank",
+       "tex": "lean"
+      },
+      {
+       "kind": "bone",
+       "loft": "hindleg",
+       "polys": [
+        [
+         [
+          0.5,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0.5,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        0.25
+       ],
+       "label": "Shank bone"
+      }
+     ]
+    },
+    {
+     "id": "fillet",
+     "names": {
+      "UK": "Fillet"
+     },
+     "group": "tenderloin",
+     "location": "Inside under the loin. Turn on X-ray to see it.",
+     "separation": "Usually left in the loin.",
+     "bones": "None.",
+     "uses": "Quick searing.",
+     "tenderness": 5,
+     "methods": [
+      "Pan-sear"
+     ],
+     "retail": [
+      {
+       "name": "Goat fillet",
+       "aka": [
+        "Tenderloin (CA/US)"
+       ],
+       "method": "Pan-sear",
+       "note": "",
+       "model": "lamb_loin_boneless",
+       "form": "roast"
+      }
+     ],
+     "tip": "",
+     "pieces": [
+      {
+       "kind": "meat",
+       "loft": "tenderloin",
+       "polys": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "r": [
+        0,
+        1
+       ],
+       "cut": "Goat fillet",
+       "tex": "lean"
+      }
+     ]
+    }
+   ],
+   "breakdown": [
+    {
+     "title": "Whole carcass",
+     "detail": "Goat is usually broken whole.",
+     "remove": [],
+     "highlight": []
+    },
+    {
+     "title": "Neck off",
+     "detail": "Remove scrag and middle neck.",
+     "remove": [
+      "neck"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Legs off",
+     "detail": "Cut the legs off through the hip, behind the chump.",
+     "remove": [
+      "leg"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Breast & shanks",
+     "detail": "Cut across the ribs to remove the breast; take off the shanks.",
+     "remove": [
+      "breast",
+      "shank"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Shoulders off",
+     "detail": "Remove the shoulders from the best end.",
+     "remove": [
+      "shoulder"
+     ],
+     "highlight": []
+    },
+    {
+     "title": "Chump & fillet",
+     "detail": "Take the chump off the loin.",
+     "remove": [
+      "chump",
+      "fillet"
+     ],
+     "highlight": [
+      "best_end",
+      "loin"
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "part": "neck",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.18,
+        0
+       ],
+       [
+        0.18,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.18,
+        0
+       ],
+       [
+        0.4,
+        0
+       ],
+       [
+        0.4,
+        0.6
+       ],
+       [
+        0.18,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "best_end",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.4,
+        0
+       ],
+       [
+        0.58,
+        0
+       ],
+       [
+        0.58,
+        0.6
+       ],
+       [
+        0.4,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "loin",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.58,
+        0
+       ],
+       [
+        0.74,
+        0
+       ],
+       [
+        0.74,
+        0.6
+       ],
+       [
+        0.58,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "chump",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.74,
+        0
+       ],
+       [
+        0.82,
+        0
+       ],
+       [
+        0.796,
+        0.6
+       ],
+       [
+        0.74,
+        0.6
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "breast",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.18,
+        0.6
+       ],
+       [
+        0.796,
+        0.6
+       ],
+       [
+        0.78,
+        1
+       ],
+       [
+        0.18,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "leg",
+     "loft": "torso",
+     "polys": [
+      [
+       [
+        0.82,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.78,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shoulder",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        0
+       ],
+       [
+        0.3,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shank",
+     "loft": "foreleg",
+     "polys": [
+      [
+       [
+        0.3,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.3,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "leg",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0
+       ],
+       [
+        0.5,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "shank",
+     "loft": "hindleg",
+     "polys": [
+      [
+       [
+        0.5,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0.5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "part": "fillet",
+     "loft": "tenderloin",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "lofts": {
+  "foreleg": {
+   "knots": [
+    [
+     0.35,
+     0.74,
+     0.14,
+     0.08,
+     0.1
+    ],
+    [
+     0.35,
+     0.5,
+     0.135,
+     0.06,
+     0.07
+    ],
+    [
+     0.35,
+     0.35,
+     0.13,
+     0.045,
+     0.05
+    ]
+   ]
+  },
+  "hindleg": {
+   "knots": [
+    [
+     -0.5,
+     0.8,
+     0.13,
+     0.11,
+     0.15
+    ],
+    [
+     -0.52,
+     0.56,
+     0.14,
+     0.08,
+     0.1
+    ],
+    [
+     -0.56,
+     0.36,
+     0.13,
+     0.045,
+     0.05
+    ]
+   ]
+  },
+  "tenderloin": {
+   "internal": true,
+   "knots": [
+    [
+     -0.07,
+     0.98,
+     0.045,
+     0.018,
+     0.016
+    ],
+    [
+     -0.25,
+     0.98,
+     0.05,
+     0.028,
+     0.024
+    ],
+    [
+     -0.42,
+     0.97,
+     0.05,
+     0.032,
+     0.028
+    ]
+   ]
+  }
+ },
+ "base": "lamb",
+ "tint": {
+  "meat": [
+   0.85,
+   0.8,
+   0.8,
+   0,
+   0,
+   0
+  ]
+ },
+ "coats": {
+  "head": "hide_goat_head",
+  "nose": "hide_goat_head",
+  "dewlap": "hide_goat_head"
+ },
+ "colors": {
+  "horn": "#4A4038"
+ }
+}

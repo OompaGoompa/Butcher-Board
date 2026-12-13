@@ -6,7 +6,7 @@ usage: python3 tools/validate.py [animal ...] [--preview OUTDIR]
 import json, math, os, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "ButcherBoard", "Resources", "Data")
-ANIMALS = ["beef", "pork", "lamb", "deer", "chicken"]
+ANIMALS = ["beef", "pork", "lamb", "deer", "chicken", "veal", "bison", "goat", "turkey"]
 STANDARDS = {"CA", "US", "UK"}
 METHODS = {"Grill", "Pan-sear", "Roast", "Braise", "Stew", "Smoke", "Slow cook", "Grind",
            "Stir-fry", "Cure", "Sous vide", "Fry", "Marinate", "Poach"}

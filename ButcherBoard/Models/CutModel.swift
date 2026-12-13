@@ -91,12 +91,19 @@ enum CutForm: String, CaseIterable, Identifiable {
 extension CutModel {
     /// The animal whose textures to use, from the model id prefix.
     static func animal(forModel id: String, fallback: String) -> String {
+        let fromModel = modelAnimal(id)
+        // a veal or bison cut drawn with a beef model keeps the veal or bison colouring
+        if let m = fromModel, Species.kind(fallback) == m { return fallback }
+        return fromModel ?? fallback
+    }
+
+    private static func modelAnimal(_ id: String) -> String? {
         if id.hasPrefix("beef_") { return "beef" }
         if id.hasPrefix("pork_") { return "pork" }
         if id.hasPrefix("lamb_") { return "lamb" }
         if id.hasPrefix("ven_") { return "deer" }
         if id.hasPrefix("chk_") { return "chicken" }
-        return fallback
+        return nil
     }
 
     /// Unique layer names, in drawing order (several polygons can share a name).

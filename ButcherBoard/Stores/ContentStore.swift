@@ -8,7 +8,7 @@ final class ContentStore: ObservableObject {
     let cutModels: [String: CutModel]
     let loadErrors: [String]
 
-    static let animalFiles = ["beef", "pork", "lamb", "deer", "chicken"]
+    static let animalFiles = ["beef", "veal", "bison", "pork", "lamb", "goat", "deer", "chicken", "turkey"]
 
     init() {
         var errors: [String] = []
@@ -26,6 +26,7 @@ final class ContentStore: ObservableObject {
             }
         }
         animals = Self.animalFiles.compactMap { load($0, as: Animal.self) }
+        Species.register(animals)
         safety = load("safety", as: SafetyContent.self)
             ?? SafetyContent(disclaimer: "", cookingTemps: [], keyTemps: [], storage: [], sections: [], sources: [])
         tools = load("tools", as: ToolsContent.self) ?? ToolsContent(tools: [], sharpening: [])

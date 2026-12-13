@@ -590,3 +590,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import species
+    species.write_sections()

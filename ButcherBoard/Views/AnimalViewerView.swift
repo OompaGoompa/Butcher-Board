@@ -765,7 +765,7 @@ struct AnimalInfoSheet: View {
                 Section("Cut names: \(settings.standard.label)") { Text(map.note) }
                 Section("Safe cooking temperature") {
                     Text("Health Canada minimum: \(settings.tempUnit.format(animal.safeTempC))")
-                    if animal.id != "chicken" && animal.id != "deer" {
+                    if animal.kind != "chicken" && animal.id != "deer" {
                         Text("Ground \(animal.name.lowercased()): \(settings.tempUnit.format(71))")
                     }
                 }

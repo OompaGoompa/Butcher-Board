@@ -456,7 +456,7 @@ enum SceneBuilder {
     /// Builds the retail-cut pieces of one primal (both sides). Returned nodes are not yet added to the scene.
     /// Thickness (in loft radius units) of the fat cap / skin band shown on cut faces.
     static func capThickness(_ animalId: String) -> Double {
-        switch animalId {
+        switch Species.kind(animalId) {
         case "beef": return 0.028
         case "pork": return 0.05
         case "lamb": return 0.035

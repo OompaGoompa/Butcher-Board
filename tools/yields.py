@@ -13,6 +13,8 @@ S = {
  "uwhog": {"title": "University of Wisconsin–Madison Extension: How much meat should a hog yield?", "url": "https://livestock.extension.wisc.edu/articles/how-much-meat-should-a-hog-yield/"},
  "uwlamb": {"title": "University of Wisconsin–Madison Extension: How much meat should a lamb yield?", "url": "https://livestock.extension.wisc.edu/articles/how-much-meat-should-a-lamb-yield"},
  "uwbird": {"title": "University of Wisconsin–Madison Extension: Bird breakdown, exploring yields and cuts of poultry", "url": "https://livestock.extension.wisc.edu/articles/bird-breakdown-exploring-yields-and-cuts-of-poultry"},
+ "veal": {"title": "Welsch & Thibodeaux, Meat Identification and Fabrication, 5.1: Introduction to veal identification and fabrication", "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Meat_Identification_and_Fabrication_(Welsch_and_Thibodeaux)/05%3A_Veal_Identification_and_Fabrication/5.01%3A_Introduction_to_Veal_Identification_and_Fabrication"},
+ "okgoat": {"title": "Oklahoma State University Extension: A tool to help consumers evaluate the economics of purchasing a goat or sheep", "url": "https://extension.okstate.edu/fact-sheets/a-tool-to-help-consumers-evaluate-the-economics-of-purchasing-a-goat-or-sheep"},
  "ohio": {"title": "Ohio Division of Wildlife: Venison yield (115 white-tailed deer, 2017 gun season)", "url": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/wild-ohio-harvest-community/Venison%20Yield.pdf"},
 }
 def P(pct, basis="source", note=None): 
@@ -134,6 +136,67 @@ data = {
    }
   }
  },
+}
+
+VEAL_SPLIT_FB = "The fore shank and breast together are about 16% of the carcass; the flank is counted with them here."
+VEAL_SPLIT_LEG = "The leg, including the sirloin and hind shank, is about 42% of the carcass."
+data["veal"] = {
+ "base": "carcass", "weightLb": 150,
+ "baseNote": "A 150 lb (68 kg) veal carcass. Veal carcasses run from about 60 to 245 lb.",
+ "sources": ["veal"],
+ "maps": {
+  "na": {
+   "chuck": P(21), "rib": P(9),
+   "loin": P(8.5, "split", "The loin with its tenderloin is about 10% of the carcass."),
+   "tenderloin": P(1.5, "split", "The loin with its tenderloin is about 10% of the carcass."),
+   "sirloin": P(8, "split", VEAL_SPLIT_LEG), "hip": P(31, "split", VEAL_SPLIT_LEG), "hindshank": P(3, "split", VEAL_SPLIT_LEG),
+   "brisket": P(6, "split", VEAL_SPLIT_FB), "plate": P(5, "split", VEAL_SPLIT_FB),
+   "flank": P(2, "split", VEAL_SPLIT_FB), "foreshank": P(3, "split", VEAL_SPLIT_FB),
+   "head": P(None, "source", "Removed at slaughter, so not part of the carcass weight."),
+   "oxtail": P(None, "source", "Removed at slaughter, so not part of the carcass weight."),
+  },
+  "uk": {k: P(v["pct"], "estimate", NOTE_UK) if v["pct"] else v for k, v in data["beef"]["maps"]["uk"].items()},
+ }
+}
+BISON_NOTE = "No study we found splits bison by primal; this is beef's split with more weight in the forequarter."
+data["bison"] = {
+ "base": "carcass", "weightLb": 550,
+ "baseNote": "A 550 lb (250 kg) carcass from a bison of about 950 lb at 58% dressing (rough guide).",
+ "sources": [],
+ "estimateNote": BISON_NOTE,
+ "maps": {
+  "na": {
+   "chuck": P(31, "estimate"), "rib": P(9, "estimate"), "loin": P(6, "estimate"), "sirloin": P(7, "estimate"),
+   "tenderloin": P(2, "estimate"), "hip": P(20, "estimate", "Includes the hind shank."),
+   "hindshank": P(None, "estimate", "Counted in the hip."),
+   "brisket": P(5, "estimate"), "plate": P(9, "estimate"), "flank": P(4, "estimate"), "foreshank": P(3, "estimate"),
+   "head": P(None, "source", "Removed at slaughter, so not part of the carcass weight."),
+   "oxtail": P(None, "source", "Removed at slaughter, so not part of the carcass weight."),
+  }
+ }
+}
+GOAT_NOTE = "No study we found splits goat by cut; these follow the lamb split. Goat carcasses carry less outside fat."
+data["goat"] = {
+ "base": "carcass", "weightLb": 40,
+ "baseNote": "A 40 lb (18 kg) carcass from an 85 lb goat at 47% dressing (Oklahoma State Extension gives 40 to 56%).",
+ "sources": ["okgoat"],
+ "estimateNote": GOAT_NOTE,
+ "maps": {m: {k: (P(v["pct"], "estimate") if v["pct"] else P(None, "estimate", v.get("note"))) for k, v in data["lamb"]["maps"][m].items()}
+          for m in ("na", "uk")},
+}
+data["turkey"] = {
+ "base": "carcass", "weightLb": 12.7,
+ "baseNote": "A 12.7 lb (5.8 kg) chilled carcass from a 16 lb turkey hen at 80.5% dressing (UW–Madison Extension).",
+ "sources": ["uwbird"],
+ "estimateNote": "The source gives the turkey dressing figure but no turkey parts split, so the shares are a rough guide.",
+ "maps": {
+  "all": {
+   "breast": P(35, "estimate"), "tender": P(4, "estimate"), "thigh": P(16, "estimate"), "drumstick": P(13, "estimate"),
+   "drumette": P(4, "estimate"), "flat": P(4, "estimate"), "wingtip": P(2, "estimate"), "back": P(22, "estimate"),
+   "neck": P(None, "source", "Packed with the giblets, not part of the ready-to-cook carcass."),
+   "feet": P(None, "source", "Removed at slaughter, so not part of the carcass weight."),
+  }
+ }
 }
 # check every part id exists
 root = sys.argv[1]

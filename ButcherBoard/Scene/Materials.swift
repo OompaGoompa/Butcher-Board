@@ -1,5 +1,6 @@
 import SceneKit
 import UIKit
+import CoreImage
 
 /// Loads the tileable textures bundled in Resources/Textures.
 enum TextureLibrary {
@@ -13,8 +14,36 @@ enum TextureLibrary {
         return img
     }
 
+    /// A texture recoloured for an animal built on another one (pale veal, dark bison). `key` is "meat",
+    /// "white" (white poultry meat) or "fat"; with no tint for the animal the texture comes back as it is.
+    static func tinted(_ name: String, _ animalId: String, key: String) -> UIImage? {
+        guard let img = image(name) else { return nil }
+        guard let t = Species.tint(animalId, key) ?? (key == "white" ? Species.tint(animalId, "meat") : nil),
+              t.count >= 6 else { return img }
+        let ck = "\(name)|\(animalId)|\(key)"
+        if let c = cache[ck] { return c }
+        guard let cg = img.cgImage, let f = CIFilter(name: "CIColorMatrix") else { return img }
+        let ci = CIImage(cgImage: cg)
+        f.setValue(ci, forKey: kCIInputImageKey)
+        f.setValue(CIVector(x: CGFloat(t[0]), y: 0, z: 0, w: 0), forKey: "inputRVector")
+        f.setValue(CIVector(x: 0, y: CGFloat(t[1]), z: 0, w: 0), forKey: "inputGVector")
+        f.setValue(CIVector(x: 0, y: 0, z: CGFloat(t[2]), w: 0), forKey: "inputBVector")
+        f.setValue(CIVector(x: 0, y: 0, z: 0, w: 1), forKey: "inputAVector")
+        f.setValue(CIVector(x: CGFloat(t[3]), y: CGFloat(t[4]), z: CGFloat(t[5]), w: 0), forKey: "inputBiasVector")
+        // work on the stored values, as the tints were chosen on the image files themselves
+        let ctx = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
+        guard let out = f.outputImage?.cropped(to: ci.extent),
+              let cgo = ctx.createCGImage(out, from: ci.extent) else { return img }
+        let r = UIImage(cgImage: cgo)
+        cache[ck] = r
+        return r
+    }
+
+    private static func meatKey(_ level: String?) -> String { level == "white" ? "white" : "meat" }
+
     static func species(_ animalId: String) -> String {
-        animalId == "deer" ? "venison" : animalId
+        let k = Species.kind(animalId)
+        return k == "deer" ? "venison" : k
     }
 
     /// Meat texture for a species and grade ("hi", "med", "lean", "belly", "white", "dark").
@@ -29,8 +58,8 @@ enum TextureLibrary {
         case "dark": order = ["dark", "white"]
         default: order = ["med", "lean", "dark", "white"]
         }
-        for o in order {
-            if let img = image("\(sp)_meat_\(o)") { return img }
+        for o in order where image("\(sp)_meat_\(o)") != nil {
+            return tinted("\(sp)_meat_\(o)", animalId, key: meatKey(o == "white" ? "white" : level))
         }
         return nil
     }
@@ -39,7 +68,7 @@ enum TextureLibrary {
     static func closeup(_ animalId: String, _ level: String?) -> UIImage? {
         let lv = level ?? "med"
         let name: String
-        switch animalId {
+        switch Species.kind(animalId) {
         case "beef": name = "cu_beef_" + (["hi", "med", "lean"].contains(lv) ? lv : "med")
         case "pork": name = (lv == "lean" || lv == "white") ? "cu_pork_lean" : "cu_pork_med"
         case "lamb": name = (lv == "lean") ? "cu_lamb_lean" : "cu_lamb_med"
@@ -47,35 +76,43 @@ enum TextureLibrary {
         case "chicken": name = lv == "white" ? "cu_chicken_white" : "cu_chicken_dark"
         default: name = ""
         }
-        return image(name) ?? meat(animalId, level)
+        return tinted(name, animalId, key: meatKey(lv)) ?? meat(animalId, level)
     }
 
     /// What the outside of a dressed carcass looks like.
     static func carcassOuter(_ animalId: String) -> UIImage? {
-        switch animalId {
-        case "pork": return image("pork_rind")
-        case "chicken": return image("chicken_skin")
-        case "deer": return image("silverskin")
-        case "lamb": return image("fat_white")
-        default: return image("fat_beef")
+        let name: String
+        switch Species.kind(animalId) {
+        case "pork": name = "pork_rind"
+        case "chicken": name = "chicken_skin"
+        case "deer": name = "silverskin"
+        case "lamb": name = "fat_white"
+        default: name = "fat_beef"
         }
+        return tinted(name, animalId, key: "fat")
     }
 
     static func fat(_ animalId: String) -> UIImage? {
-        switch animalId {
-        case "chicken": return image("chicken_skin")
-        case "beef": return image("fat_beef")
-        default: return image("fat_white")
+        switch Species.kind(animalId) {
+        case "chicken": return tinted("chicken_skin", animalId, key: "fat")
+        case "beef": return tinted("fat_beef", animalId, key: "fat")
+        default: return tinted("fat_white", animalId, key: "fat")
         }
     }
 
-    static func hide(_ animalId: String) -> UIImage? { image("hide_\(animalId)") }
+    /// Lean meat under thin fat on the outside of a carcass's legs.
+    static func carcassLean(_ animalId: String) -> UIImage? {
+        image("carcass_lean_\(animalId)") ?? tinted("carcass_lean_\(Species.kind(animalId))", animalId, key: "meat")
+    }
+
+    static func hide(_ animalId: String) -> UIImage? { image("hide_\(animalId)") ?? image("hide_\(Species.kind(animalId))") }
     /// The coat for one part of a live animal: a lamb's face and legs have short hair, not wool.
     static func coatName(_ animalId: String, slot: String?) -> String {
+        if let c = Species.coat(animalId, slot: slot) { return c }
         if animalId == "lamb", let s = slot, ["head", "nose", "foreleg_lower", "hindleg_lower"].contains(s) {
             return "hide_lamb_face"
         }
-        return "hide_\(animalId)"
+        return image("hide_\(animalId)") != nil ? "hide_\(animalId)" : "hide_\(Species.kind(animalId))"
     }
     /// How many times the coat repeats per metre on generated meshes.
     static func coatScale(_ name: String) -> Float {
@@ -90,7 +127,7 @@ enum TextureLibrary {
 
     /// Sawn bone face: spongy bone with red marrow.
     static func boneCut(_ animalId: String) -> UIImage? {
-        (animalId == "chicken" ? image("bone_cut_chicken") : nil) ?? image("bone_cut") ?? bone
+        (Species.kind(animalId) == "chicken" ? image("bone_cut_chicken") : nil) ?? image("bone_cut") ?? bone
     }
 
     /// Outside of a bone: ivory with periosteum and scraps of meat.
@@ -99,11 +136,11 @@ enum TextureLibrary {
     /// Outside of a muscle that was separated along its seams (membrane, grain, seam fat).
     static func muscleOuter(_ animalId: String, _ level: String?) -> UIImage? {
         let name: String
-        switch animalId {
+        switch Species.kind(animalId) {
         case "chicken": name = level == "white" ? "out_chicken_white" : "out_chicken_dark"
         default: name = "out_" + species(animalId)
         }
-        return image(name) ?? meat(animalId, level)
+        return tinted(name, animalId, key: meatKey(level)) ?? meat(animalId, level)
     }
 
     /// The cut face of a piece of meat, at the same scale as the close-ups (belly keeps its layers).
@@ -116,7 +153,7 @@ enum TextureLibrary {
     static func normal(_ name: String) -> UIImage? { image(name + "_n") }
 
     static func fatName(_ animalId: String) -> String {
-        animalId == "beef" ? "fat_beef" : "fat_white"
+        Species.kind(animalId) == "beef" ? "fat_beef" : "fat_white"
     }
 }
 
@@ -139,16 +176,17 @@ enum Painter {
     static func visibleInCarcass(_ node: PartNode, animalId: String) -> Bool {
         switch node.slot {
         case "eye", "horn", "antler", "comb", "hoof", "beak": return false
-        case "nose": return animalId == "pork"
-        case "head": return animalId == "pork" && node.partId != nil
+        case "nose": return Species.kind(animalId) == "pork"
+        case "head": return Species.kind(animalId) == "pork" && node.partId != nil
         default: return node.partId != nil
         }
     }
 
     static func decorColor(_ slot: String, animalId: String) -> UIColor? {
+        if let hex = Species.color(animalId, slot) { return UIColor(hex: hex) }
         switch slot {
         case "eye": return UIColor(hex: "#16110E")
-        case "nose": return animalId == "pork" ? UIColor(hex: "#D9928A") : UIColor(hex: "#3A2A28")
+        case "nose": return Species.kind(animalId) == "pork" ? UIColor(hex: "#D9928A") : UIColor(hex: "#3A2A28")
         case "beak", "foot": return UIColor(hex: "#E2B34A")
         case "comb": return UIColor(hex: "#CF2F2A")
         case "hoof": return UIColor(hex: "#2F2620")
@@ -221,13 +259,14 @@ enum Painter {
     /// The live animal's coat (hair, wool, skin or feathers) with its bump map.
     static func applyCoat(_ m: SCNMaterial, animalId: String, slot: String?, primitive: Bool) {
         let name = TextureLibrary.coatName(animalId, slot: slot)
-        let scale = TextureLibrary.coatScale(name) * (primitive ? 0.5 : 1)
-        let bump: CGFloat = animalId == "pork" ? 0.5 : animalId == "lamb" && name == "hide_lamb" ? 1.0 : 0.8
+        let own = name == "hide_\(animalId)" ? Species.coatScale(animalId).map { Float($0) } : nil
+        let scale = (own ?? TextureLibrary.coatScale(name)) * (primitive ? 0.5 : 1)
+        let bump: CGFloat = Species.kind(animalId) == "pork" ? 0.5 : Species.kind(animalId) == "lamb" && name == "hide_lamb" ? 1.0 : 0.8
         setTexture(m, TextureLibrary.image(name), scale: scale, fallback: Palette.unmapped,
                    normal: TextureLibrary.normal(name), bump: bump)
-        m.specular.contents = UIColor(white: animalId == "pork" ? 0.16 : 0.05, alpha: 1)
-        m.shininess = animalId == "pork" ? 0.35 : 0.15
-        setShader(m, animalId == "pork" ? nil : coatShader)
+        m.specular.contents = UIColor(white: Species.kind(animalId) == "pork" ? 0.16 : 0.05, alpha: 1)
+        m.shininess = Species.kind(animalId) == "pork" ? 0.35 : 0.15
+        setShader(m, Species.kind(animalId) == "pork" ? nil : coatShader)
     }
 
     static func setTexture(_ m: SCNMaterial, _ img: UIImage?, scale: Float, fallback: UIColor,
@@ -255,12 +294,12 @@ enum Painter {
     }
 
     private static func fatNormal(_ animalId: String) -> UIImage? {
-        animalId == "chicken" ? TextureLibrary.normal("chicken_skin") : TextureLibrary.normal(TextureLibrary.fatName(animalId))
+        Species.kind(animalId) == "chicken" ? TextureLibrary.normal("chicken_skin") : TextureLibrary.normal(TextureLibrary.fatName(animalId))
     }
 
     /// Bump for the outside of a dressed carcass (fat cap, rind or skin).
     private static func outerNormal(_ animalId: String) -> UIImage? {
-        switch animalId {
+        switch Species.kind(animalId) {
         case "pork": return TextureLibrary.normal("pork_rind")
         case "chicken": return TextureLibrary.normal("chicken_skin")
         case "deer": return nil
@@ -308,7 +347,7 @@ enum Painter {
             if look == .live && node.role != .piece {
                 applyCoat(m, animalId: animalId, slot: node.slot, primitive: primitive)
                 return
-            } else if animalId == "deer" {
+            } else if Species.kind(animalId) == "deer" {
                 setTexture(m, TextureLibrary.image("silverskin"), scale: skinScale, fallback: Palette.fat)
             } else {
                 setTexture(m, TextureLibrary.fat(animalId), scale: skinScale, fallback: Palette.fat,
@@ -331,7 +370,7 @@ enum Painter {
                 } else {
                     // sawn face: spongy bone and marrow, a little wet
                     setTexture(m, TextureLibrary.boneCut(animalId), scale: boneScale, fallback: Palette.bone,
-                               normal: TextureLibrary.normal(animalId == "chicken" ? "bone_cut_chicken" : "bone_cut"), bump: 0.8)
+                               normal: TextureLibrary.normal(Species.kind(animalId) == "chicken" ? "bone_cut_chicken" : "bone_cut"), bump: 0.8)
                     m.specular.contents = UIColor(white: 0.24, alpha: 1)
                     m.shininess = 0.4
                 }
@@ -366,8 +405,8 @@ enum Painter {
                 applyCoat(m, animalId: animalId, slot: node.slot, primitive: primitive)
             } else if i == 0 && node.outerIsSurface {
                 // lean, hard-working areas (legs, round) show red meat under thin fat on a real carcass
-                let lean = node.texLevel == "lean" && (animalId == "beef" || animalId == "lamb")
-                setTexture(m, lean ? TextureLibrary.image("carcass_lean_\(animalId)") : TextureLibrary.carcassOuter(animalId),
+                let lean = node.texLevel == "lean" && (Species.kind(animalId) == "beef" || Species.kind(animalId) == "lamb")
+                setTexture(m, lean ? TextureLibrary.carcassLean(animalId) : TextureLibrary.carcassOuter(animalId),
                            scale: lean ? skinScale * 0.6 : skinScale, fallback: Palette.fat,
                            normal: outerNormal(animalId), bump: 0.25)
             } else if i == 0 {

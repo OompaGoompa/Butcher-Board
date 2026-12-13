@@ -1,5 +1,27 @@
 import Foundation
 
+// MARK: - Species
+
+/// Look-ups by animal id for the drawing code, which only knows the id. Filled in when content loads.
+enum Species {
+    private static var animals: [String: Animal] = [:]
+
+    static func register(_ list: [Animal]) {
+        for a in list { animals[a.id] = a }
+    }
+
+    /// The base animal for textures and anatomy ("veal" -> "beef").
+    static func kind(_ id: String) -> String { animals[id]?.base ?? id }
+    static func animal(_ id: String) -> Animal? { animals[id] }
+    static func tint(_ id: String, _ key: String) -> [Double]? { animals[id]?.tint?[key] }
+    static func coat(_ id: String, slot: String?) -> String? {
+        guard let s = slot else { return nil }
+        return animals[id]?.coats?[s]
+    }
+    static func color(_ id: String, _ slot: String) -> String? { animals[id]?.colors?[slot] }
+    static func coatScale(_ id: String) -> Double? { animals[id]?.coatScale }
+}
+
 // MARK: - Standards & units
 
 enum CutStandard: String, CaseIterable, Identifiable, Codable {
@@ -71,6 +93,21 @@ struct Animal: Codable, Identifiable, Hashable {
     let lofts: [String: LoftSpec]
     let yieldInfo: YieldSpec
     let maps: [CutMap]
+    /// For animals built on another animal's cut map (veal and bison on beef, goat on lamb, turkey on chicken):
+    /// that animal's id. Textures and anatomy follow it unless this animal has its own.
+    let base: String?
+    /// Colour change for this animal's meat and fat textures: [r, g, b gain, r, g, b offset] by texture
+    /// ("meat", "white" for white poultry meat, "fat").
+    let tint: [String: [Double]]?
+    /// Coat texture by shape slot, for slots that don't use the main coat (a goat's brown head).
+    let coats: [String: String]?
+    /// Colours (hex) for decorative shapes: horns, nose, hooves, feet, beak, comb.
+    let colors: [String: String]?
+    /// How many times the coat repeats per metre.
+    let coatScale: Double?
+
+    /// The animal whose cut map, textures and anatomy this one follows (itself for the original five).
+    var kind: String { base ?? id }
 
     func map(for standard: CutStandard) -> CutMap {
         maps.first { $0.standards.contains(standard.rawValue) } ?? maps[0]

@@ -197,5 +197,79 @@ def main():
     print("coats written to", os.path.abspath(OUT))
 
 
+def patched_hair(name, base_cols, patch_cols, seed, cover=0.45, **kw):
+    """Two-colour coat (a Holstein calf's black and white): big soft-edged patches over the hair."""
+    s1 = strands(seed, kw.get("angle", 8), 0.35, kw.get("length", 50), 0.014)
+    s2 = strands(seed + 10, kw.get("angle", 8) + 4, 0.35, 30, 0.02)
+    hair = np.clip(s1 * 0.65 + s2 * 0.45, 0, 1)
+    blob = noise(1.2, 3.5, seed + 5)
+    m = smooth(1 - cover - 0.03, 1 - cover + 0.03, blob)
+    a = mix(col(base_cols[0]), col(base_cols[1]), np.clip(hair * 0.5 + 0.3, 0, 1))
+    b = mix(col(patch_cols[0]), col(patch_cols[1]), np.clip(hair * 0.5 + 0.3, 0, 1))
+    rgb = mix(a, b, m)
+    rgb *= (0.86 + 0.22 * hair)[..., None]
+    save(name, rgb)
+    normal_map(name + "_n", hair * 0.8 + noise(20, 60, seed + 4) * 0.2, 2.0)
+
+
+def bare_skin(name, c0, c1, seed):
+    """Bare, warty head skin (a turkey's head and neck)."""
+    mott = noise(3, 10, seed)
+    bumps = upsample(domes(1600, 0.008, 0.02, seed + 1))
+    rgb = mix(col(c0), col(c1), np.clip(smooth(0.2, 0.8, mott) * 0.6 + bumps * 0.4, 0, 1))
+    save(name, rgb)
+    normal_map(name + "_n", bumps * 0.7 + mott * 0.2, 2.0)
+
+
+def turkey_feathers(name, seed, rows=10, cols=8):
+    """Bronze turkey: dark feathers with a copper sheen, a black band and a pale edge at each tip."""
+    yy, xx = np.mgrid[0:N, 0:N] / N
+    wob = (noise(2, 5, seed) - 0.5) * 0.06
+    best = np.full((N, N), -1.0); shade = np.zeros((N, N)); vane = np.zeros((N, N)); pos = np.zeros((N, N))
+    for c in range(cols):
+        for r in range(rows):
+            cu = (c + 0.5) / cols
+            cv = (r + 0.5 + (0.5 if c % 2 else 0)) / rows
+            du = ((xx - cu + 0.5) % 1.0) - 0.5 + wob
+            dv = ((yy - cv + 0.5) % 1.0) - 0.5
+            L, Wd = 1.6 / cols, 0.62 / rows
+            e = (du / L) ** 2 * 4 + (dv / Wd) ** 2
+            inside = (e < 1) & (du < L * 0.5)
+            order = -du
+            take = inside & (order > best)
+            best = np.where(take, order, best)
+            shade = np.where(take, 1 - e, shade)
+            pos = np.where(take, np.sqrt(np.clip(e, 0, 1)), pos)     # 0 at the centre, 1 at the rim
+            barbs = 0.5 + 0.5 * np.sin((dv / Wd * 18 + du / L * 6) * np.pi)
+            shaft = np.exp(-(dv / (Wd * 0.05)) ** 2)
+            vane = np.where(take, barbs * 0.5 + shaft * 0.8, vane)
+    body = mix(col((30, 24, 20)), col((70, 52, 36)), np.clip(vane * 0.4 + 0.2, 0, 1))
+    copper = mix(col((96, 62, 34)), col((150, 102, 56)), np.clip(vane * 0.5 + 0.2, 0, 1))
+    rgb = mix(body, copper, smooth(0.45, 0.62, pos) * (1 - smooth(0.78, 0.84, pos)))
+    rgb = mix(rgb, col((16, 13, 12)), smooth(0.8, 0.86, pos) * (1 - smooth(0.92, 0.96, pos)))
+    rgb = mix(rgb, col((196, 180, 160)), smooth(0.93, 0.98, pos) * 0.7)
+    save(name, rgb)
+    normal_map(name + "_n", smooth(0.0, 0.35, shade) * 0.5 + vane * 0.2, 1.6)
+
+
+def species():
+    """Coats for the animals built from another one (tools/species.py)."""
+    os.makedirs(OUT, exist_ok=True)
+    hair_coat("hide_bison", (54, 34, 22), (74, 48, 30), (122, 86, 54), 91, angle=12, wander=0.6, length=80, density=0.014,
+              patch=(2, 5), sheen=0.3)
+    hair_coat("hide_bison_mane", (34, 22, 15), (52, 34, 22), (96, 66, 42), 92, angle=14, wander=1.0, length=110,
+              density=0.012, sheen=0.28, strength=2.8)
+    patched_hair("hide_veal", ((232, 228, 220), (250, 248, 244)), ((26, 24, 24), (52, 48, 46)), 93, cover=0.42)
+    hair_coat("hide_goat", (196, 186, 170), (226, 220, 206), (248, 246, 240), 94, length=44, density=0.02, sheen=0.3,
+              strength=1.7)
+    hair_coat("hide_goat_head", (110, 52, 28), (142, 72, 40), (186, 112, 70), 95, length=34, density=0.02, sheen=0.3,
+              strength=1.6)
+    turkey_feathers("hide_turkey", 96)
+    bare_skin("hide_turkey_head", (176, 44, 48), (214, 96, 104), 97)
+    carcass_lean("carcass_lean_bison", (226, 206, 172), (150, 62, 52), 98)
+    print("species coats written")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    species() if "species" in sys.argv else main()

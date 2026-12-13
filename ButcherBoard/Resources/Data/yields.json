@@ -20,6 +20,14 @@
    "title": "University of Wisconsin–Madison Extension: Bird breakdown, exploring yields and cuts of poultry",
    "url": "https://livestock.extension.wisc.edu/articles/bird-breakdown-exploring-yields-and-cuts-of-poultry"
   },
+  "veal": {
+   "title": "Welsch & Thibodeaux, Meat Identification and Fabrication, 5.1: Introduction to veal identification and fabrication",
+   "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Meat_Identification_and_Fabrication_(Welsch_and_Thibodeaux)/05%3A_Veal_Identification_and_Fabrication/5.01%3A_Introduction_to_Veal_Identification_and_Fabrication"
+  },
+  "okgoat": {
+   "title": "Oklahoma State University Extension: A tool to help consumers evaluate the economics of purchasing a goat or sheep",
+   "url": "https://extension.okstate.edu/fact-sheets/a-tool-to-help-consumers-evaluate-the-economics-of-purchasing-a-goat-or-sheep"
+  },
   "ohio": {
    "title": "Ohio Division of Wildlife: Venison yield (115 white-tailed deer, 2017 gun season)",
    "url": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/wild-ohio-harvest-community/Venison%20Yield.pdf"
@@ -526,6 +534,374 @@
       "pct": 3,
       "basis": "split",
       "note": "The whole wing is 12% of the carcass."
+     },
+     "neck": {
+      "pct": null,
+      "basis": "source",
+      "note": "Packed with the giblets, not part of the ready-to-cook carcass."
+     },
+     "feet": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    }
+   }
+  },
+  "veal": {
+   "base": "carcass",
+   "weightLb": 150,
+   "baseNote": "A 150 lb (68 kg) veal carcass. Veal carcasses run from about 60 to 245 lb.",
+   "sources": [
+    "veal"
+   ],
+   "maps": {
+    "na": {
+     "chuck": {
+      "pct": 21,
+      "basis": "source"
+     },
+     "rib": {
+      "pct": 9,
+      "basis": "source"
+     },
+     "loin": {
+      "pct": 8.5,
+      "basis": "split",
+      "note": "The loin with its tenderloin is about 10% of the carcass."
+     },
+     "tenderloin": {
+      "pct": 1.5,
+      "basis": "split",
+      "note": "The loin with its tenderloin is about 10% of the carcass."
+     },
+     "sirloin": {
+      "pct": 8,
+      "basis": "split",
+      "note": "The leg, including the sirloin and hind shank, is about 42% of the carcass."
+     },
+     "hip": {
+      "pct": 31,
+      "basis": "split",
+      "note": "The leg, including the sirloin and hind shank, is about 42% of the carcass."
+     },
+     "hindshank": {
+      "pct": 3,
+      "basis": "split",
+      "note": "The leg, including the sirloin and hind shank, is about 42% of the carcass."
+     },
+     "brisket": {
+      "pct": 6,
+      "basis": "split",
+      "note": "The fore shank and breast together are about 16% of the carcass; the flank is counted with them here."
+     },
+     "plate": {
+      "pct": 5,
+      "basis": "split",
+      "note": "The fore shank and breast together are about 16% of the carcass; the flank is counted with them here."
+     },
+     "flank": {
+      "pct": 2,
+      "basis": "split",
+      "note": "The fore shank and breast together are about 16% of the carcass; the flank is counted with them here."
+     },
+     "foreshank": {
+      "pct": 3,
+      "basis": "split",
+      "note": "The fore shank and breast together are about 16% of the carcass; the flank is counted with them here."
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     },
+     "oxtail": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    },
+    "uk": {
+     "neck_clod": {
+      "pct": 10,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "chuck_blade": {
+      "pct": 12,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "thick_rib": {
+      "pct": 7,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "brisket": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "fore_rib": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "flat_rib": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "sirloin": {
+      "pct": 9,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "rump": {
+      "pct": 6,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "fillet": {
+      "pct": 2,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "thin_flank": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "topside_silverside": {
+      "pct": 13,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "thick_flank": {
+      "pct": 5,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "leg": {
+      "pct": 2,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "shin": {
+      "pct": 3,
+      "basis": "estimate",
+      "note": "Rough match to the Canada/US breakdown; UK cutting lines differ."
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     },
+     "oxtail": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    }
+   }
+  },
+  "bison": {
+   "base": "carcass",
+   "weightLb": 550,
+   "baseNote": "A 550 lb (250 kg) carcass from a bison of about 950 lb at 58% dressing (rough guide).",
+   "sources": [],
+   "estimateNote": "No study we found splits bison by primal; this is beef's split with more weight in the forequarter.",
+   "maps": {
+    "na": {
+     "chuck": {
+      "pct": 31,
+      "basis": "estimate"
+     },
+     "rib": {
+      "pct": 9,
+      "basis": "estimate"
+     },
+     "loin": {
+      "pct": 6,
+      "basis": "estimate"
+     },
+     "sirloin": {
+      "pct": 7,
+      "basis": "estimate"
+     },
+     "tenderloin": {
+      "pct": 2,
+      "basis": "estimate"
+     },
+     "hip": {
+      "pct": 20,
+      "basis": "estimate",
+      "note": "Includes the hind shank."
+     },
+     "hindshank": {
+      "pct": null,
+      "basis": "estimate",
+      "note": "Counted in the hip."
+     },
+     "brisket": {
+      "pct": 5,
+      "basis": "estimate"
+     },
+     "plate": {
+      "pct": 9,
+      "basis": "estimate"
+     },
+     "flank": {
+      "pct": 4,
+      "basis": "estimate"
+     },
+     "foreshank": {
+      "pct": 3,
+      "basis": "estimate"
+     },
+     "head": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     },
+     "oxtail": {
+      "pct": null,
+      "basis": "source",
+      "note": "Removed at slaughter, so not part of the carcass weight."
+     }
+    }
+   }
+  },
+  "goat": {
+   "base": "carcass",
+   "weightLb": 40,
+   "baseNote": "A 40 lb (18 kg) carcass from an 85 lb goat at 47% dressing (Oklahoma State Extension gives 40 to 56%).",
+   "sources": [
+    "okgoat"
+   ],
+   "estimateNote": "No study we found splits goat by cut; these follow the lamb split. Goat carcasses carry less outside fat.",
+   "maps": {
+    "na": {
+     "leg": {
+      "pct": 33,
+      "basis": "estimate"
+     },
+     "shoulder": {
+      "pct": 20,
+      "basis": "estimate"
+     },
+     "neck": {
+      "pct": 3,
+      "basis": "estimate"
+     },
+     "rack": {
+      "pct": 15,
+      "basis": "estimate"
+     },
+     "loin": {
+      "pct": 12,
+      "basis": "estimate"
+     },
+     "tenderloin": {
+      "pct": null,
+      "basis": "estimate",
+      "note": "Counted in the loin's 12%."
+     },
+     "breast": {
+      "pct": 7,
+      "basis": "estimate"
+     },
+     "flank": {
+      "pct": 2,
+      "basis": "estimate"
+     },
+     "shank": {
+      "pct": 3,
+      "basis": "estimate"
+     }
+    },
+    "uk": {
+     "neck": {
+      "pct": 5,
+      "basis": "estimate"
+     },
+     "shoulder": {
+      "pct": 20,
+      "basis": "estimate"
+     },
+     "best_end": {
+      "pct": 13,
+      "basis": "estimate"
+     },
+     "loin": {
+      "pct": 9,
+      "basis": "estimate"
+     },
+     "chump": {
+      "pct": 5,
+      "basis": "estimate"
+     },
+     "leg": {
+      "pct": 28,
+      "basis": "estimate"
+     },
+     "breast": {
+      "pct": 9,
+      "basis": "estimate"
+     },
+     "shank": {
+      "pct": 6,
+      "basis": "estimate"
+     },
+     "fillet": {
+      "pct": null,
+      "basis": "estimate",
+      "note": "Counted in the loin."
+     }
+    }
+   }
+  },
+  "turkey": {
+   "base": "carcass",
+   "weightLb": 12.7,
+   "baseNote": "A 12.7 lb (5.8 kg) chilled carcass from a 16 lb turkey hen at 80.5% dressing (UW–Madison Extension).",
+   "sources": [
+    "uwbird"
+   ],
+   "estimateNote": "The source gives the turkey dressing figure but no turkey parts split, so the shares are a rough guide.",
+   "maps": {
+    "all": {
+     "breast": {
+      "pct": 35,
+      "basis": "estimate"
+     },
+     "tender": {
+      "pct": 4,
+      "basis": "estimate"
+     },
+     "thigh": {
+      "pct": 16,
+      "basis": "estimate"
+     },
+     "drumstick": {
+      "pct": 13,
+      "basis": "estimate"
+     },
+     "drumette": {
+      "pct": 4,
+      "basis": "estimate"
+     },
+     "flat": {
+      "pct": 4,
+      "basis": "estimate"
+     },
+     "wingtip": {
+      "pct": 2,
+      "basis": "estimate"
+     },
+     "back": {
+      "pct": 22,
+      "basis": "estimate"
      },
      "neck": {
       "pct": null,
