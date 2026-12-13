@@ -92,6 +92,18 @@ struct LimbSurface: CutSurface {
         return SIMD3<Float>(Float(p.x), Float(p.y), Float(p.z) * side)
     }
 
+    /// The cross-section frame at t: centre, front (F) and outward (L) directions, outward and front half-sizes.
+    /// Directions are for the right side; mirror z for the left.
+    func frame(_ t: Double) -> (c: SIMD3<Double>, F: SIMD3<Double>, L: SIMD3<Double>, rw: Double, rd: Double) {
+        let (c, rw, rd) = centre(t)
+        let e = 0.03
+        var T = centre(min(1, t + e)).0 - centre(max(0, t - e)).0
+        T = simd_length(T) > 1e-9 ? simd_normalize(T) : SIMD3<Double>(0, -1, 0)
+        var L = SIMD3<Double>(0, 0, 1) - T * T.z
+        L = simd_length(L) > 1e-9 ? simd_normalize(L) : SIMD3<Double>(1, 0, 0)
+        return (c, simd_cross(L, T), L, rw, rd)
+    }
+
     /// Centre-line points for drawing bones.
     var centreLine: [SIMD3<Float>] { knots.map { SIMD3<Float>(Float($0[0]), Float($0[1]), Float($0[2])) } }
     var minRadius: Double { knots.map { min($0[3], $0[4]) }.min() ?? 0.05 }

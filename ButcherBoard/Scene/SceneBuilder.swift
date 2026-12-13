@@ -466,11 +466,10 @@ enum SceneBuilder {
     }
 
     static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>, capT: Double = 0,
-                            section: PrimalSection? = nil, animalId: String = "") -> [PieceNode] {
+                            sections: (String) -> PrimalSection? = { _ in nil }, animalId: String = "") -> [PieceNode] {
         let colorIndex = pieceColorIndex(part)
         var out: [PieceNode] = []
         var realDone = Set<String>()
-        let body = (surfaces["torso"] as? TorsoSurface)?.body
         for piece in part.pieces ?? [] {
             guard let s = surfaces[piece.loft] else { continue }
             for side: Float in [1, -1] {
@@ -551,12 +550,12 @@ enum SceneBuilder {
                 node.explodeDir = simd_normalize(dir)
                 applyMaterials(to: node, base: node.baseColor)
                 // the real cut, built once per piece and side from the primal's anatomical section
-                if let section, let body, section.layers.contains(where: { $0.piece == piece.name }) {
-                    let key = "\(piece.name)|\(side)"
+                if let section = sections(piece.loft), section.layers.contains(where: { $0.piece == piece.name }) {
+                    let key = "\(piece.name)|\(side)|\(piece.loft)"
                     if realDone.contains(key) {
                         node.realElsewhere = true
                     } else if let real = RealCutBuilder.build(section: section, piece: piece.name, sliceT: piece.sliceT,
-                                                              body: body, side: side, animalId: animalId) {
+                                                              surface: s, side: side, animalId: animalId) {
                         realDone.insert(key)
                         node.addChildNode(real.node)
                         node.realNode = real.node

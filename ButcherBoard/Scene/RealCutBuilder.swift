@@ -10,6 +10,9 @@ struct PrimalSection: Codable {
     let layers: [PrimalLayer]
     /// Steaks and chops (back sections) turn their cut faces to the viewer; body-wall slices stay in line.
     let tip: Bool?
+    /// The loft the section is extruded along: nil or "torso" for the body, otherwise a leg loft, where the
+    /// section is drawn across the whole leg (x to the outside of the leg, y to the front of the animal).
+    let loft: String?
 }
 
 struct PrimalLayer: Codable {
@@ -35,8 +38,8 @@ enum PrimalSections {
         }
     }()
 
-    static func section(animal: String, map: String, part: String) -> PrimalSection? {
-        all["\(animal)/\(map)/\(part)"]
+    static func section(animal: String, map: String, part: String, loft: String = "torso") -> PrimalSection? {
+        loft == "torso" ? all["\(animal)/\(map)/\(part)"] : all["\(animal)/\(map)/\(part)@\(loft)"]
     }
 }
 
@@ -65,7 +68,7 @@ enum RealCutBuilder {
         let slabs: [Slab]
     }
 
-    static func build(section: PrimalSection, piece: String, sliceT: Double?, body: BodySpec,
+    static func build(section: PrimalSection, piece: String, sliceT: Double?, surface: CutSurface,
                       side: Float, animalId: String) -> Result? {
         let layers = section.layers.filter { $0.piece == piece }
         guard !layers.isEmpty else { return nil }
@@ -86,7 +89,23 @@ enum RealCutBuilder {
             cuts = [(t0, t1)]
         }
         let gap = cuts.count > 1 ? 0.0012 : 0.0
-        let geo = Geo(section: section, body: body, side: side)
+        let frame: (Double) -> Frame
+        if let torso = surface as? TorsoSurface {
+            let body = torso.body
+            frame = { t in
+                let s = body.sample(t)
+                return Frame(c: SIMD3<Double>(body.x(t), s.cy, 0), u: SIMD3<Double>(0, 0, 1), v: SIMD3<Double>(0, 1, 0),
+                             su: s.w, sv: s.h)
+            }
+        } else if let limb = surface as? LimbSurface {
+            frame = { t in
+                let f = limb.frame(t)
+                return Frame(c: f.c, u: f.L, v: f.F, su: f.rw, sv: f.rd)
+            }
+        } else {
+            return nil
+        }
+        let geo = Geo(section: section, frame: frame, side: side)
         for (k, (a, b)) in cuts.enumerated() {
             let lo = k == 0 ? a : a + gap
             let hi = k == cuts.count - 1 ? b : b - gap
@@ -148,41 +167,54 @@ enum RealCutBuilder {
         return Result(node: container, slabs: slabs)
     }
 
-    /// Maps section centimetres onto the torso loft at any t.
+    /// A cross-section frame along a loft: centre, the section's x and y directions and their half-sizes (m).
+    struct Frame {
+        let c: SIMD3<Double>
+        let u: SIMD3<Double>
+        let v: SIMD3<Double>
+        let su: Double
+        let sv: Double
+    }
+
+    /// Maps section centimetres onto the torso or a leg at any t.
     private struct Geo {
         let section: PrimalSection
-        let body: BodySpec
+        let frame: (Double) -> Frame
         let side: Float
-        /// Real centimetres per scene metre along the body, for texture coordinates.
+        /// Real centimetres per scene metre along the loft, for texture coordinates.
         let cmPerM: Double
 
-        init(section: PrimalSection, body: BodySpec, side: Float) {
+        init(section: PrimalSection, frame: @escaping (Double) -> Frame, side: Float) {
             self.section = section
-            self.body = body
+            self.frame = frame
             self.side = side
             let mid = section.layers.flatMap { $0.spans }.map { ($0[0] + $0[1]) / 2 }
             let tm = mid.isEmpty ? 0.5 : mid.reduce(0, +) / Double(mid.count)
-            cmPerM = section.W / max(body.sample(tm).w, 0.01)
+            cmPerM = section.W / max(frame(tm).su, 0.01)
+        }
+
+        private func mirror(_ p: SIMD3<Double>) -> SIMD3<Float> {
+            SIMD3<Float>(Float(p.x), Float(p.y), Float(p.z) * side)
         }
 
         func point(_ t: Double, _ x: Double, _ y: Double) -> SIMD3<Float> {
-            let s = body.sample(t)
-            return SIMD3<Float>(Float(body.x(t)), Float(s.cy + s.h * y / section.H), side * Float(s.w * x / section.W))
+            let f = frame(t)
+            return mirror(f.c + f.u * (f.su * x / section.W) + f.v * (f.sv * y / section.H))
         }
 
         func axis(_ t: Double) -> SIMD3<Float> {
-            let d = Float(body.x(min(1, t + 0.01)) - body.x(max(0, t - 0.01)))
-            return SIMD3<Float>(d >= 0 ? 1 : -1, 0, 0)
+            let d = mirror(frame(min(1, t + 0.01)).c - frame(max(0, t - 0.01)).c)
+            return simd_length(d) > 1e-7 ? simd_normalize(d) : SIMD3<Float>(1, 0, 0)
         }
 
         func normal(_ t: Double, nx: Double, ny: Double) -> SIMD3<Float> {
-            let s = body.sample(t)
-            let n = SIMD3<Float>(0, Float(ny * section.H / s.h), side * Float(nx * section.W / s.w))
+            let f = frame(t)
+            let n = mirror(f.u * (nx * section.W / f.su) + f.v * (ny * section.H / f.sv))
             return simd_length(n) > 1e-9 ? simd_normalize(n) : SIMD3<Float>(0, 1, 0)
         }
 
         func along(_ t: Double, from t0: Double) -> CGFloat {
-            CGFloat(abs(body.x(t) - body.x(t0)) * cmPerM * 0.01)
+            CGFloat(simd_length(frame(t).c - frame(t0).c) * cmPerM * 0.01)
         }
 
         func extrude(_ l: PrimalLayer, _ a: Double, _ b: Double, face: inout CutModelBuilder.Mesh, sides: inout CutModelBuilder.Mesh) {

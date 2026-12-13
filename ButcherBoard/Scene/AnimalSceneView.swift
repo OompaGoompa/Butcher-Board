@@ -137,7 +137,7 @@ struct AnimalSceneView: UIViewRepresentable {
             let (lo, hi) = b.partBounds[partId] ?? (b.center, b.center)
             let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2,
                                                  capT: SceneBuilder.capThickness(animalId),
-                                                 section: PrimalSections.section(animal: animalId, map: mapId, part: partId),
+                                                 sections: { [animalId, mapId] loft in PrimalSections.section(animal: animalId, map: mapId, part: partId, loft: loft) },
                                                  animalId: animalId)
             for n in nodes {
                 n.basePos = n.simdPosition
@@ -350,11 +350,21 @@ struct AnimalSceneView: UIViewRepresentable {
                     let tip = real ? Self.smooth((e - 0.04) / 0.36) : 0
                     let turn = simd_quatf(angle: -1.13 * tip, axis: SIMD3<Float>(0, 1, 0))
                     let lean = simd_quatf(angle: -0.22 * tip, axis: simd_act(turn, SIMD3<Float>(0, 0, 1)))
+                    let still = simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
+                    let toward = simd_normalize(SIMD3<Float>(0.3, 0.42, 0.86))
                     for t in n.tips {
                         let k: Float = t.turns ? tip : 0
                         let step = scale * e * 0.012 * 3.2 + t.width * 0.5 * k
                         t.node.simdPosition = t.centre + t.dir * t.index * step
-                        t.node.simdOrientation = t.turns ? lean * turn : simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
+                        if !t.turns {
+                            t.node.simdOrientation = still
+                        } else if abs(t.dir.y) > 0.5 {
+                            // slices stacked down a leg (shanks): tip each face up towards the viewer
+                            let d = simd_dot(t.dir, toward) < 0 ? -t.dir : t.dir
+                            t.node.simdOrientation = simd_slerp(still, simd_quatf(from: d, to: toward), k)
+                        } else {
+                            t.node.simdOrientation = lean * turn
+                        }
                     }
                 }
             }
