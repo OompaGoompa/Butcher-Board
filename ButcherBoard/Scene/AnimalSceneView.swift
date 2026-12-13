@@ -382,6 +382,7 @@ struct AnimalSceneView: UIViewRepresentable {
                     let still = simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
                     let toward = simd_normalize(SIMD3<Float>(0.3, 0.42, 0.86))
                     for t in n.tips {
+                        t.node.isHidden = false
                         let k: Float = t.turns ? tip : 0
                         let step = scale * e * 0.012 * 3.2 + t.width * 0.5 * k
                         t.node.simdPosition = t.centre + t.dir * t.index * step
@@ -401,27 +402,6 @@ struct AnimalSceneView: UIViewRepresentable {
                 let e = Float(st.explode)
                 let cam = viewDir(for: bp)
                 Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, cam: cam, tip: Self.smooth((e - 0.04) / 0.36), e: e)
-                if let onDebug, let pov = view?.pointOfView {
-                    let p = pov.simdWorldPosition, f = pov.simdWorldFront
-                    var msg = String(format: "shelf %@ cam=(%.2f,%.2f,%.2f) pov=(%.2f,%.2f,%.2f) front=(%.2f,%.2f,%.2f) isCam=%d",
-                                     bp, cam.x, cam.y, cam.z, p.x, p.y, p.z, f.x, f.y, f.z, pov === cameraNode ? 1 : 0)
-                    let spots = Self.shelfPlan(nodes, lo: bb.0, hi: bb.1, cam: cam, grow: 1)
-                    msg += " n=\(spots.count)\n"
-                    msg += String(format: "e=%.2f nodes=%d ", e, nodes.count)
-                    for (i, sp) in spots.enumerated() {
-                        let w = sp.slab.node.simdWorldPosition
-                        if simd_length(w - sp.pos) > 0.01 {
-                            let par = sp.slab.node.parent
-                            msg += String(format: "\n#%d %@ par=%@ pw=(%.2f,%.2f,%.2f) n=(%.2f,%.2f,%.2f) d=(%.2f,%.2f,%.2f)",
-                                          i, String(sp.node.pieceName.prefix(8)), par?.name ?? "-",
-                                          par?.simdWorldPosition.x ?? 0, par?.simdWorldPosition.y ?? 0, par?.simdWorldPosition.z ?? 0,
-                                          sp.node.simdPosition.x, sp.node.simdPosition.y, sp.node.simdPosition.z,
-                                          (w - sp.pos).x, (w - sp.pos).y, (w - sp.pos).z)
-                            if i > 6 { break }
-                        }
-                    }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { onDebug(msg) }
-                }
             }
             cutter.update(st, built: b, pieces: st.breakPart.flatMap { pieceCache[$0] } ?? [])
             SCNTransaction.commit()
@@ -442,7 +422,7 @@ struct AnimalSceneView: UIViewRepresentable {
         /// `cam` points from the primal towards the camera.
         static func shelfPlan(_ nodes: [PieceNode], lo: SIMD3<Float>, hi: SIMD3<Float>,
                               cam: SIMD3<Float>, grow: Float) -> [ShelfSpot] {
-            let rows: [(PieceNode, [RealCutBuilder.Slab])] = nodes.compactMap { n in
+            let rows: [(PieceNode, [RealCutBuilder.Slab])] = shelfNodes(nodes).compactMap { n in
                 let ts = n.tips.filter { $0.turns && abs($0.dir.y) <= 0.5 }
                 return ts.isEmpty ? nil : (n, ts.sorted { $0.index < $1.index })
             }
@@ -498,11 +478,26 @@ struct AnimalSceneView: UIViewRepresentable {
             return out
         }
 
+        /// Each cut is shown once on the shelves: the copy from the side nearest the camera.
+        static func shelfNodes(_ nodes: [PieceNode]) -> [PieceNode] {
+            var best: [String: PieceNode] = [:]
+            for n in nodes where !n.tips.isEmpty {
+                if let b = best[n.pieceName], b.basePos.z >= n.basePos.z { continue }
+                best[n.pieceName] = n
+            }
+            return nodes.filter { n in best[n.pieceName] === n }
+        }
+
         static func shelveSteaks(_ nodes: [PieceNode], lo: SIMD3<Float>, hi: SIMD3<Float>,
                                  cam: SIMD3<Float>, tip: Float, e: Float) {
             guard tip > 0.001 else { return }
             let grow = 1 + max(0, e - 0.45) * 1.2
             let still = simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
+            // the far side's copies step aside while their twins sit on the shelves
+            let shown = Set(shelfNodes(nodes).map { ObjectIdentifier($0) })
+            for n in nodes where !shown.contains(ObjectIdentifier(n)) {
+                for t in n.tips where t.turns && abs(t.dir.y) <= 0.5 { t.node.isHidden = tip > 0.3 }
+            }
             for spot in shelfPlan(nodes, lo: lo, hi: hi, cam: cam, grow: grow) {
                 let target = spot.pos - spot.node.simdPosition
                 let t = spot.slab.node

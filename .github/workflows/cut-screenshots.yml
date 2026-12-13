@@ -38,8 +38,15 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
+          shot p01-beef-rib -look real -openAnimal beef -retail rib
+          shot p02-beef-loin -look real -openAnimal beef -retail loin
+          shot p03-beef-sirloin -look real -openAnimal beef -retail sirloin
+          shot p05-pork-loin -look real -openAnimal pork -retail loin
+          shot p06-lamb-rack -look real -openAnimal lamb -retail rack
+          shot p07-lamb-loin -look real -openAnimal lamb -retail loin
           shot p08-deer-backstrap -look real -openAnimal deer -retail backstrap
-          shot d1-deer-debug -look real -openAnimal deer -retail backstrap -debug
+          shot p09-beef-foreshank -look real -openAnimal beef -retail foreshank
+          shot p10-rib-cut -look real -openAnimal beef -cutMode rib -cutProgress 0.5
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |
