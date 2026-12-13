@@ -310,13 +310,13 @@ def beef_brisket(d, p):
     cart = bar(cart_path, 1.6)
     rib_sp = spans_at(centres, step * 0.27)
     C.reserve(ell(0, -H + 25, 14, 16).difference(cart.buffer(0.2)).difference(st))   # chest cavity
-    C.paint(cart, "silver", None, M("Breastbone & cartilage", *rib_sp), keep=False)
+    C.paint(cart, "bone", None, M("Breastbone & cartilage", *rib_sp), keep=False)
     C.paint(cart, "meat", "lean", M("Breastbone & cartilage", *gaps_between(centres, step * 0.27, first, T1)), keep=False)
-    C.paint(cart, "fat", None, M("Breastbone & cartilage", (T0, first)))
+    C.paint(cart, "meat", "med", M("Brisket flat", (T0, first)))   # no cartilage ahead of the first rib
     # hard fat (deckle) on the bones, the flat over it, seam fat, then the point at the front
     fatcap = band(full, 1.8)
     C.reserve(fatcap)
-    deckle = cart.buffer(1.5).union(st.buffer(1.3))
+    deckle = cart.buffer(0.6).union(st.buffer(0.7))
     C.paint(deckle, "fat", None, BONE)
     # the point (superficial pectoral) is the thick lump on the outside at the front, with the deckle seam under it
     point = smooth(ell(10.5, -H + 4.6, 11.5, 4.4, 20).intersection(full.buffer(-1.8)), 0.6)
@@ -325,7 +325,7 @@ def beef_brisket(d, p):
     C.paint(point.buffer(1.0).difference(point), "fat", None, M("Brisket point", (T0, TP)) + M("Brisket flat", (TP, T1)))
     # the flat (deep pectoral) lies on the cartilages and breastbone and runs up the side of the chest
     flat_zone = cart.buffer(5.0).union(st.buffer(4.8)).union(ell(17, -H + 32, 6, 9, -35)) \
-        .difference(cart.buffer(1.6)).difference(st.buffer(1.4))
+        .difference(cart.buffer(0.6)).difference(st.buffer(0.7))
     flat = smooth(flat_zone.intersection(full.buffer(-1.8)), 0.6)
     C.paint(flat, "meat", "med", FLAT, gap=0.3)
     C.used = C.used.difference(fatcap)

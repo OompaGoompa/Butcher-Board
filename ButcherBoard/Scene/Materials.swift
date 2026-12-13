@@ -70,6 +70,22 @@ enum TextureLibrary {
     }
 
     static func hide(_ animalId: String) -> UIImage? { image("hide_\(animalId)") }
+    /// The coat for one part of a live animal: a lamb's face and legs have short hair, not wool.
+    static func coatName(_ animalId: String, slot: String?) -> String {
+        if animalId == "lamb", let s = slot, ["head", "nose", "foreleg_lower", "hindleg_lower"].contains(s) {
+            return "hide_lamb_face"
+        }
+        return "hide_\(animalId)"
+    }
+    /// How many times the coat repeats per metre on generated meshes.
+    static func coatScale(_ name: String) -> Float {
+        switch name {
+        case "hide_lamb": return 2.2
+        case "hide_chicken": return 2.6
+        case "hide_lamb_face": return 4
+        default: return 3
+        }
+    }
     static var bone: UIImage? { image("bone") }
 
     /// Sawn bone face: spongy bone with red marrow.
@@ -189,6 +205,31 @@ enum Painter {
         }
     }
 
+    /// Soft, velvety edge light for hair, wool and feathers: a coat catches the light at grazing angles.
+    static let coatShader = """
+    #pragma body
+    float bbRim = 1.0 - saturate(dot(normalize(_surface.normal), normalize(_surface.view)));
+    _surface.diffuse.rgb *= (0.88 + 0.55 * bbRim * bbRim);
+    """
+
+    static func setShader(_ m: SCNMaterial, _ src: String?) {
+        let cur = m.shaderModifiers?[.surface]
+        if cur == src { return }
+        m.shaderModifiers = src.map { [.surface: $0] }
+    }
+
+    /// The live animal's coat (hair, wool, skin or feathers) with its bump map.
+    static func applyCoat(_ m: SCNMaterial, animalId: String, slot: String?, primitive: Bool) {
+        let name = TextureLibrary.coatName(animalId, slot: slot)
+        let scale = TextureLibrary.coatScale(name) * (primitive ? 0.5 : 1)
+        let bump: CGFloat = animalId == "pork" ? 0.5 : animalId == "lamb" && name == "hide_lamb" ? 1.0 : 0.8
+        setTexture(m, TextureLibrary.image(name), scale: scale, fallback: Palette.unmapped,
+                   normal: TextureLibrary.normal(name), bump: bump)
+        m.specular.contents = UIColor(white: animalId == "pork" ? 0.16 : 0.05, alpha: 1)
+        m.shininess = animalId == "pork" ? 0.35 : 0.15
+        setShader(m, animalId == "pork" ? nil : coatShader)
+    }
+
     static func setTexture(_ m: SCNMaterial, _ img: UIImage?, scale: Float, fallback: UIColor,
                            normal: UIImage? = nil, bump: CGFloat = 0.7) {
         if let img {
@@ -232,6 +273,7 @@ enum Painter {
         m.lightingModel = .blinn
         m.isDoubleSided = true
         m.normal.contents = nil
+        setShader(m, nil)
         // primitives (spheres/cones) have 0..1 UVs; generated meshes use metres
         let meatScale: Float = primitive ? 2 : 5
         let skinScale: Float = primitive ? 3 : 6
@@ -264,7 +306,8 @@ enum Painter {
         // fat cap / skin band on cut faces
         if i == 2 {
             if look == .live && node.role != .piece {
-                setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
+                applyCoat(m, animalId: animalId, slot: node.slot, primitive: primitive)
+                return
             } else if animalId == "deer" {
                 setTexture(m, TextureLibrary.image("silverskin"), scale: skinScale, fallback: Palette.fat)
             } else {
@@ -319,14 +362,14 @@ enum Painter {
                     setTexture(m, TextureLibrary.cutFace(animalId, "lean"), scale: faceScale, fallback: Palette.core)
                 }
             } else if look == .live && (i == 0 ? node.outerIsSurface : true) {
-                // live animal: hide everywhere, including the seams between cuts
-                setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
-                m.specular.contents = UIColor(white: 0.08, alpha: 1)
+                // live animal: coat everywhere, including the seams between cuts
+                applyCoat(m, animalId: animalId, slot: node.slot, primitive: primitive)
             } else if i == 0 && node.outerIsSurface {
                 // lean, hard-working areas (legs, round) show red meat under thin fat on a real carcass
                 let lean = node.texLevel == "lean" && (animalId == "beef" || animalId == "lamb")
-                setTexture(m, lean ? TextureLibrary.image("silverskin") : TextureLibrary.carcassOuter(animalId),
-                           scale: skinScale, fallback: Palette.fat)
+                setTexture(m, lean ? TextureLibrary.image("carcass_lean_\(animalId)") : TextureLibrary.carcassOuter(animalId),
+                           scale: lean ? skinScale * 0.6 : skinScale, fallback: Palette.fat,
+                           normal: outerNormal(animalId), bump: 0.25)
             } else if i == 0 {
                 setTexture(m, TextureLibrary.muscleOuter(animalId, node.texLevel), scale: meatScale, fallback: Palette.core)
             } else {
@@ -334,8 +377,7 @@ enum Painter {
             }
         case .shape:
             if look == .live {
-                setTexture(m, TextureLibrary.hide(animalId), scale: skinScale, fallback: Palette.unmapped)
-                m.specular.contents = UIColor(white: 0.08, alpha: 1)
+                applyCoat(m, animalId: animalId, slot: node.slot, primitive: primitive)
             } else {
                 setTexture(m, TextureLibrary.carcassOuter(animalId), scale: skinScale, fallback: Palette.fat)
             }
