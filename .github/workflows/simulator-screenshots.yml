@@ -52,9 +52,11 @@ jobs:
           shot 15-spread-beef-chuck -look real -openAnimal beef -retail chuck
           shot 16-spread-pork-loin -look real -openAnimal pork -retail loin
           shot 17-spread-lamb-rack -look real -openAnimal lamb -retail rack
-          shot 18-spread-deer-hind -look real -openAnimal deer -retail hindquarter
+          shot 18-spread-deer-backstrap -look real -openAnimal deer -retail backstrap
           shot 19-spread-chicken-thigh -look real -openAnimal chicken -retail thigh
           shot 20-spread-pork-belly -look real -openAnimal pork -retail belly
+          shot 21-spread-lamb-loin -look real -openAnimal lamb -retail loin
+          shot 22-spread-beef-sirloin-uk -look real -openAnimal beef -map uk -retail sirloin
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-screenshots branch
         run: |

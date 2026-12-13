@@ -146,6 +146,21 @@ enum Painter {
             guard let mats = g.geometry?.materials else { continue }
             let primitive = g.geometry.map { type(of: $0) != SCNGeometry.self } ?? false
             for (i, m) in mats.enumerated() {
+                if let name = m.name, name.hasPrefix(RealCutBuilder.materialPrefix) {
+                    // real-cut materials are set up when built; only emphasis changes
+                    let base = RealCutBuilder.baseMultiply(name)
+                    m.multiply.contents = style.dim ? base.scaled(0.7) : base
+                    if let f = style.flash {
+                        m.emission.contents = f.scaled(0.55)
+                    } else if style.highlight {
+                        m.emission.contents = accentGlow
+                    } else {
+                        m.emission.contents = UIColor.black
+                    }
+                    m.transparency = style.transparency
+                    m.writesToDepthBuffer = style.transparency >= 1
+                    continue
+                }
                 configure(m, element: i, node: node, look: look, animalId: animalId, primitive: primitive)
                 // emphasis
                 m.multiply.contents = style.dim ? UIColor(white: look == .chart ? 1 : 0.7, alpha: 1) : UIColor.white
@@ -160,6 +175,8 @@ enum Painter {
                 m.writesToDepthBuffer = style.transparency >= 1
             }
             // dimming for chart look is done by colour mixing
+            let isReal = mats.first?.name?.hasPrefix(RealCutBuilder.materialPrefix) ?? false
+            if isReal { continue }
             if look == .chart && style.dim && style.flash == nil {
                 for (i, m) in mats.enumerated() {
                     let c = node.baseColor.mixed(with: UIColor(white: 0.68, alpha: 1), amount: 0.8)

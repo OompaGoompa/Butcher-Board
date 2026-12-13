@@ -136,7 +136,9 @@ struct AnimalSceneView: UIViewRepresentable {
             guard let b = built, let part = map?.part(partId), part.hasPieces else { return [] }
             let (lo, hi) = b.partBounds[partId] ?? (b.center, b.center)
             let nodes = SceneBuilder.buildPieces(part: part, surfaces: b.surfaces, primalCenter: (lo + hi) / 2,
-                                                 capT: SceneBuilder.capThickness(animalId))
+                                                 capT: SceneBuilder.capThickness(animalId),
+                                                 section: PrimalSections.section(animal: animalId, map: mapId, part: partId),
+                                                 animalId: animalId)
             for n in nodes {
                 n.basePos = n.simdPosition
                 n.isHidden = true
@@ -331,6 +333,10 @@ struct AnimalSceneView: UIViewRepresentable {
                     if st.flashCut == n.pieceName {
                         style.flash = st.flashGood ? UIColor(hex: "#2ECC71") : UIColor(hex: "#E74C3C")
                     }
+                    // realistic looks show the piece as it comes off the carcass; the chart keeps the colour blocks
+                    let real = st.look != .chart
+                    n.wedgeNode?.isHidden = real && (n.realNode != nil || n.realElsewhere)
+                    n.realNode?.isHidden = !real
                     Painter.paint(n, look: st.look, animalId: animalId, style: style)
                     let e = Float(st.explode)
                     let spread = n.explodeDir * scale * (0.012 + e * 0.1)

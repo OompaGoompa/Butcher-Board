@@ -33,6 +33,12 @@ final class PieceNode: PartNode {
     var layerDepth: Float = 0.5
     /// Slab children for sliced cuts (steaks/chops), with the direction they spread apart.
     var slabs: [(node: SCNNode, dir: SIMD3<Float>, index: Float)] = []
+    /// The simple block shape used in the colour chart look.
+    var wedgeNode: SCNNode?
+    /// The piece as it really comes off the carcass (muscles, fat, bones), used in the realistic looks.
+    var realNode: SCNNode?
+    /// Another node already shows this piece's real shape (a piece listed twice in the data).
+    var realElsewhere = false
 }
 
 struct BuiltScene {
@@ -456,13 +462,20 @@ enum SceneBuilder {
         }
     }
 
-    static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>, capT: Double = 0) -> [PieceNode] {
+    static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>, capT: Double = 0,
+                            section: PrimalSection? = nil, animalId: String = "") -> [PieceNode] {
         let colorIndex = pieceColorIndex(part)
         var out: [PieceNode] = []
+        var realDone = Set<String>()
+        let body = (surfaces["torso"] as? TorsoSurface)?.body
         for piece in part.pieces ?? [] {
             guard let s = surfaces[piece.loft] else { continue }
             for side: Float in [1, -1] {
                 let node = PieceNode()
+                let wedge = SCNNode()
+                wedge.name = "wedge"
+                node.addChildNode(wedge)
+                node.wedgeNode = wedge
                 node.partId = part.id
                 node.pieceName = piece.name
                 node.kind = piece.kindValue
@@ -497,7 +510,7 @@ enum SceneBuilder {
                                     inset: 0, radialGap: 0.012, capT: pieceCap, into: &acc)
                         guard let geo = acc.geometry() else { continue }
                         let child = SCNNode(geometry: geo)
-                        node.addChildNode(child)
+                        wedge.addChildNode(child)
                         slabNodes.append(child)
                         slabCenters.append(acc.centroid)
                         all += acc.centroid
@@ -515,7 +528,7 @@ enum SceneBuilder {
                     Solid.build(surface: s, polys: raw, r0: piece.r[0], r1: piece.r[1], side: side,
                                 inset: inset, radialGap: 0.012, capT: pieceCap, into: &acc)
                     guard let geo = acc.geometry() else { continue }
-                    node.geometry = geo
+                    wedge.geometry = geo
                     all = acc.centroid
                     n = 1
                 }
@@ -534,6 +547,22 @@ enum SceneBuilder {
                 if simd_length(dir) < 1e-4 { dir = SIMD3<Float>(0, 0, side) }
                 node.explodeDir = simd_normalize(dir)
                 applyMaterials(to: node, base: node.baseColor)
+                // the real cut, built once per piece and side from the primal's anatomical section
+                if let section, let body, section.layers.contains(where: { $0.piece == piece.name }) {
+                    let key = "\(piece.name)|\(side)"
+                    if realDone.contains(key) {
+                        node.realElsewhere = true
+                    } else if let real = RealCutBuilder.build(section: section, piece: piece.name, sliceT: piece.sliceT,
+                                                              body: body, side: side, animalId: animalId) {
+                        realDone.insert(key)
+                        node.addChildNode(real.node)
+                        node.realNode = real.node
+                        for sl in real.slabs {
+                            // steaks fan out further than the chart blocks so their faces show
+                            node.slabs.append((node: sl.node, dir: sl.dir * 3.2, index: sl.index))
+                        }
+                    }
+                }
                 out.append(node)
             }
         }
