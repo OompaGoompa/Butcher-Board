@@ -346,10 +346,24 @@ struct AnimalSceneView: UIViewRepresentable {
                     for slab in n.slabs {
                         slab.node.simdPosition = slab.dir * slab.index * scale * e * 0.012
                     }
+                    // real steaks turn their cut face to the viewer and shingle out along the primal
+                    let tip = real ? Self.smooth((e - 0.04) / 0.36) : 0
+                    let turn = simd_quatf(angle: -1.13 * tip, axis: SIMD3<Float>(0, 1, 0))
+                    let lean = simd_quatf(angle: -0.22 * tip, axis: simd_act(turn, SIMD3<Float>(0, 0, 1)))
+                    for t in n.tips {
+                        let step = scale * e * 0.012 * 3.2 + t.width * 0.5 * tip
+                        t.node.simdPosition = t.centre + t.dir * t.index * step
+                        t.node.simdOrientation = lean * turn
+                    }
                 }
             }
             SCNTransaction.commit()
             lastState = st
+        }
+
+        static func smooth(_ x: Float) -> Float {
+            let c = min(max(x, 0), 1)
+            return c * c * (3 - 2 * c)
         }
 
         // MARK: Taps

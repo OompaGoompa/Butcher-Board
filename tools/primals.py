@@ -374,6 +374,71 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
     return S
 
 
+# ------------------------------------------------------------------ the body wall (plate, belly, spareribs, breast)
+
+CM_PER_M = {"beef": 100.0, "pork": 55.0, "lamb": 47.0, "deer": 50.0}
+
+
+def sample_body(d, t):
+    prof = d["body"]["profile"]
+    for i in range(len(prof) - 1):
+        a, b = prof[i], prof[i + 1]
+        if a[0] <= t <= b[0]:
+            f = (t - a[0]) / (b[0] - a[0]) if b[0] > a[0] else 0
+            return [a[k] + (b[k] - a[k]) * f for k in (1, 2)]
+    return prof[-1][1:3]
+
+
+def wall(key, aid, d, p, *, a0, a1, layers, assign, sternum=None):
+    """layers: (tag, mat, grade, thickness cm) from the outside in. "ribs" is the rib layer: bone at each rib,
+    intercostal meat between (cartilage near the breastbone). assign: (piece, a_lo, a_hi, tags, t_override)."""
+    names = {pc.get("cut") or pc.get("label") for pc in p["pieces"] if pc["loft"] == "torso"}
+    ts = [t_range(p, n) for n in names]
+    T0, T1 = min(a for a, _ in ts), max(b for _, b in ts)
+    w, h = sample_body(d, (T0 + T1) / 2)
+    k = CM_PER_M[aid]
+    W, H = round(w * k, 2), round(h * k, 2)
+    S = Section(key, W, H, a1, part=p)
+    S.region = S.region.intersection(sector(W, H, a1, a0)).buffer(0)
+    full = ell(0, 0, W, H)
+    half = box(0, -2 * H, 2 * W, 2 * H)
+    depth = 0.0
+    rings = {}
+    for tag, mat, grade, th in layers:
+        g = full.buffer(-depth).difference(full.buffer(-(depth + th))).intersection(half) if depth > 0 else \
+            full.difference(full.buffer(-th)).intersection(half)
+        rings[tag] = (g, mat, grade)
+        depth += th
+    centres, step = rib_centres(d, 0, 1)
+    for piece, lo, hi, tags, tover in assign:
+        zone = sector(W, H, hi, lo)
+        tr = tover or t_range(p, piece)
+        for tag in tags:
+            g, mat, grade = rings[tag]
+            g = g.intersection(zone)
+            if g.is_empty:
+                continue
+            if tag == "ribs":
+                inside = [c for c in centres if tr[0] - step * 0.3 <= c <= tr[1] + step * 0.3]
+                last = max(centres) + step * 0.5
+                bone_sp = spans_at(inside, step * 0.27)
+                gaps = gaps_between(inside, step * 0.27, tr[0], min(tr[1], last))
+                if tr[1] > last:
+                    gaps.append([round(max(tr[0], last), 4), round(tr[1], 4)])
+                cart = g.intersection(sector(W, H, 1.0, 0.86))
+                bone = g.difference(cart)
+                S.paint(bone, "bone", None, [(piece, bone_sp)], keep_used=False)
+                S.paint(cart, "silver", None, [(piece, bone_sp)], keep_used=False)
+                S.paint(g, "meat", "lean", [(piece, gaps)], keep_used=False)
+            else:
+                S.paint(g, mat, grade, [(piece, [list(tr)])], keep_used=False)
+    if sternum:
+        piece, th = sternum
+        st = ell(0, -H + th * 0.9, th * 1.2, th * 0.9).intersection(half)
+        S.paint(st, "bone", None, [(piece, [list(t_range(p, piece))])], keep_used=False)
+    return S
+
+
 # ------------------------------------------------------------------ build
 
 def build():
@@ -404,7 +469,7 @@ def build():
     # pork: back fat over a big lean eye, rind on the outside
     p = part(pork, "na", "loin")
     s = 0.55
-    S = dorsal("pork/na/loin", pork, p, W=17.6, H=19.3, a1=0.45, kind="thoracic", s=s, fat=1.9, fat_lat=2.3, skin=0.25,
+    S = dorsal("pork/na/loin", pork, p, W=17.6, H=19.3, a1=0.45, kind="thoracic", s=s, fat=1.9, fat_lat=2.3, skin=0.0,
                eye=(13.0, 0, 9.6, 4.9, -12), eye_pieces=["Rib chops", "Loin chops", "Sirloin chops & roast"],
                chine_piece="Chine & feather bones", rib_piece="Back ribs", lateral_piece="Centre-cut loin roast",
                grade_eye="lean", grade_lat="med", complexus=False)
@@ -429,6 +494,54 @@ def build():
                chine_piece="Spine", rib_piece="Rib tops & vertebrae", lateral_piece=None, void_lateral=True,
                grade_eye="lean", complexus=False)
     out["deer/na/backstrap"] = S.export()
+
+    # ---- body wall cuts
+    p = part(beef, "na", "plate")
+    L = [("fat", "fat", None, 1.6), ("cut", "meat", "lean", 0.7), ("seam", "fat", None, 0.5), ("mus", "meat", "med", 3.0),
+         ("seam2", "fat", None, 0.3), ("ribs", None, None, 1.8), ("pleura", "silver", None, 0.15), ("inner", "meat", "lean", 2.2)]
+    out["beef/na/plate"] = wall("beef/na/plate", "beef", beef, p, a0=0.5, a1=1.0, layers=L, assign=[
+        ("Short ribs", 0.52, 0.78, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Rib bones", 0.52, 0.78, ["ribs", "pleura"], None),
+        ("Plate ribs", 0.51, 0.78, ["fat", "cut", "seam", "mus", "seam2", "ribs", "pleura"], None),
+        ("Hanger steak", 0.56, 0.74, ["inner"], None),
+        ("Plate trim (ground beef)", 0.78, 1.0, ["fat", "cut", "seam", "mus"], None),
+        ("Inside skirt", 0.78, 1.0, ["seam2", "ribs", "pleura"], None),
+        ("Outside skirt steak", 0.78, 1.0, ["seam2", "ribs", "pleura", "inner"], None)]).export()
+
+    p = part(beef, "uk", "flat_rib")
+    out["beef/uk/flat_rib"] = wall("beef/uk/flat_rib", "beef", beef, p, a0=0.55, a1=1.0, layers=L, assign=[
+        ("Short ribs", 0.55, 1.0, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Rib ends", 0.55, 1.0, ["ribs", "pleura"], None)]).export()
+
+    p = part(pork, "na", "belly")
+    LB = [("skin", "skin", None, 0.25), ("f1", "fat", None, 1.3), ("m1", "meat", "lean", 0.45), ("f2", "fat", None, 0.8),
+          ("m2", "meat", "med", 1.1), ("f3", "fat", None, 0.6), ("m3", "meat", "lean", 0.5)]
+    out["pork/na/belly"] = wall("pork/na/belly", "pork", pork, p, a0=0.45, a1=1.0, layers=LB, assign=[
+        ("Pork belly", 0.45, 1.0, ["skin", "f1", "m1", "f2", "m2", "f3", "m3"], None),
+        ("Side bacon", 0.45, 1.0, ["skin", "f1", "m1", "f2", "m2", "f3", "m3"], None),
+        ("Pancetta", 0.45, 1.0, ["f3", "m3"], (0.65, 0.777))]).export()
+
+    p = part(pork, "na", "spareribs")
+    depth0 = 0.25 + 1.3 + 0.45 + 0.8 + 1.1 + 0.6 + 0.5
+    LS = [("outer", "void", None, depth0), ("top", "meat", "med", 0.35), ("ribs", None, None, 1.1), ("pl", "silver", None, 0.12)]
+    out["pork/na/spareribs"] = wall("pork/na/spareribs", "pork", pork, p, a0=0.45, a1=1.0, layers=LS, assign=[
+        ("St. Louis–style ribs", 0.45, 0.78, ["top", "ribs", "pl"], None),
+        ("Rib tips", 0.78, 1.0, ["top", "ribs", "pl"], None)]).export()
+
+    p = part(lamb, "na", "breast")
+    LL = [("fat", "fat", None, 0.6), ("cut", "meat", "lean", 0.3), ("seam", "fat", None, 0.3), ("mus", "meat", "med", 1.2),
+          ("seam2", "fat", None, 0.2), ("ribs", None, None, 0.8), ("pl", "silver", None, 0.1)]
+    out["lamb/na/breast"] = wall("lamb/na/breast", "lamb", lamb, p, a0=0.6, a1=1.0, layers=LL, assign=[
+        ("Breast of lamb", 0.6, 1.0, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Riblets", 0.6, 1.0, ["fat", "cut", "seam", "mus", "seam2", "ribs", "pl"], None),
+        ("Rib ends & breastbone", 0.6, 1.0, ["ribs", "pl"], (0.12, 0.4))], sternum=("Rib ends & breastbone", 1.4)).export()
+
+    p = part(deer, "na", "ribs")
+    LD = [("sk", "silver", None, 0.15), ("cut", "meat", "lean", 0.4), ("f", "fat", None, 0.2), ("mus", "meat", "lean", 1.6),
+          ("s2", "silver", None, 0.1), ("ribs", None, None, 0.9), ("pl", "silver", None, 0.1)]
+    out["deer/na/ribs"] = wall("deer/na/ribs", "deer", deer, p, a0=0.3, a1=1.0, layers=LD, assign=[
+        ("Venison ribs", 0.3, 1.0, ["s2", "ribs", "pl"], None),
+        ("Rib meat", 0.3, 1.0, ["sk", "cut", "f", "mus"], None)]).export()
     return out
 
 

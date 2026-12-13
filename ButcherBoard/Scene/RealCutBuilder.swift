@@ -44,10 +44,21 @@ enum PrimalSections {
 enum RealCutBuilder {
     static let materialPrefix = "real|"
 
+    /// One steak or chop. `node` sits at the slab's centre (its meshes are offset inside it), so it can turn in place.
+    struct Slab {
+        let node: SCNNode
+        let centre: SIMD3<Float>
+        /// Unit direction along the primal (the way the slabs are stacked).
+        let dir: SIMD3<Float>
+        /// Position in the row, counted from the middle.
+        let index: Float
+        /// How wide the cut face is across the body.
+        let width: Float
+    }
+
     struct Result {
         let node: SCNNode
-        /// Steak / chop slabs, with the direction they fan apart and their index from the middle.
-        let slabs: [(node: SCNNode, dir: SIMD3<Float>, index: Float)]
+        let slabs: [Slab]
     }
 
     static func build(section: PrimalSection, piece: String, sliceT: Double?, body: BodySpec,
@@ -59,7 +70,7 @@ enum RealCutBuilder {
 
         let container = SCNNode()
         container.name = "real:\(piece)"
-        var slabs: [(node: SCNNode, dir: SIMD3<Float>, index: Float)] = []
+        var slabs: [Slab] = []
 
         var cuts: [(Double, Double)] = []
         if let st = sliceT, st > 0 {
@@ -106,10 +117,26 @@ enum RealCutBuilder {
                 slab.addChildNode(n)
             }
             guard !slab.childNodes.isEmpty else { continue }
-            container.addChildNode(slab)
             if cuts.count > 1 {
-                let axis = geo.axis((a + b) / 2)
-                slabs.append((node: slab, dir: axis, index: Float(k) - Float(cuts.count - 1) / 2))
+                // pivot the slab about its own centre
+                let (mn, mx) = slab.boundingBox
+                let c = SIMD3<Float>(Float(mn.x + mx.x) / 2, Float(mn.y + mx.y) / 2, Float(mn.z + mx.z) / 2)
+                let holder = SCNNode()
+                holder.name = "slab"
+                for ch in slab.childNodes {
+                    ch.removeFromParentNode()
+                    ch.simdPosition -= c
+                    holder.addChildNode(ch)
+                }
+                holder.simdPosition = c
+                container.addChildNode(holder)
+                var axis = geo.axis((a + b) / 2)
+                if simd_length(axis) < 1e-5 { axis = SIMD3<Float>(1, 0, 0) }
+                slabs.append(Slab(node: holder, centre: c, dir: simd_normalize(axis),
+                                  index: Float(k) - Float(cuts.count - 1) / 2,
+                                  width: max(Float(mx.z - mn.z), Float(mx.y - mn.y) * 0.6)))
+            } else {
+                container.addChildNode(slab)
             }
         }
         guard !container.childNodes.isEmpty else { return nil }

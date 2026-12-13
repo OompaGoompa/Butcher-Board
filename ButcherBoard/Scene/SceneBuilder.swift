@@ -39,6 +39,9 @@ final class PieceNode: PartNode {
     var realNode: SCNNode?
     /// Another node already shows this piece's real shape (a piece listed twice in the data).
     var realElsewhere = false
+    /// Real steaks and chops: each turns about its own centre so its cut face shows, and they shingle out
+    /// along the primal like steaks laid out on a platter.
+    var tips: [RealCutBuilder.Slab] = []
 }
 
 struct BuiltScene {
@@ -557,10 +560,7 @@ enum SceneBuilder {
                         realDone.insert(key)
                         node.addChildNode(real.node)
                         node.realNode = real.node
-                        for sl in real.slabs {
-                            // steaks fan out further than the chart blocks so their faces show
-                            node.slabs.append((node: sl.node, dir: sl.dir * 3.2, index: sl.index))
-                        }
+                        node.tips = real.slabs
                     }
                 }
                 out.append(node)
