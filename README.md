@@ -12,6 +12,8 @@ An iOS app for learning meat cutting.
   - Fat cap adds the fat layer.
   - Explode pulls the cuts apart so you can see where they separate.
 - **Breakdown mode**: a step-by-step cutting order for each animal and standard, animated on the model.
+- **Cut it yourself**: do the breakdown with your finger. Tap **Cut it**, then drag along the yellow line on the model to make each cut; the piece comes off when the line is traced. Works on the whole animal (into primals) and inside a primal (into retail cuts), where you can also slice steaks and chops. Drag anywhere off the line to turn the model; **Show cut** swings back to the line and **Cut it for me** skips the dragging.
+- **Yield info**: roughly how much of a typical carcass each primal is, in lb or kg, shown when you select a primal, on its detail page and in the animal's info sheet. Figures come from university extension cut-out guides (Penn State, Montana State, UW–Madison) and Ohio DNR for deer, listed in the app; deer per-cut and UK figures are estimates. Shares of the retail cuts inside a primal are estimated from the 3D model. Data: `Resources/Data/yields.json`, written by `tools/yields.py`.
 - **Cut details**: for each cut, where it is, how it separates, its bones and landmarks, tenderness, cooking methods, retail cuts (with their regional names), cutter's tips, and the same area on the other animals.
 - **My Media**: attach photos and videos (from your library or the camera) to any cut, optionally tagged to a retail cut, with notes. Everything stays on the phone. You can also see it in the Files app and save it to a single backup file.
 - **Food safety**:
