@@ -82,7 +82,7 @@ struct CutSession {
             st.breakPart = nil
             st.selected = nil
             if finishedAll {
-                st.explode = 0.6
+                st.explode = 0.3
                 st.cut = nil
                 return
             }
@@ -354,7 +354,9 @@ struct PieceYieldLine: View {
     var body: some View {
         let shares = YieldData.shared.pieceShares(animal: animal, part: part)
         let book = YieldData.shared.book(animal: animal.id, map: map.id)
-        if let s = shares[name] {
+        // a cut made from several pieces (a T-bone) gets the pieces' total
+        let found = part.pieceSet(for: name).compactMap { shares[$0] }
+        if !found.isEmpty, case let s = found.reduce(0, +) {
             let w = book?.part(part.id)?.pct.map { book!.weight(pct: $0 * s / 100, unit: settings.weightUnit) }
             Label("About \(YieldBook.pct(s)) of the \(part.name(settings.standard).lowercased())\(w.map { ", ≈ \($0)" } ?? "") (model estimate)",
                   systemImage: "scalemass")
@@ -378,7 +380,7 @@ struct PartYieldBlock: View {
                     Text(line).font(.subheadline.weight(.semibold))
                 }
                 if let note = y.note { Text(note).font(.footnote) }
-                Text("\(YieldBook.basisLabel(y.basis)). Based on \(book.animal.baseNote)")
+                Text("\(YieldBook.basisLabel(y.basis)). \(book.animal.baseNote)")
                     .font(.caption).foregroundStyle(.secondary)
                 if part.hasPieces {
                     let shares = YieldData.shared.pieceShares(animal: animal, part: part)

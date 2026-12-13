@@ -96,7 +96,7 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
             clear()
             guide = g
             if let g { build(g) }
-            if let g, !g.paths.isEmpty { aim(built: built) }
+            if let g, !g.paths.isEmpty { aimSoon(built: built, id: g.id) }
         } else if let g, let old = guide {
             guide = g
             if g.aimToken != old.aimToken { aim(built: built) }
@@ -185,6 +185,14 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
     // MARK: Camera
 
     /// Swing the camera round so the cut line faces the viewer.
+    /// Aims after the view's own camera moves (first layout, zooming to a primal) have run.
+    private func aimSoon(built: BuiltScene, id: String) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            guard let self, self.guide?.id == id else { return }
+            self.aim(built: built)
+        }
+    }
+
     private func aim(built: BuiltScene) {
         guard let view, let pov = view.pointOfView, !dots.isEmpty else { return }
         var lo = SIMD3<Float>(repeating: .greatestFiniteMagnitude), hi = -lo

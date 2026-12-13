@@ -102,9 +102,9 @@ enum CutPlanner {
             if later.isEmpty {
                 title = "Last piece: \(name)"
             } else if kind == "bone" {
-                title = "Take off the \(name.lowercased())"
+                title = "Take off the \(lowerFirst(name))"
             } else {
-                title = "Cut out the \(name.lowercased())"
+                title = "Cut out the \(lowerFirst(name))"
             }
             steps.append(CutStep(id: "primal/\(map.id)/\(part.id)/\(k)", title: title, detail: how,
                                  moving: [name], paths: paths, slices: slices, keep: false))
@@ -316,6 +316,12 @@ enum CutPlanner {
             let n = SIMD3<Float>(0, 1, 0)
             return GuidePoint(pos: p + n * lift * 1.5, normal: n)
         }
+    }
+
+    /// "Strip loin steak" → "strip loin steak", keeping capitals later on (the T in T-bone).
+    private static func lowerFirst(_ s: String) -> String {
+        guard let f = s.first else { return s }
+        return f.lowercased() + s.dropFirst()
     }
 
     // MARK: Geometry

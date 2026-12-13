@@ -48,7 +48,7 @@ jobs:
           shot c04-beef-cut-summary -look real -openAnimal beef -cutMode carcass -cutStep 99
           shot c05-loin-cut-start -look real -openAnimal beef -cutMode loin -cutProgress 0.5
           shot c06-loin-cut-done -look real -openAnimal beef -cutMode loin -cutStep 1 -cutStage done
-          shot c07-loin-slicing -look real -openAnimal beef -cutMode loin -cutStage slicing -cutProgress 0.4
+          shot c07-loin-slicing -look real -openAnimal beef -cutMode loin -cutStep 2 -cutStage slicing -cutProgress 0.4
           shot c08-loin-summary -look real -openAnimal beef -cutMode loin -cutStep 99
           shot c09-pork-cut -look real -openAnimal pork -cutMode carcass -cutStep 1 -cutProgress 0.5
           shot c10-chicken-cut -look real -openAnimal chicken -cutMode carcass -cutStep 1 -cutProgress 0.5

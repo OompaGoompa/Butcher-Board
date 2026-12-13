@@ -158,7 +158,9 @@ struct AnimalViewerView: View {
                     }
                     switch LaunchArgs.value("-cutStage") {
                     case "done": cs.finishCut()
-                    case "slicing": cs.finishCut(); cs.startSlicing()
+                    case "slicing":
+                        cs.finishCut()
+                        if cs.canSlice { cs.startSlicing() }
                     default: break
                     }
                     if let d = LaunchArgs.value("-cutProgress").flatMap(Double.init) {
