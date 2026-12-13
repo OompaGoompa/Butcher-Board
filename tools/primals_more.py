@@ -347,7 +347,8 @@ def beef_flank(d, p):
     body = half_body(W, H)
     T0, T1 = 0.58, 0.79
     C = Canvas(body.intersection(sector(W, H, 0.5, 1.0)))
-    layers = [("fat", "fat", None, 1.5), ("cut", "meat", "lean", 0.45), ("seam", "fat", None, 0.45),
+    # trimmed: a membrane on the outside, a little fat under it
+    layers = [("skin", "silver", None, 0.2), ("fat", "fat", None, 0.4), ("cut", "meat", "lean", 1.4), ("seam", "fat", None, 0.35),
               ("mus", "meat", "lean", 2.1), ("silv", "silver", None, 0.18), ("trans", "meat", "lean", 0.8),
               ("perit", "fat", None, 0.6)]
     depth = 0

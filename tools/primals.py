@@ -528,12 +528,12 @@ def build():
 
     # ---- body wall cuts
     p = part(beef, "na", "plate")
-    L = [("fat", "fat", None, 1.6), ("cut", "meat", "lean", 0.7), ("seam", "fat", None, 0.5), ("mus", "meat", "med", 3.0),
+    L = [("fat", "fat", None, 0.5), ("cut", "meat", "lean", 1.6), ("seam", "fat", None, 0.4), ("mus", "meat", "med", 3.0),
          ("seam2", "fat", None, 0.3), ("ribs", None, None, 1.8), ("pleura", "silver", None, 0.15), ("inner", "meat", "lean", 2.2)]
     out["beef/na/plate"] = wall("beef/na/plate", "beef", beef, p, a0=0.5, a1=1.0, layers=L, assign=[
-        ("Short ribs", 0.52, 0.78, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Short ribs", 0.52, 0.78, ["cut", "seam", "mus", "seam2"], None),
         ("Rib bones", 0.52, 0.78, ["ribs", "pleura"], None),
-        ("Plate ribs", 0.51, 0.78, ["fat", "cut", "seam", "mus", "seam2", "ribs", "pleura"], None),
+        ("Plate ribs", 0.51, 0.78, ["cut", "seam", "mus", "seam2", "ribs", "pleura"], None),
         ("Hanger steak", 0.56, 0.74, ["inner"], None),
         ("Plate trim (ground beef)", 0.78, 1.0, ["fat", "cut", "seam", "mus"], None),
         ("Inside skirt", 0.78, 1.0, ["seam2", "ribs", "pleura"], None),
@@ -541,7 +541,7 @@ def build():
 
     p = part(beef, "uk", "flat_rib")
     out["beef/uk/flat_rib"] = wall("beef/uk/flat_rib", "beef", beef, p, a0=0.55, a1=1.0, layers=L, assign=[
-        ("Short ribs", 0.55, 1.0, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Short ribs", 0.55, 1.0, ["cut", "seam", "mus", "seam2"], None),
         ("Rib ends", 0.55, 1.0, ["ribs", "pleura"], None)]).export()
 
     p = part(pork, "na", "belly")
@@ -560,11 +560,11 @@ def build():
         ("Rib tips", 0.78, 1.0, ["top", "ribs", "pl"], None)]).export()
 
     p = part(lamb, "na", "breast")
-    LL = [("fat", "fat", None, 0.6), ("cut", "meat", "lean", 0.3), ("seam", "fat", None, 0.3), ("mus", "meat", "med", 1.2),
+    LL = [("fat", "fat", None, 0.35), ("cut", "meat", "lean", 0.55), ("seam", "fat", None, 0.3), ("mus", "meat", "med", 1.2),
           ("seam2", "fat", None, 0.2), ("ribs", None, None, 0.8), ("pl", "silver", None, 0.1)]
     out["lamb/na/breast"] = wall("lamb/na/breast", "lamb", lamb, p, a0=0.6, a1=1.0, layers=LL, assign=[
         ("Breast of lamb", 0.6, 1.0, ["fat", "cut", "seam", "mus", "seam2"], None),
-        ("Riblets", 0.6, 1.0, ["fat", "cut", "seam", "mus", "seam2", "ribs", "pl"], None),
+        ("Riblets", 0.6, 1.0, ["cut", "seam", "mus", "seam2", "ribs", "pl"], None),
         ("Rib ends & breastbone", 0.6, 1.0, ["ribs", "pl"], (0.12, 0.4))], sternum=("Rib ends & breastbone", 1.4)).export()
 
     p = part(deer, "na", "ribs")
