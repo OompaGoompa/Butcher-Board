@@ -135,14 +135,21 @@ struct ShapeSpec: Codable {
     let rb: Double?
     let mirror: Bool?
     let isInternal: Bool?
+    /// For kind "loft": elliptical sections [x, y, z, halfWidth, halfDepth] along the shape's axis.
+    let knots: [[Double]]?
 
     enum CodingKeys: String, CodingKey {
-        case slot, kind, c, r, a, b, ra, rb, mirror
+        case slot, kind, c, r, a, b, ra, rb, mirror, knots
         case isInternal = "internal"
     }
 
     var center: [Double] {
         if let c { return c }
+        if let knots, !knots.isEmpty {
+            let n = Double(knots.count)
+            return [knots.map { $0[0] }.reduce(0, +) / n, knots.map { $0[1] }.reduce(0, +) / n,
+                    knots.map { $0[2] }.reduce(0, +) / n]
+        }
         if let a, let b { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2] }
         return [0, 0, 0]
     }
