@@ -5,6 +5,8 @@ name: Cut-it-yourself screenshots
 
 on:
   workflow_dispatch:
+  push:
+    branches: [cut-it-yourself]
 
 permissions:
   contents: write
