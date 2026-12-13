@@ -80,8 +80,8 @@ enum TextureLibrary {
     /// How many times the coat repeats per metre on generated meshes.
     static func coatScale(_ name: String) -> Float {
         switch name {
-        case "hide_lamb": return 2.2
-        case "hide_chicken": return 2.6
+        case "hide_lamb": return 1.3
+        case "hide_chicken": return 1.8
         case "hide_lamb_face": return 4
         default: return 3
         }

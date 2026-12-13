@@ -137,7 +137,7 @@ def wool(name, seed):
     lump = upsample(domes(2600, 0.016, 0.03, seed))
     crimp = strands(seed + 1, 30, 1.2, 16, 0.03, curl=1.6)
     h = lump * 0.8 + crimp * 0.25
-    rgb = mix(col((168, 156, 134)), col((238, 231, 212)), np.clip(smooth(0.0, 0.95, lump), 0, 1))
+    rgb = mix(col((180, 170, 148)), col((240, 233, 214)), np.clip(smooth(0.0, 0.95, lump) * 0.7 + 0.3, 0, 1))
     rgb = mix(rgb, col((248, 244, 232)), crimp * 0.3 * lump)
     rgb *= (0.93 + 0.1 * noise(2, 6, seed + 2))[..., None]
     save(name, rgb)
@@ -167,17 +167,17 @@ def feathers(name, seed, c_dark, c_light, rows=9, cols=7):
             barbs = 0.5 + 0.5 * np.sin((dv / Wd * 18 + du / L * 6) * np.pi)
             shaft = np.exp(-(dv / (Wd * 0.05)) ** 2)
             vane = np.where(take, barbs * 0.5 + shaft * 0.8, vane)
-    edge = smooth(0.0, 0.25, shade)
-    rgb = mix(col(c_dark), col(c_light), np.clip(edge * 0.75 + vane * 0.2, 0, 1))
+    edge = smooth(0.0, 0.35, shade)
+    rgb = mix(col(c_dark), col(c_light), np.clip(edge * 0.45 + vane * 0.15 + 0.4, 0, 1))
     save(name, rgb)
-    normal_map(name + "_n", edge * 0.7 + vane * 0.25, 2.2)
+    normal_map(name + "_n", edge * 0.5 + vane * 0.2, 1.6)
 
 
 def carcass_lean(name, fat, meat, seed):
     """Thin fat and membrane over lean muscle: cream patches with pink-red showing through."""
     n = noise(4, 16, seed)
     streak = noise(10, 40, seed + 1, aniso=(0.3, 2.0))
-    t = smooth(0.25, 0.6, n * 0.6 + streak * 0.4) * 0.85 + 0.1
+    t = smooth(0.2, 0.7, n * 0.6 + streak * 0.4) * 0.6 + 0.3
     rgb = mix(col(meat), col(fat), t)
     rgb *= (0.93 + 0.1 * noise(30, 90, seed + 2))[..., None]
     save(name, rgb)
@@ -185,8 +185,8 @@ def carcass_lean(name, fat, meat, seed):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    hair_coat("hide_beef", (70, 30, 16), (120, 58, 30), (176, 104, 62), 71)
-    hair_coat("hide_deer", (86, 62, 42), (132, 98, 66), (196, 164, 126), 74, angle=10, length=60, density=0.016)
+    hair_coat("hide_beef", (98, 46, 24), (122, 60, 32), (176, 104, 62), 71)
+    hair_coat("hide_deer", (108, 80, 54), (130, 98, 66), (196, 164, 126), 74, angle=10, length=60, density=0.016)
     hair_coat("hide_lamb_face", (196, 178, 150), (226, 212, 186), (246, 238, 222), 76, length=34, density=0.02,
               sheen=0.25, strength=1.6)
     pig_skin("hide_pork", 72)
