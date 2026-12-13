@@ -410,6 +410,77 @@ def beef_hip_torso(d, p):
     return export(W, H, [C], tip=False)
 
 
+# ------------------------------------------------------------------ beef sirloin (torso)
+
+def beef_sirloin(d, p):
+    """The sirloin between the loin and the round, cut across behind the last lumbar vertebra.
+
+    Top sirloin: the gluteus medius, a big lean muscle lying on the wing of the hip bone (ilium), with the
+    top sirloin cap (the front of the biceps femoris, picanha) over its outer top edge under the fat.
+    Bottom sirloin: the tri-tip (tensor fasciae latae) on the outside of the lower side, the ball tip (the
+    front of the knuckle) in front of it, and the thin flap (internal oblique) on the inside of the wall.
+    The tenderloin runs under the hip bone and is its own primal, so its place is left open."""
+    W, H = 37.0, 42.0
+    full = ell(0, 0, W, H)
+    region = full.intersection(sector(W, H, 0.0, 0.5))
+    C = Canvas(region)
+    T0, T1 = 0.66, 0.82
+    BONE = M("Hip bone & backbone", (T0, T1))
+    TOP = M("Top sirloin steak", (T0, T1))
+    CAP = [("Top sirloin cap", [[0.73, T1]]), ("Top sirloin steak", [[T0, 0.73]])]
+    LOW = [("Bottom sirloin ball tip", [[T0, 0.72]]), ("Tri-tip", [[0.72, T1]])]
+    FLAP = M("Bottom sirloin flap", (T0, T1))
+    inside = full.buffer(-1.8)
+    fat = band(full, 1.4).union(band(full, 2.2).intersection(box(0, 24, 40, 50))).intersection(region)
+    C.reserve(fat)
+    # the open space where the tenderloin (its own primal) and the body cavity are
+    cavity = smooth(ell(0, -3.0, 24.0, 14.5).union(ell(8.5, 13.2, 9.0, 4.8, -14)).union(ell(2.5, 15.0, 4.5, 3.2)), 1.2)
+    C.reserve(cavity)
+    # backbone: vertebral body with marrow, spinous process up to the top line, and the wing of the hip bone
+    C.paint(ell(0, 21.0, 3.0, 2.5), "marrow", None, BONE)
+    C.paint(ell(0, 21.0, 4.3, 3.7), "bone", None, BONE)
+    C.paint(bar([(0, 24.0), (0, 37.5)], 1.6).union(ell(0, 37.6, 1.3, 1.1)), "bone", None, BONE)
+    ilium = bar([(3.8, 21.5), (9.5, 20.0), (16.5, 18.0), (23.0, 15.0)], 2.3)
+    hook = ell(24.2, 14.6, 2.4, 2.0)
+    C.paint(ell(13.0, 18.9, 4.8, 0.55, -16), "marrow", None, BONE)
+    C.paint(ilium.union(hook), "bone", None, BONE)
+    upper = Polygon([(0, 23.0), (12.0, 20.4), (26.5, 16.0), (40.0, 11.0), (40.0, 50.0), (0, 50.0)])
+    lower = Polygon([(0, 23.0), (12.0, 20.4), (26.5, 16.0), (40.0, 11.0), (40.0, -1.0), (0, -1.0)])
+    # the tail of the loin eye by the spine, rich in marbling
+    C.paint(smooth(ell(5.4, 30.5, 4.6, 5.6, 8), 0.4).intersection(inside).intersection(upper), "meat", "hi", TOP, gap=0.45)
+    # top sirloin cap (picanha): a crescent along the outer top edge, under the fat cap
+    rim = full.buffer(-2.0).difference(full.buffer(-5.6))
+    capz = rim.intersection(sector(W, H, 0.17, 0.36)).intersection(upper)
+    C.paint(smooth(capz, 1.0), "meat", "med", CAP, gap=0.45)
+    # top sirloin: the gluteus medius fills the rest above the hip bone, gluteus accessorius under its edge
+    acc = smooth(ell(19.5, 19.6, 6.0, 2.0, -18), 0.3).intersection(upper)
+    C.paint(acc, "meat", "med", TOP, gap=0.45)
+    C.paint(smooth(inside.intersection(upper), 1.0), "meat", "med", TOP, gap=0.45)
+    # bottom sirloin: tri-tip on the outside, ball tip under it, flap round the inside of the wall
+    low = inside.intersection(lower)
+    tri = smooth(ell(32.5, 11.5, 4.6, 9.0, 14).intersection(low), 1.0)
+    C.paint(tri, "meat", "lean", LOW, gap=0.45)
+    flap = cavity.buffer(2.8).difference(cavity).intersection(box(13, -1, 40, 12))
+    C.paint(smooth(flap, 0.6), "meat", "lean", FLAP, gap=0.45)
+    C.paint(smooth(low, 1.0), "meat", "lean", LOW, gap=0.45)
+    C.used = C.used.difference(fat)
+    C.fill()
+    # fat cap over the top; the bottom sirloin shows lean under silverskin
+    trim_fat(C, full, 0.7, seam=0.4, silver=box(0, -2 * H, 2 * W, 14), skip=("Hip bone & backbone",))
+    # little meat crumbs left where seams meet go back to fat
+    out = []
+    for piece, mat, grade, g, spans in C.layers:
+        if mat == "meat":
+            crumbs = [q for q in polys(g) if q.area < 2.0]
+            if crumbs:
+                g = clean(g.difference(unary_union(crumbs)))
+                out.append((piece, "fat", None, unary_union(crumbs), spans))
+        if not g.is_empty:
+            out.append((piece, mat, grade, g, spans))
+    C.layers = out
+    return export(W, H, [C], tip=True)
+
+
 # ------------------------------------------------------------------ limbs
 
 def leg_dims(d, loft, t0, t1, k):
@@ -533,6 +604,7 @@ def build():
     out["beef/na/brisket"] = beef_brisket(beef, P.part(beef, "na", "brisket"))
     out["beef/na/flank"] = beef_flank(beef, P.part(beef, "na", "flank"))
     out["beef/na/hip"] = beef_hip_torso(beef, P.part(beef, "na", "hip"))
+    out["beef/na/sirloin"] = beef_sirloin(beef, P.part(beef, "na", "sirloin"))
     out["beef/na/hip@hindleg"] = beef_round_leg(beef, P.part(beef, "na", "hip"))
     out["beef/na/foreshank@foreleg"] = shank(beef, "foreleg", 0.30, 0.85, 1.0, "Shank cross-cut", "Marrow bones", True)
     out["beef/na/hindshank@hindleg"] = shank(beef, "hindleg", 0.45, 0.88, 1.0, "Hind shank cross-cut",
