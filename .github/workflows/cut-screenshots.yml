@@ -42,13 +42,19 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
+          shot c01-sirloin-spread -look real -openAnimal beef -retail sirloin
+          shot c02-sirloin-3d -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak"
+          shot c03-topsirloin-closeup -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak" -closeup
+          shot c05-sirloin-cut -look real -openAnimal beef -cutMode sirloin -cutProgress 0.5
+          shot c07-sirloin-summary -look real -openAnimal beef -cutMode sirloin -cutStep 99
+          shot c24-beef-cut-start -look real -openAnimal beef -cutMode carcass -cutProgress 0.4
+          shot c25-pork-cut -look real -openAnimal pork -cutMode carcass -cutStep 2 -cutProgress 0.5
+          shot c26-lamb-cut -look real -openAnimal lamb -cutMode carcass -cutStep 1 -cutProgress 0.5
           shot c27-deer-cut-done -look real -openAnimal deer -cutMode carcass -cutStep 2 -cutStage done
           shot c28-chicken-cut -look real -openAnimal chicken -cutMode carcass -cutStep 1 -cutProgress 0.5
-          shot c26-lamb-cut -look real -openAnimal lamb -cutMode carcass -cutStep 1 -cutProgress 0.5
-          shot c29-chicken-cut-step4 -look real -openAnimal chicken -cutMode carcass -cutStep 4 -cutProgress 0.5
-          shot c25-pork-cut -look real -openAnimal pork -cutMode carcass -cutStep 2 -cutProgress 0.5
-          shot c36-beef-sirloin-step -look real -openAnimal beef -cutMode carcass -cutStep 4 -cutProgress 0.5
-          shot c38-chicken-breast-cut -look real -openAnimal chicken -cutMode breast -cutProgress 0.5
+          shot c37-loin-cut -look real -openAnimal beef -cutMode loin -cutProgress 0.5
+          shot c13-chuck-yield -look real -openAnimal beef -selectPart chuck
+          shot c15-yield-info -look real -openAnimal beef -showInfo
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |
