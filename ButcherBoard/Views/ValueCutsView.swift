@@ -62,7 +62,7 @@ struct ValueCutsView: View {
                                     HStack(spacing: 4) {
                                         Text(c.otherwise).strikethrough(color: .secondary)
                                         Image(systemName: "arrow.right")
-                                        Text("steak price").foregroundStyle(Theme.accent)
+                                        Text("sold as its own cut").foregroundStyle(Theme.accent)
                                     }
                                     .font(.caption).foregroundStyle(.secondary)
                                 }
