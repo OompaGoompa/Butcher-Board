@@ -262,14 +262,13 @@ struct AnimalSceneView: UIViewRepresentable {
             if lastState?.look != st.look {
                 for g in b.core.childNodes {
                     for m in g.geometry?.materials ?? [] {
-                        if st.look == .live, let hide = TextureLibrary.hide(animalId) {
-                            m.diffuse.contents = hide
-                            m.diffuse.wrapS = .repeat
-                            m.diffuse.wrapT = .repeat
-                            m.diffuse.contentsTransform = SCNMatrix4MakeScale(6, 6, 1)
+                        if st.look == .live, TextureLibrary.hide(animalId) != nil {
+                            Painter.applyCoat(m, animalId: animalId, slot: "torso", primitive: false)
                         } else {
                             m.diffuse.contents = Palette.core
                             m.diffuse.contentsTransform = SCNMatrix4Identity
+                            m.normal.contents = nil
+                            Painter.setShader(m, nil)
                         }
                     }
                 }

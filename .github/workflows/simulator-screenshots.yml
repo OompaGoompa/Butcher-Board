@@ -72,6 +72,8 @@ jobs:
           shot 35-chicken-live -look live -openAnimal chicken
           shot 36-pork-real -look real -openAnimal pork
           shot 37-chicken-real -look real -openAnimal chicken
+          shot 38-lamb-real -look real -openAnimal lamb
+          shot 39-deer-real -look real -openAnimal deer
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-screenshots branch
         run: |

@@ -310,13 +310,13 @@ def beef_brisket(d, p):
     cart = bar(cart_path, 1.6)
     rib_sp = spans_at(centres, step * 0.27)
     C.reserve(ell(0, -H + 25, 14, 16).difference(cart.buffer(0.2)).difference(st))   # chest cavity
-    C.paint(cart, "silver", None, M("Breastbone & cartilage", *rib_sp), keep=False)
+    C.paint(cart, "bone", None, M("Breastbone & cartilage", *rib_sp), keep=False)
     C.paint(cart, "meat", "lean", M("Breastbone & cartilage", *gaps_between(centres, step * 0.27, first, T1)), keep=False)
-    C.paint(cart, "fat", None, M("Breastbone & cartilage", (T0, first)))
+    C.paint(cart, "meat", "med", M("Brisket flat", (T0, first)))   # no cartilage ahead of the first rib
     # hard fat (deckle) on the bones, the flat over it, seam fat, then the point at the front
     fatcap = band(full, 1.8)
     C.reserve(fatcap)
-    deckle = cart.buffer(1.5).union(st.buffer(1.3))
+    deckle = st.buffer(0.7)   # hard fat on the breastbone; the cartilages stay bare between the meat
     C.paint(deckle, "fat", None, BONE)
     # the point (superficial pectoral) is the thick lump on the outside at the front, with the deckle seam under it
     point = smooth(ell(10.5, -H + 4.6, 11.5, 4.4, 20).intersection(full.buffer(-1.8)), 0.6)
@@ -325,7 +325,7 @@ def beef_brisket(d, p):
     C.paint(point.buffer(1.0).difference(point), "fat", None, M("Brisket point", (T0, TP)) + M("Brisket flat", (TP, T1)))
     # the flat (deep pectoral) lies on the cartilages and breastbone and runs up the side of the chest
     flat_zone = cart.buffer(5.0).union(st.buffer(4.8)).union(ell(17, -H + 32, 6, 9, -35)) \
-        .difference(cart.buffer(1.6)).difference(st.buffer(1.4))
+        .difference(cart.buffer(0.2)).difference(st.buffer(0.7))
     flat = smooth(flat_zone.intersection(full.buffer(-1.8)), 0.6)
     C.paint(flat, "meat", "med", FLAT, gap=0.3)
     C.used = C.used.difference(fatcap)
@@ -347,7 +347,8 @@ def beef_flank(d, p):
     body = half_body(W, H)
     T0, T1 = 0.58, 0.79
     C = Canvas(body.intersection(sector(W, H, 0.5, 1.0)))
-    layers = [("fat", "fat", None, 1.5), ("cut", "meat", "lean", 0.45), ("seam", "fat", None, 0.45),
+    # trimmed: a membrane on the outside, a little fat under it
+    layers = [("skin", "silver", None, 0.2), ("fat", "fat", None, 0.4), ("cut", "meat", "lean", 1.4), ("seam", "fat", None, 0.35),
               ("mus", "meat", "lean", 2.1), ("silv", "silver", None, 0.18), ("trans", "meat", "lean", 0.8),
               ("perit", "fat", None, 0.6)]
     depth = 0

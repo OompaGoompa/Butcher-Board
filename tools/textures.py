@@ -277,14 +277,14 @@ def main():
     fat_lobes("fat_white", (236, 228, 212), (252, 249, 242), 62, blood=0.4, contrast=1.0)
     flat("bone", (214, 202, 176), (242, 236, 220), 6, 40, 63, pores=0.12, pore_col=(160, 138, 110), contrast=1.4)
     flat("pork_rind", (232, 196, 180), (248, 224, 210), 5, 40, 64, pores=0.1, pore_col=(200, 160, 146))
-    flat("chicken_skin", (234, 204, 160), (250, 228, 190), 6, 50, 65, pores=0.22, pore_col=(214, 178, 132), contrast=1.3)
+    flat("chicken_skin", (232, 190, 150), (246, 212, 176), 6, 50, 65, pores=0.18, pore_col=(220, 176, 140), contrast=1.2)
     flat("silverskin", (150, 40, 44), (190, 120, 124), 3, 20, 66, aniso=(0.3, 2.0), contrast=1.5)
     # Bone for retail pieces: sawn faces and outer surfaces
     bone_cut("bone_cut", 401)
     bone_cut("bone_cut_chicken", 402, marrow=(128, 48, 56), marrow_light=(190, 118, 118), strut=(236, 224, 204))
     bone_outer("bone_outer", 403)
     skin_bumps("pork_rind_n", 601, 90, 220, 0.12, 0.8)
-    skin_bumps("chicken_skin_n", 602, 50, 130, 0.25, 1.4)
+    skin_bumps("chicken_skin_n", 602, 50, 130, 0.2, 0.7)
     # Outside of muscles separated along their seams
     muscle_outer("out_beef", (128, 22, 28), (182, 52, 52), (244, 232, 214), 501, 0.5)
     muscle_outer("out_pork", (196, 116, 112), (234, 164, 156), (250, 244, 236), 502, 0.35)
@@ -292,12 +292,7 @@ def main():
     muscle_outer("out_venison", (84, 14, 20), (138, 34, 38), (236, 228, 214), 504, 0.1)
     muscle_outer("out_chicken_white", (224, 178, 164), (246, 214, 200), (252, 240, 210), 505, 0.05)
     muscle_outer("out_chicken_dark", (178, 100, 92), (214, 144, 130), (252, 240, 210), 506, 0.2)
-    # Live animal coats
-    hair("hide_beef", (78, 38, 22), (150, 82, 48), 71)
-    flat("hide_pork", (226, 164, 154), (246, 196, 186), 6, 60, 72, pores=0.06, pore_col=(210, 150, 140))
-    wool("hide_lamb", 73)
-    hair("hide_deer", (102, 70, 44), (170, 128, 88), 74, length=(0.12, 2.8))
-    feathers("hide_chicken", 75)
+    # Live animal coats are made by tools/coats.py
     # Close-up cut faces (steak scale)
     cut_face("cu_beef_hi", (128, 18, 26), (176, 38, 42), (244, 232, 214), 1.0, 301)
     cut_face("cu_beef_med", (122, 16, 24), (168, 34, 38), (242, 230, 212), 0.55, 302)

@@ -362,7 +362,7 @@ enum SceneBuilder {
         if let ts = surf["torso"] {
             for side: Float in [1, -1] {
                 var acc = MeshAccumulator()
-                Solid.build(surface: ts, polys: [[P2(0, 0), P2(1, 0), P2(1, 1), P2(0, 1)]], r0: 0, r1: 0.975, side: side,
+                Solid.build(surface: ts, polys: [[P2(0, 0), P2(1, 0), P2(1, 1), P2(0, 1)]], r0: 0, r1: 0.993, side: side,
                             inset: 0, radialGap: 0, into: &acc)
                 if let g = acc.geometry() {
                     let m = SCNMaterial()
