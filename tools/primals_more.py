@@ -410,6 +410,37 @@ def beef_hip_torso(d, p):
     return export(W, H, [C], tip=False)
 
 
+
+def fill_nearest(C, mat="fat", steps=(0.5, 1.0, 1.6, 2.4, 3.5, 5.0, 8.0, 14.0, 40.0)):
+    """Like Canvas.fill, but splits each leftover area between the muscles round it, so every muscle
+    keeps the fat that touches it instead of one muscle taking a whole connected seam network."""
+    rest = clean(C.region.difference(C.used))
+    left = rest
+    got = [[] for _ in C.groups]
+    for r in steps:
+        if left.is_empty:
+            break
+        taken = Polygon()
+        for k, (g, mp) in enumerate(C.groups):
+            part = clean(left.intersection(g.buffer(r)).difference(taken))
+            if part.is_empty or part.area < 0.02:
+                continue
+            got[k].append(part)
+            taken = unary_union([taken, part])
+        left = clean(left.difference(taken))
+    # one layer per muscle, so trimming sees each muscle's fat as one piece
+    merged = {}
+    for k, (g, mp) in enumerate(C.groups):
+        if got[k]:
+            key = repr(mp)
+            merged.setdefault(key, (mp, []))[1].extend(got[k])
+    for mp, parts in merged.values():
+        part = clean(unary_union(parts))
+        for piece, spans in mp:
+            C.layers.append((piece, mat, None, part, spans))
+    C.used = unary_union([C.used, rest])
+
+
 # ------------------------------------------------------------------ beef sirloin (torso)
 
 def beef_sirloin(d, p):
@@ -457,6 +488,7 @@ def beef_sirloin(d, p):
     C.paint(acc, "meat", "med", TOP, gap=0.45)
     C.paint(smooth(inside.intersection(upper), 1.0), "meat", "med", TOP, gap=0.45)
     # bottom sirloin: tri-tip on the outside, ball tip under it, flap round the inside of the wall
+    C.reserve(smooth(ell(9.5, 13.5, 13.0, 6.2, -16).union(ell(3.0, 14.0, 6.0, 5.0)), 0.8).intersection(lower))
     low = inside.intersection(lower)
     tri = smooth(ell(32.5, 11.5, 4.6, 9.0, 14).intersection(low), 1.0)
     C.paint(tri, "meat", "lean", LOW, gap=0.45)
@@ -464,9 +496,9 @@ def beef_sirloin(d, p):
     C.paint(smooth(flap, 0.6), "meat", "lean", FLAP, gap=0.45)
     C.paint(smooth(low, 1.0), "meat", "lean", LOW, gap=0.45)
     C.used = C.used.difference(fat)
-    C.fill()
+    fill_nearest(C)
     # fat cap over the top; the bottom sirloin shows lean under silverskin
-    trim_fat(C, full, 0.7, seam=0.4, silver=box(0, -2 * H, 2 * W, 14), skip=("Hip bone & backbone",))
+    trim_fat(C, full, 0.9, seam=0.4, silver=box(0, -2 * H, 2 * W, 14), skip=("Hip bone & backbone",))
     # little meat crumbs left where seams meet go back to fat
     out = []
     for piece, mat, grade, g, spans in C.layers:

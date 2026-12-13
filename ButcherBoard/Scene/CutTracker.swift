@@ -234,6 +234,20 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
             let need = max(ext * 1.9, max(full.x, full.z) * 0.75) / (2 * max(half, 0.05))
             dist = max(dist, need)
         }
+        // never put the camera inside the animal: when the line is on the far side, back out past the whole body
+        do {
+            let pad = (built.bboxMax - built.bboxMin) * 0.08
+            let blo = built.bboxMin + root.simdPosition - pad, bhi = built.bboxMax + root.simdPosition + pad
+            var exit: Float = .greatestFiniteMagnitude
+            for k in 0..<3 where abs(dir[k]) > 1e-4 {
+                let t = ((dir[k] > 0 ? bhi[k] : blo[k]) - c[k]) / dir[k]
+                exit = min(exit, max(t, 0))
+            }
+            if exit < .greatestFiniteMagnitude {
+                let full = built.bboxMax - built.bboxMin
+                dist = max(dist, exit + max(full.x, full.z) * 0.35)
+            }
+        }
         // aim a little low so the line sits above the bottom panel
         let look = c - SIMD3<Float>(0, dist * 0.12, 0)
         SCNTransaction.begin()
