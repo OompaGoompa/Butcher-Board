@@ -231,7 +231,9 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
             var half = tan(fov / 2)
             if cam.projectionDirection == .vertical { half *= min(aspect, 1) }
             let full = built.bboxMax - built.bboxMin
-            let need = max(ext * 1.9, max(full.x, full.z) * 0.75) / (2 * max(half, 0.05))
+            // smaller animals (chicken, deer, lamb) show most of the body so the cut has context
+            let fullMax = max(full.x, full.z)
+            let need = max(ext * 1.9, fullMax * (fullMax < 2.0 ? 1.0 : 0.75)) / (2 * max(half, 0.05))
             dist = max(dist, need)
         }
         // never put the camera inside the animal: when the line is on the far side, back out past the whole body
@@ -250,11 +252,6 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
         }
         // aim a little low so the line sits above the bottom panel
         let look = c - SIMD3<Float>(0, dist * 0.12, 0)
-        if LaunchArgs.has("-cutMode") {
-            NSLog("CUTAIM dist=%.3f ext=%.3f size=%.3f c=(%.2f,%.2f,%.2f) dir=(%.2f,%.2f,%.2f) bmin=(%.2f,%.2f,%.2f) bmax=(%.2f,%.2f,%.2f) dots=%d",
-                  dist, ext, size, c.x, c.y, c.z, dir.x, dir.y, dir.z,
-                  built.bboxMin.x, built.bboxMin.y, built.bboxMin.z, built.bboxMax.x, built.bboxMax.y, built.bboxMax.z, dots.count)
-        }
         SCNTransaction.begin()
         SCNTransaction.animationDuration = 0.6
         pov.simdPosition = look + dir * dist
