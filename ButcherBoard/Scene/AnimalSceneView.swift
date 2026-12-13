@@ -222,6 +222,15 @@ struct AnimalSceneView: UIViewRepresentable {
             move(to: look + dir * dist, look: look, animated: animated)
         }
 
+        /// The way the camera looks at a primal: from the animal's right side, front or back depending on where it is.
+        private func viewDir(for partId: String) -> SIMD3<Float> {
+            guard let b = built, let bb = b.partBounds[partId] else { return SIMD3<Float>(0, 0, 1) }
+            let full = b.bboxMax - b.bboxMin
+            let cx = (bb.0.x + bb.1.x) / 2
+            let side: Float = cx < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
+            return simd_normalize(SIMD3<Float>(0.45 * side, 0.4, 0.8))
+        }
+
         /// The look the spread view was last drawn in (the focus frames the steak shelves in real looks).
         private var shelfLook: ModelLook = .real
 
@@ -231,10 +240,8 @@ struct AnimalSceneView: UIViewRepresentable {
             var lo = bb.0, hi = bb.1
             let full = b.bboxMax - b.bboxMin
             // in the real looks the steaks sit on shelves above the primal: keep them in frame too
+            let cam = viewDir(for: partId)
             if shelfLook != .chart, let pcs = pieceCache[partId] {
-                let c0 = (lo + hi) / 2
-                let side0: Float = c0.x < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
-                let cam = simd_normalize(SIMD3<Float>(0.45 * side0, 0.4, 0.8))
                 for s in Self.shelfPlan(pcs, lo: bb.0, hi: bb.1, cam: cam, grow: 1) {
                     let r = SIMD3<Float>(s.half.x, s.half.y, s.half.x)
                     lo = simd_min(lo, s.pos - r)
@@ -243,14 +250,12 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             let centre = (lo + hi) / 2
             let ext = hi - lo
-            var dist = distance(for: SIMD3<Float>(max(ext.x, ext.y * 1.15), ext.y, ext.z), margin: 2.1)
+            var dist = distance(for: SIMD3<Float>(max(ext.x, ext.y * 0.8), ext.y, ext.z), margin: 2.1)
             dist = max(dist, full.x * 0.38)
             // aim a little below the primal so it sits above the bottom panel
             let look = centre - SIMD3<Float>(0, dist * 0.13, 0)
             // keep viewing from the animal's right side, front or back depending on where the primal is
-            let side: Float = look.x < (b.bboxMin.x + b.bboxMax.x) / 2 - full.x * 0.15 ? -1 : 1
-            let dir = simd_normalize(SIMD3<Float>(0.45 * side, 0.4, 0.8))
-            move(to: look + dir * dist, look: look, animated: animated)
+            move(to: look + cam * dist, look: look, animated: animated)
             if let onDebug {
                 let pcs = pieceCache[partId] ?? []
                 let (plo, phi) = SceneBuilder.bounds(of: pcs, fallback: .zero)
@@ -393,9 +398,7 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             if let bp = st.breakPart, st.look != .chart, let nodes = pieceCache[bp], let bb = b.partBounds[bp] {
                 let e = Float(st.explode)
-                let mid = (bb.0 + bb.1) / 2
-                let toCam = cameraNode.simdPosition - mid
-                let cam = simd_length(toCam) > 1e-4 ? simd_normalize(toCam) : SIMD3<Float>(0, 0, 1)
+                let cam = viewDir(for: bp)
                 Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, cam: cam, tip: Self.smooth((e - 0.04) / 0.36), e: e)
             }
             cutter.update(st, built: b, pieces: st.breakPart.flatMap { pieceCache[$0] } ?? [])
