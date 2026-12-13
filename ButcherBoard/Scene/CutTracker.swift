@@ -231,7 +231,7 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
             var half = tan(fov / 2)
             if cam.projectionDirection == .vertical { half *= min(aspect, 1) }
             let full = built.bboxMax - built.bboxMin
-            let need = max(ext * 1.9, max(full.x, full.z) * 0.45) / (2 * max(half, 0.05))
+            let need = max(ext * 1.9, max(full.x, full.z) * 0.75) / (2 * max(half, 0.05))
             dist = max(dist, need)
         }
         // aim a little low so the line sits above the bottom panel

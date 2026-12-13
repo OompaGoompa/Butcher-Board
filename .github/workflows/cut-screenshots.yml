@@ -42,20 +42,15 @@ jobs:
             sleep 9
             xcrun simctl io "$DEVICE" screenshot "shots/$name.png"
           }
-          shot c01-sirloin-spread -look real -openAnimal beef -retail sirloin
-          shot c02-sirloin-3d -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak"
-          shot c04-tritip-closeup -look real -openAnimal beef -retail sirloin -cut "Tri-tip" -closeup -closeupForm roast
           shot c05-sirloin-cut -look real -openAnimal beef -cutMode sirloin -cutProgress 0.5
-          shot c30-tritip-steak -look real -openAnimal beef -retail sirloin -cut "Tri-tip" -closeup
-          shot c31-picanha-roast -look real -openAnimal beef -retail sirloin -cut "Top sirloin cap" -closeup -closeupForm roast
-          shot c32-balltip-roast -look real -openAnimal beef -retail sirloin -cut "Bottom sirloin ball tip" -closeup -closeupForm roast
-          shot c33-flap -look real -openAnimal beef -retail sirloin -cut "Bottom sirloin flap" -closeup
-          shot c34-strip-roast -look real -openAnimal beef -retail loin -cut "Strip loin roast" -closeup -closeupForm roast
-          shot c35-eye-round-roast -look real -openAnimal beef -retail hip -cut "Eye of round" -closeup -closeupForm roast
           shot c27-deer-cut-done -look real -openAnimal deer -cutMode carcass -cutStep 2 -cutStage done
           shot c28-chicken-cut -look real -openAnimal chicken -cutMode carcass -cutStep 1 -cutProgress 0.5
           shot c36-beef-sirloin-step -look real -openAnimal beef -cutMode carcass -cutStep 4 -cutProgress 0.5
-          shot c06-sirloin-cut-done -look real -openAnimal beef -cutMode sirloin -cutStep 1 -cutStage done
+          shot c24-beef-cut-start -look real -openAnimal beef -cutMode carcass -cutProgress 0.4
+          shot c25-pork-cut -look real -openAnimal pork -cutMode carcass -cutStep 2 -cutProgress 0.5
+          shot c26-lamb-cut -look real -openAnimal lamb -cutMode carcass -cutStep 1 -cutProgress 0.5
+          shot c29-chicken-cut-step4 -look real -openAnimal chicken -cutMode carcass -cutStep 4 -cutProgress 0.5
+          shot c37-loin-cut -look real -openAnimal beef -cutMode loin -cutProgress 0.5
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |
