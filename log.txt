@@ -1,0 +1,40 @@
+2026-12-13 18:47:42.737 Df ButcherBoard[4150:4201] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-13 18:47:42.738 Df ButcherBoard[4150:4201] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-13 18:47:42.738 Df ButcherBoard[4150:4201] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-13 18:47:42.738 Df ButcherBoard[4150:4201] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-13 18:47:42.843 Df ButcherBoard[4150:4201] [com.apple.BacklightServices:scenes] 0x600000d515c0 setDelegate:<0x600000d6e190 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.oompagoompa.butcherboard-default
+2026-12-13 18:47:42.847 Df ButcherBoard[4150:4201] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-13 18:47:42.847 Df ButcherBoard[4150:4201] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10320f760; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:42.847 Df ButcherBoard[4150:4201] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10320f760; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:42.847 Df ButcherBoard[4150:4201] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-13 18:47:42.881 Df ButcherBoard[4150:4201] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10321ce30; contextId: 0x7E34E59F; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:42.884 Df ButcherBoard[4150:4208] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000210fe80; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default; status: ancestor> was:target
+2026-12-13 18:47:42.886 Df ButcherBoard[4150:4201] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.oompagoompa.butcherboard-default  persistentID: E57CC15A-7428-406F-A6D9-4E9E32E2DB45
+2026-12-13 18:47:43.041 Df ButcherBoard[4150:4201] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-13 18:47:44.646 Df ButcherBoard[4150:4201] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [E009A3F9-77FA-4181-ACE8-C6F4A5D17C6A] (reporting strategy default)>
+2026-12-13 18:47:44.646 Df ButcherBoard[4150:4201] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [DA420AAB-02B9-4960-8C16-F01155CFE960] (reporting strategy default)>
+2026-12-13 18:47:44.646 Df ButcherBoard[4150:4201] [com.apple.network:activity] Set activity <nw_activity 50:1 [E009A3F9-77FA-4181-ACE8-C6F4A5D17C6A] (reporting strategy default)> as the global parent
+2026-12-13 18:47:44.647 Df ButcherBoard[4150:4201] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.oompagoompa.butcherboard-default  persistentID: E57CC15A-7428-406F-A6D9-4E9E32E2DB45
+2026-12-13 18:47:44.654 Df ButcherBoard[4150:4201] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10320f760; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:44.663 Df ButcherBoard[4150:4201] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.oompagoompa.butcherboard-default  persistentID: E57CC15A-7428-406F-A6D9-4E9E32E2DB45
+2026-12-13 18:47:44.699 Df ButcherBoard[4150:4201] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.oompagoompa.butcherboard-default  persistentID: E57CC15A-7428-406F-A6D9-4E9E32E2DB45
+2026-12-13 18:47:44.700 Df ButcherBoard[4150:4201] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.oompagoompa.butcherboard-default  persistentID: E57CC15A-7428-406F-A6D9-4E9E32E2DB45
+2026-12-13 18:47:44.722 E  ButcherBoard[4150:4211] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-13 18:47:45.411 E  ButcherBoard[4150:4211] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-13 18:47:46.140 Df ButcherBoard[4150:4201] [com.apple.network:activity] <nw_activity 50:1 [E009A3F9-77FA-4181-ACE8-C6F4A5D17C6A] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3785ms
+2026-12-13 18:47:46.140 Df ButcherBoard[4150:4201] [com.apple.network:activity] <nw_activity 50:2 [DA420AAB-02B9-4960-8C16-F01155CFE960] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3785ms
+2026-12-13 18:47:46.140 Df ButcherBoard[4150:4201] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [E009A3F9-77FA-4181-ACE8-C6F4A5D17C6A] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-13 18:47:55.685 Df ButcherBoard[4887:4947] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-13 18:47:55.685 Df ButcherBoard[4887:4947] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-13 18:47:55.685 Df ButcherBoard[4887:4947] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-13 18:47:55.685 Df ButcherBoard[4887:4947] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-13 18:47:55.700 Df ButcherBoard[4887:4947] [com.apple.BacklightServices:scenes] 0x600000c0c930 setDelegate:<0x600000c0d920 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.oompagoompa.butcherboard-default
+2026-12-13 18:47:55.703 Df ButcherBoard[4887:4947] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-13 18:47:55.703 Df ButcherBoard[4887:4947] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10140b040; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:55.703 Df ButcherBoard[4887:4947] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10140b040; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:55.703 Df ButcherBoard[4887:4947] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-13 18:47:55.800 Df ButcherBoard[4887:4947] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x101327ab0; contextId: 0x6B1A993D; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default
+2026-12-13 18:47:55.803 Df ButcherBoard[4887:4947] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.oompagoompa.butcherboard-default  persistentID: E57CC15A-7428-406F-A6D9-4E9E32E2DB45
+2026-12-13 18:47:55.803 Df ButcherBoard[4887:4954] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000021018b0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.oompagoompa.butcherboard-default; status: ancestor> was:target
+2026-12-13 18:47:55.855 Df ButcherBoard[4887:4947] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-13 18:47:57.131 Df ButcherBoard[4887:4947] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [452481B6-2EFB-449F-AA36-3523D448A9FC] (reporting strategy default)>
