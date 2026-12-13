@@ -181,7 +181,7 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
            eye=(13.5, 34.2, 8.3, 4.0, -7), eye_pieces=None, cap_piece=None, cap_scale=1.0,
            chine_piece=None, rib_piece=None, lateral_piece=None, lateral_kind="lifter",
            lumbar_count=6, grade_eye="hi", grade_cap="hi", grade_lat="med", complexus=True,
-           tp_piece=None, lateral_fat_piece=None, void_lateral=False, rim=1.0):
+           tp_piece=None, lateral_fat_piece=None, void_lateral=False, rim=1.0, trim=None, trim_lat=1.1):
     """A cross-section of the back for one side. Coordinates are written for a beef-sized body and scaled by s."""
     S = Section(key, W, H, a1, part=p)
     S.tip = True   # steaks and chops: turn their cut faces to the viewer in the spread view
@@ -391,6 +391,13 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
                     continue
             new.append((pc, mt, gr, g, sp))
         S.layers = new
+    if trim is not None:
+        # trim like a butcher: a thin cap over the top, silverskin down the side of the ribs / flank,
+        # and the thick pockets of fat turned into the muscle they belong to
+        import primals_more as PM
+        lat = box(ex + erx * trim_lat, -2 * H, 2 * W, ey + ery * 0.2)
+        PM.trim_fat(S, full, X(trim), seam=X(0.35), silver=lat,
+                    skip=tuple(n for n in (chine[0][0] if chine else None, rib_piece, lateral_fat_piece) if n))
     if lateral_fat_piece:
         S.layers = [((lateral_fat_piece if (mt == "fat" and g.representative_point().x > ex + erx * 0.9) else pc), mt, gr, g,
                      ([list(t_range(p, lateral_fat_piece))] if (mt == "fat" and g.representative_point().x > ex + erx * 0.9) else sp))
@@ -472,23 +479,23 @@ def build():
     p = part(beef, "na", "rib")
     out["beef/na/rib"] = dorsal("beef/na/rib", beef, p, W=35, H=47, a1=0.58, kind="thoracic",
                                 eye_pieces=["Rib eye steak"], cap_piece="Rib cap", chine_piece="Chine & feather bones",
-                                rib_piece="Back ribs", lateral_piece="Lifter meat & rib trim").export()
+                                rib_piece="Back ribs", lateral_piece="Lifter meat & rib trim", trim=1.0).export()
 
     p = part(beef, "uk", "fore_rib")
     out["beef/uk/fore_rib"] = dorsal("beef/uk/fore_rib", beef, p, W=35, H=47, a1=0.55, kind="thoracic",
                                      eye_pieces=["Rib-eye steak"], cap_piece="Rib-eye steak", chine_piece="Chine bones",
-                                     rib_piece="Rib bones", lateral_piece="Fore rib joint").export()
+                                     rib_piece="Rib bones", lateral_piece="Fore rib joint", trim=1.0).export()
 
     p = part(beef, "na", "loin")
     out["beef/na/loin"] = dorsal("beef/na/loin", beef, p, W=37, H=47, a1=0.52, kind="lumbar",
                                  eye=(11.5, 0, 8.3, 3.5, -5), eye_pieces=["Wing steak", "Strip loin steak"],
                                  chine_piece="Lumbar vertebrae (the T in a T-bone)", lateral_piece="Loin tail (trim)",
-                                 grade_eye="hi", grade_lat="lean", fat=1.4, fat_lat=1.8).export()
+                                 grade_eye="hi", grade_lat="lean", fat=1.4, fat_lat=1.8, trim=0.9).export()
 
     p = part(beef, "uk", "sirloin")
     out["beef/uk/sirloin"] = dorsal("beef/uk/sirloin", beef, p, W=37, H=47, a1=0.55, kind="lumbar",
                                     eye=(11.5, 0, 8.3, 3.5, -5), eye_pieces=["Sirloin steak"], chine_piece="Backbone",
-                                    lateral_piece="Sirloin joint", grade_eye="hi", grade_lat="med", fat=1.4, fat_lat=1.8).export()
+                                    lateral_piece="Sirloin joint", grade_eye="hi", grade_lat="med", fat=1.4, fat_lat=1.8, trim=0.9).export()
 
     # pork: back fat over a big lean eye, rind on the outside
     p = part(pork, "na", "loin")
@@ -496,7 +503,7 @@ def build():
     S = dorsal("pork/na/loin", pork, p, W=17.6, H=19.3, a1=0.45, kind="thoracic", s=s, fat=1.9, fat_lat=2.3, skin=0.0,
                eye=(13.0, 0, 9.6, 4.9, -12), eye_pieces=["Rib chops", "Loin chops", "Sirloin chops & roast"],
                chine_piece="Chine & feather bones", rib_piece="Back ribs", lateral_piece="Centre-cut loin roast",
-               grade_eye="lean", grade_lat="med", complexus=False)
+               grade_eye="lean", grade_lat="med", complexus=False, trim=4.5)
     out["pork/na/loin"] = S.export()
 
     p = part(lamb, "na", "rack")
@@ -509,7 +516,7 @@ def build():
     p = part(lamb, "na", "loin")
     out["lamb/na/loin"] = dorsal("lamb/na/loin", lamb, p, W=13.2, H=15.1, a1=0.6, kind="lumbar", s=s, fat=0.7, fat_lat=0.9,
                                  eye=(11.5, 0, 7.6, 3.8, -5), eye_pieces=["Loin chops"], chine_piece="Backbone",
-                                 lateral_piece="Boneless loin", grade_eye="med", grade_lat="lean").export()
+                                 lateral_piece="Boneless loin", grade_eye="med", grade_lat="lean", trim=1.3).export()
 
     p = part(deer, "na", "backstrap")
     s = 0.4
@@ -521,12 +528,12 @@ def build():
 
     # ---- body wall cuts
     p = part(beef, "na", "plate")
-    L = [("fat", "fat", None, 1.6), ("cut", "meat", "lean", 0.7), ("seam", "fat", None, 0.5), ("mus", "meat", "med", 3.0),
+    L = [("fat", "fat", None, 0.5), ("cut", "meat", "lean", 1.6), ("seam", "fat", None, 0.4), ("mus", "meat", "med", 3.0),
          ("seam2", "fat", None, 0.3), ("ribs", None, None, 1.8), ("pleura", "silver", None, 0.15), ("inner", "meat", "lean", 2.2)]
     out["beef/na/plate"] = wall("beef/na/plate", "beef", beef, p, a0=0.5, a1=1.0, layers=L, assign=[
-        ("Short ribs", 0.52, 0.78, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Short ribs", 0.52, 0.78, ["cut", "seam", "mus", "seam2"], None),
         ("Rib bones", 0.52, 0.78, ["ribs", "pleura"], None),
-        ("Plate ribs", 0.51, 0.78, ["fat", "cut", "seam", "mus", "seam2", "ribs", "pleura"], None),
+        ("Plate ribs", 0.51, 0.78, ["cut", "seam", "mus", "seam2", "ribs", "pleura"], None),
         ("Hanger steak", 0.56, 0.74, ["inner"], None),
         ("Plate trim (ground beef)", 0.78, 1.0, ["fat", "cut", "seam", "mus"], None),
         ("Inside skirt", 0.78, 1.0, ["seam2", "ribs", "pleura"], None),
@@ -534,7 +541,7 @@ def build():
 
     p = part(beef, "uk", "flat_rib")
     out["beef/uk/flat_rib"] = wall("beef/uk/flat_rib", "beef", beef, p, a0=0.55, a1=1.0, layers=L, assign=[
-        ("Short ribs", 0.55, 1.0, ["fat", "cut", "seam", "mus", "seam2"], None),
+        ("Short ribs", 0.55, 1.0, ["cut", "seam", "mus", "seam2"], None),
         ("Rib ends", 0.55, 1.0, ["ribs", "pleura"], None)]).export()
 
     p = part(pork, "na", "belly")
@@ -553,11 +560,11 @@ def build():
         ("Rib tips", 0.78, 1.0, ["top", "ribs", "pl"], None)]).export()
 
     p = part(lamb, "na", "breast")
-    LL = [("fat", "fat", None, 0.6), ("cut", "meat", "lean", 0.3), ("seam", "fat", None, 0.3), ("mus", "meat", "med", 1.2),
+    LL = [("fat", "fat", None, 0.35), ("cut", "meat", "lean", 0.55), ("seam", "fat", None, 0.3), ("mus", "meat", "med", 1.2),
           ("seam2", "fat", None, 0.2), ("ribs", None, None, 0.8), ("pl", "silver", None, 0.1)]
     out["lamb/na/breast"] = wall("lamb/na/breast", "lamb", lamb, p, a0=0.6, a1=1.0, layers=LL, assign=[
         ("Breast of lamb", 0.6, 1.0, ["fat", "cut", "seam", "mus", "seam2"], None),
-        ("Riblets", 0.6, 1.0, ["fat", "cut", "seam", "mus", "seam2", "ribs", "pl"], None),
+        ("Riblets", 0.6, 1.0, ["cut", "seam", "mus", "seam2", "ribs", "pl"], None),
         ("Rib ends & breastbone", 0.6, 1.0, ["ribs", "pl"], (0.12, 0.4))], sternum=("Rib ends & breastbone", 1.4)).export()
 
     p = part(deer, "na", "ribs")

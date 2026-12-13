@@ -59,6 +59,15 @@ enum CutModelBuilder {
         var nrm: UIImage?
         var bump: CGFloat = 0.6
         switch mat {
+        case "fat" where animalId == "chicken", "skin" where animalId == "chicken":
+            // poultry fat sits under the skin as a thin yellow layer: draw both as smooth skin
+            img = TextureLibrary.image("chicken_skin")
+            nrm = TextureLibrary.normal("chicken_skin")
+            bump = 0.35
+            scale = 7
+            fallback = UIColor(red: 0.93, green: 0.78, blue: 0.62, alpha: 1)
+            spec = 0.3
+            shine = 0.45
         case "fat":
             img = TextureLibrary.fat(animalId == "chicken" ? "pork" : animalId)
             nrm = TextureLibrary.normal(TextureLibrary.fatName(animalId == "chicken" ? "pork" : animalId))
