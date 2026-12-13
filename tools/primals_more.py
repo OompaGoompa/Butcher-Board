@@ -282,8 +282,8 @@ def beef_chuck(d, p):
 
     C.used = C.used.difference(outer)
     C.fill()
-    # trimmed: a thin cap over the top and side, bare silverskin over the arm and the lower side
-    low = box(0, -2 * H, 2 * W, -8)
+    # trimmed: a thin cap along the top only, bare silverskin over the side, arm and shoulder
+    low = box(0, -2 * H, 2 * W, 22)
     trim_fat(neck, full, 0.5, silver=low, skip=("Chine & feather bones",))
     trim_fat(C, full, 0.5, silver=low, skip=("Chine & feather bones", "Chuck short ribs"))
     return export(W, H, [neck, C], tip=False)
@@ -336,7 +336,8 @@ def beef_brisket(d, p):
     for piece, mat, grade, geom, spans in rest:
         C.layers.append((piece, mat, grade, geom, spans))
     # trimmed to about a quarter inch of fat; the seam between point and flat stays
-    trim_fat(C, full, 0.6, keep=point.buffer(1.0).difference(point), skip=("Breastbone & cartilage",))
+    trim_fat(C, full, 0.6, keep=point.buffer(1.0).difference(point), silver=box(9.0, -2 * H, 2 * W, 2 * H),
+             skip=("Breastbone & cartilage",))
     return export(W, H, [C], tip=False)
 
 
@@ -403,8 +404,8 @@ def beef_hip_torso(d, p):
     C.paint(ell(12.5, 6.0, 3.6, 8.0).intersection(full.buffer(-1.6)), "meat", "med", INS, gap=0.35)
     C.used = C.used.difference(fat)
     C.fill()
-    # fat cap over the rump only; the round below shows lean under silverskin
-    trim_fat(C, full, 0.6, silver=box(0, -2 * H, 2 * W, 14), skip=("Aitch bone & tail bones",))
+    # fat cap over the top of the rump only; the round below shows lean under silverskin
+    trim_fat(C, full, 0.6, silver=box(0, -2 * H, 2 * W, 24), skip=("Aitch bone & tail bones",))
     return export(W, H, [C], tip=False)
 
 
@@ -466,7 +467,8 @@ def beef_round_leg(d, p):
     C.used = C.used.difference(fat)
     C.fill(mat="fat")
     # trimmed: a thin cap on the outside of the leg, silverskin on the inside where the legs meet
-    trim_fat(C, full, 0.5, silver=box(-2 * W, -2 * H, -W * 0.2, 2 * H), skip=("Round bone (femur)",))
+    trim_fat(C, full, 0.5, silver=box(-2 * W, -2 * H, 2 * W, 2 * H).difference(box(W * 0.35, 0, 2 * W, 2 * H)),
+             skip=("Round bone (femur)",))
     return export(W, H, [C], tip=False, loft="hindleg")
 
 
