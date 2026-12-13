@@ -250,7 +250,8 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             let centre = (lo + hi) / 2
             let ext = hi - lo
-            var dist = distance(for: SIMD3<Float>(max(ext.x, ext.y * 0.8), ext.y, ext.z), margin: 2.1)
+            let shelved = ext.y > (bb.1.y - bb.0.y) * 1.2
+            var dist = distance(for: SIMD3<Float>(max(ext.x, ext.y * 0.85), ext.y, ext.z), margin: shelved ? 1.45 : 2.1)
             dist = max(dist, full.x * 0.38)
             // aim a little below the primal so it sits above the bottom panel
             let look = centre - SIMD3<Float>(0, dist * 0.13, 0)
@@ -449,7 +450,9 @@ struct AnimalSceneView: UIViewRepresentable {
                 let tall = ts.map { max($0.height, $0.width * 0.45) }.max() ?? 0.1
                 let step = (foot * 1.1 + 0.012) * grow
                 let pitch = (tall * 1.12 + 0.012) * grow
-                let cols = max(1, min(ts.count, Int(maxLen / step)))
+                // rows wrap into a block roughly as wide as it is tall, but never narrower than the primal
+                let square = Int((Float(ts.count) * 1.6).squareRoot().rounded(.up))
+                let cols = max(1, min(ts.count, max(Int(maxLen / step), square)))
                 let lines = (ts.count + cols - 1) / cols
                 y += (r == 0 ? tall * 0.4 * grow : 0) + pitch * 0.5
                 for line in 0..<lines {
