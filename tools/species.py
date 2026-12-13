@@ -347,7 +347,7 @@ def veal(beef):
     d['body']['profile'] = prof_
     d['shapes'] = shapes
     d['lofts'] = lofts
-    d['tint'] = {"meat": [0.6, 0.72, 0.72, 0.36, 0.2, 0.18], "fat": [1.0, 1.0, 1.0, 0.02, 0.03, 0.04]}
+    d['tint'] = {"meat": [0.55, 0.6, 0.6, 0.42, 0.36, 0.33], "fat": [1.0, 1.0, 1.0, 0.02, 0.03, 0.04]}
     d['coatScale'] = 1.4
     return d
 
@@ -418,7 +418,7 @@ def turkey(chicken):
     f = species_fn(TURKEY_RENAME, wf)
     apply_names(d, f)
     d = deep(d, wf)
-    d.update(id="turkey", name="Turkey", icon="🦃", base="chicken", safeTempC=74,
+    d.update(id="turkey", name="Turkey", icon="🦃", base="chicken", safeTempC=74, frame=1.3,
              summary="A turkey is broken down by joints like a chicken, but everything is bigger and the tendons in the drumsticks are tough enough to need pulling. The breast is the main prize: whole, boned into a roast, or sliced into cutlets. Thighs and drumsticks are dark meat for braising, and the back, neck and wings make rich stock.",
              yieldInfo={"start": "Live weight", "stages": [
                  {"label": "Dressed (ready-to-cook) weight", "pct": [78, 82], "note": "About 80.5% for young hens and toms (University of Wisconsin–Madison Extension)."},

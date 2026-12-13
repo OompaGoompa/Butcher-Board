@@ -1831,6 +1831,7 @@
   }
  },
  "base": "chicken",
+ "frame": 1.3,
  "tint": {
   "meat": [
    0.86,

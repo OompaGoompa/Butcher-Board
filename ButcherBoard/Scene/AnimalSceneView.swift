@@ -211,7 +211,7 @@ struct AnimalSceneView: UIViewRepresentable {
         func placeCamera(animated: Bool) {
             guard let b = built else { return }
             let ext = b.bboxMax - b.bboxMin
-            let dist = distance(for: ext, margin: 1.08)
+            let dist = distance(for: ext, margin: 1.08) * Float(Species.animal(animalId)?.frame ?? 1)
             let look = fullTarget
             // Face the selected cut if there is one (look from behind for rear cuts).
             var side: Float = 1

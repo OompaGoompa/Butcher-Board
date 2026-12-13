@@ -105,6 +105,8 @@ struct Animal: Codable, Identifiable, Hashable {
     let colors: [String: String]?
     /// How many times the coat repeats per metre.
     let coatScale: Double?
+    /// Extra room around the whole animal when framing the camera (tall birds need more).
+    let frame: Double?
 
     /// The animal whose cut map, textures and anatomy this one follows (itself for the original five).
     var kind: String { base ?? id }
