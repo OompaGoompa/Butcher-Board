@@ -407,11 +407,17 @@ struct AnimalSceneView: UIViewRepresentable {
                                      bp, cam.x, cam.y, cam.z, p.x, p.y, p.z, f.x, f.y, f.z, pov === cameraNode ? 1 : 0)
                     let spots = Self.shelfPlan(nodes, lo: bb.0, hi: bb.1, cam: cam, grow: 1)
                     msg += " n=\(spots.count)\n"
-                    if let v = view {
-                        for sp in spots {
-                            let w = sp.slab.node.simdWorldPosition
-                            let q = v.projectPoint(SCNVector3(w.x, w.y, w.z))
-                            msg += String(format: "%.0f,%.0f ", q.x, q.y)
+                    msg += String(format: "e=%.2f nodes=%d ", e, nodes.count)
+                    for (i, sp) in spots.enumerated() {
+                        let w = sp.slab.node.simdWorldPosition
+                        if simd_length(w - sp.pos) > 0.01 {
+                            let par = sp.slab.node.parent
+                            msg += String(format: "\n#%d %@ par=%@ pw=(%.2f,%.2f,%.2f) n=(%.2f,%.2f,%.2f) d=(%.2f,%.2f,%.2f)",
+                                          i, String(sp.node.pieceName.prefix(8)), par?.name ?? "-",
+                                          par?.simdWorldPosition.x ?? 0, par?.simdWorldPosition.y ?? 0, par?.simdWorldPosition.z ?? 0,
+                                          sp.node.simdPosition.x, sp.node.simdPosition.y, sp.node.simdPosition.z,
+                                          (w - sp.pos).x, (w - sp.pos).y, (w - sp.pos).z)
+                            if i > 6 { break }
                         }
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2) { onDebug(msg) }
