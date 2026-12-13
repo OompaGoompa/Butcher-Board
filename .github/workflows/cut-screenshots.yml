@@ -50,7 +50,9 @@ jobs:
           shot p06-lamb-rack -look real -openAnimal lamb -retail rack
           shot p07-lamb-loin -look real -openAnimal lamb -retail loin
           shot p08-deer-backstrap -look real -openAnimal deer -retail backstrap
-          shot p09-beef-foreshank -look real -openAnimal beef -retail foreshank
+          shot d1-deer-debug -look real -openAnimal deer -retail backstrap -debug
+          shot d2-lamb-rack-debug -look real -openAnimal lamb -retail rack -debug
+          shot d3-lamb-loin-debug -look real -openAnimal lamb -retail loin -debug
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |

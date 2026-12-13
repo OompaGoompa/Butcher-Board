@@ -401,6 +401,12 @@ struct AnimalSceneView: UIViewRepresentable {
                 let e = Float(st.explode)
                 let cam = viewDir(for: bp)
                 Self.shelveSteaks(nodes, lo: bb.0, hi: bb.1, cam: cam, tip: Self.smooth((e - 0.04) / 0.36), e: e)
+                if let onDebug, let pov = view?.pointOfView {
+                    let p = pov.simdWorldPosition, f = pov.simdWorldFront
+                    let msg = String(format: "shelf %@ cam=(%.2f,%.2f,%.2f) pov=(%.2f,%.2f,%.2f) front=(%.2f,%.2f,%.2f) isCam=%d",
+                                     bp, cam.x, cam.y, cam.z, p.x, p.y, p.z, f.x, f.y, f.z, pov === cameraNode ? 1 : 0)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { onDebug(msg) }
+                }
             }
             cutter.update(st, built: b, pieces: st.breakPart.flatMap { pieceCache[$0] } ?? [])
             SCNTransaction.commit()
@@ -440,7 +446,7 @@ struct AnimalSceneView: UIViewRepresentable {
             }
             let maxLen = max(halfW * 2 * 1.7, 0.4)
             // faces look at the camera, turned a touch so the steak's thickness still shows
-            let face = simd_normalize(cam - right * 0.22 + up * 0.05)
+            let face = simd_normalize(cam - right * 0.22 - up * 0.1)
             let faceUp = simd_normalize(up - face * simd_dot(up, face))
             let target = simd_float3x3(columns: (face, faceUp, simd_cross(face, faceUp)))
             var out: [ShelfSpot] = []
@@ -451,7 +457,7 @@ struct AnimalSceneView: UIViewRepresentable {
                 let step = (foot * 1.1 + 0.012) * grow
                 let pitch = (tall * 1.12 + 0.012) * grow
                 // rows wrap into a block roughly as wide as it is tall, but never narrower than the primal
-                let square = Int((Float(ts.count) * 1.6).squareRoot().rounded(.up))
+                let square = Int((Float(ts.count) * 2.4).squareRoot().rounded(.up))
                 let cols = max(1, min(ts.count, max(Int(maxLen / step), square)))
                 let lines = (ts.count + cols - 1) / cols
                 y += (r == 0 ? tall * 0.4 * grow : 0) + pitch * 0.5
