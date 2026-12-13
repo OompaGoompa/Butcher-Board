@@ -44,33 +44,14 @@ jobs:
           }
           shot c01-sirloin-spread -look real -openAnimal beef -retail sirloin
           shot c02-sirloin-3d -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak"
-          shot c03-topsirloin-closeup -look real -openAnimal beef -retail sirloin -cut "Top sirloin steak" -closeup
           shot c04-tritip-closeup -look real -openAnimal beef -retail sirloin -cut "Tri-tip" -closeup -closeupForm roast
           shot c05-sirloin-cut -look real -openAnimal beef -cutMode sirloin -cutProgress 0.5
-          shot c06-sirloin-cut-done -look real -openAnimal beef -cutMode sirloin -cutStep 1 -cutStage done
-          shot c07-sirloin-summary -look real -openAnimal beef -cutMode sirloin -cutStep 99
-          shot c08-beef-real -look real -openAnimal beef
-          shot c09-pork-real -look real -openAnimal pork
-          shot c10-lamb-real -look real -openAnimal lamb
-          shot c11-deer-real -look real -openAnimal deer
-          shot c12-chicken-real -look real -openAnimal chicken
-          shot c13-beef-live -look live -openAnimal beef
-          shot c14-pork-live -look live -openAnimal pork
-          shot c15-lamb-live -look live -openAnimal lamb
-          shot c16-deer-live -look live -openAnimal deer
-          shot c17-chicken-live -look live -openAnimal chicken
-          shot c18-spread-beef-loin -look real -openAnimal beef -retail loin
-          shot c19-spread-beef-hip -look real -openAnimal beef -retail hip
-          shot c20-spread-pork-loin -look real -openAnimal pork -retail loin
-          shot c21-spread-lamb-rack -look real -openAnimal lamb -retail rack
-          shot c22-spread-deer-backstrap -look real -openAnimal deer -retail backstrap
-          shot c23-spread-chicken-breast -look real -openAnimal chicken -retail breast
-          shot c24-beef-cut-start -look real -openAnimal beef -cutMode carcass -cutProgress 0.4
-          shot c25-pork-cut -look real -openAnimal pork -cutMode carcass -cutStep 1 -cutProgress 0.5
-          shot c26-lamb-cut -look real -openAnimal lamb -cutMode carcass -cutStep 1 -cutProgress 0.5
-          shot c27-deer-cut-done -look real -openAnimal deer -cutMode carcass -cutStep 2 -cutStage done
-          shot c28-chicken-cut -look real -openAnimal chicken -cutMode carcass -cutStep 1 -cutProgress 0.5
-          shot c29-chicken-cut-step4 -look real -openAnimal chicken -cutMode carcass -cutStep 4 -cutProgress 0.5
+          shot c30-tritip-steak -look real -openAnimal beef -retail sirloin -cut "Tri-tip" -closeup
+          shot c31-picanha-roast -look real -openAnimal beef -retail sirloin -cut "Top sirloin cap" -closeup -closeupForm roast
+          shot c32-balltip-roast -look real -openAnimal beef -retail sirloin -cut "Bottom sirloin ball tip" -closeup -closeupForm roast
+          shot c33-flap -look real -openAnimal beef -retail sirloin -cut "Bottom sirloin flap" -closeup
+          shot c34-strip-roast -look real -openAnimal beef -retail loin -cut "Strip loin roast" -closeup -closeupForm roast
+          shot c35-eye-round-roast -look real -openAnimal beef -retail hip -cut "Eye of round" -closeup -closeupForm roast
           xcrun simctl spawn "$DEVICE" log show --last 3m --predicate 'process == "ButcherBoard"' --style compact 2>/dev/null | grep -iE "error|fault|crash" | head -40 > shots/log.txt || true
       - name: Publish screenshots to the ci-cut-screenshots branch
         run: |
