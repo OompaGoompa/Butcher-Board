@@ -566,6 +566,9 @@ def build():
     out["deer/na/ribs"] = wall("deer/na/ribs", "deer", deer, p, a0=0.3, a1=1.0, layers=LD, assign=[
         ("Venison ribs", 0.3, 1.0, ["s2", "ribs", "pl"], None),
         ("Rib meat", 0.3, 1.0, ["sk", "cut", "f", "mus"], None)]).export()
+
+    import primals_more
+    out.update(primals_more.build())
     return out
 
 

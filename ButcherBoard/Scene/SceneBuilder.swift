@@ -466,11 +466,10 @@ enum SceneBuilder {
     }
 
     static func buildPieces(part: Part, surfaces: [String: CutSurface], primalCenter: SIMD3<Float>, capT: Double = 0,
-                            section: PrimalSection? = nil, animalId: String = "") -> [PieceNode] {
+                            sections: (String) -> PrimalSection? = { _ in nil }, animalId: String = "") -> [PieceNode] {
         let colorIndex = pieceColorIndex(part)
         var out: [PieceNode] = []
         var realDone = Set<String>()
-        let body = (surfaces["torso"] as? TorsoSurface)?.body
         for piece in part.pieces ?? [] {
             guard let s = surfaces[piece.loft] else { continue }
             for side: Float in [1, -1] {
@@ -551,12 +550,12 @@ enum SceneBuilder {
                 node.explodeDir = simd_normalize(dir)
                 applyMaterials(to: node, base: node.baseColor)
                 // the real cut, built once per piece and side from the primal's anatomical section
-                if let section, let body, section.layers.contains(where: { $0.piece == piece.name }) {
-                    let key = "\(piece.name)|\(side)"
+                if let section = sections(piece.loft), section.layers.contains(where: { $0.piece == piece.name }) {
+                    let key = "\(piece.name)|\(side)|\(piece.loft)"
                     if realDone.contains(key) {
                         node.realElsewhere = true
                     } else if let real = RealCutBuilder.build(section: section, piece: piece.name, sliceT: piece.sliceT,
-                                                              body: body, side: side, animalId: animalId) {
+                                                              surface: s, side: side, animalId: animalId) {
                         realDone.insert(key)
                         node.addChildNode(real.node)
                         node.realNode = real.node
@@ -650,6 +649,13 @@ enum SceneBuilder {
             g.simdScale = SIMD3<Float>(Float(r[0]), Float(r[1]), Float(r[2]))
             node.addChildNode(g)
             node.simdPosition = SIMD3<Float>(Float(c[0]), Float(c[1]), Float(c[2]) * side)
+        } else if shape.kind == "loft", let knots = shape.knots, knots.count >= 2 {
+            let c = shape.center
+            let mid = SIMD3<Float>(Float(c[0]), Float(c[1]), Float(c[2]) * side)
+            node.simdPosition = mid
+            if let g = loftGeometry(knots: knots, side: side, offset: mid) {
+                node.addChildNode(SCNNode(geometry: g))
+            }
         } else if let a = shape.a, let b = shape.b {
             let pa = SIMD3<Float>(Float(a[0]), Float(a[1]), Float(a[2]) * side)
             let pb = SIMD3<Float>(Float(b[0]), Float(b[1]), Float(b[2]) * side)
@@ -664,6 +670,52 @@ enum SceneBuilder {
             node.addChildNode(ea)
             node.addChildNode(eb)
         }
+    }
+
+    /// A closed, smooth tube through elliptical sections (heads, necks, lower legs, horns, tails).
+    static func loftGeometry(knots: [[Double]], side: Float, offset: SIMD3<Float>) -> SCNGeometry? {
+        let surf = LimbSurface(spec: LoftSpec(knots: knots, internal: nil))
+        let nT = max(24, knots.count * 10), nA = 28
+        var acc = MeshAccumulator()
+        var grid: [[SIMD3<Float>]] = []
+        var centres: [SIMD3<Float>] = []
+        for i in 0...nT {
+            let t = Double(i) / Double(nT)
+            centres.append(surf.point(t, 0, 0, side: side))
+            grid.append((0...nA).map { j in surf.point(t, Double(j) / Double(nA), 1, side: side) })
+        }
+        func normal(_ i: Int, _ j: Int) -> SIMD3<Float> {
+            let p = grid[i][j]
+            let dt = grid[min(i + 1, nT)][j] - grid[max(i - 1, 0)][j]
+            let jn = j == nA ? 1 : j + 1, jp = j == 0 ? nA - 1 : j - 1
+            let da = grid[i][jn] - grid[i][jp]
+            let radial = p - centres[i]
+            var n = simd_cross(dt, da)
+            if simd_length(n) < 1e-9 {
+                n = simd_length(radial) > 1e-9 ? radial : (i == 0 ? centres[0] - centres[1] : centres[nT] - centres[nT - 1])
+            }
+            n = simd_normalize(n)
+            if simd_dot(n, radial) < 0 { n = -n }
+            return n
+        }
+        var idx: [[UInt32]] = []
+        for i in 0...nT {
+            idx.append((0...nA).map { j in acc.add(grid[i][j] - offset, normal(i, j)) })
+        }
+        for i in 0..<nT {
+            for j in 0..<nA {
+                acc.outer += [idx[i][j], idx[i + 1][j], idx[i + 1][j + 1], idx[i][j], idx[i + 1][j + 1], idx[i][j + 1]]
+            }
+        }
+        // end caps
+        for (i, inward) in [(0, 1), (nT, nT - 1)] {
+            var n = centres[i] - centres[inward]
+            n = simd_length(n) > 1e-9 ? simd_normalize(n) : SIMD3<Float>(0, 1, 0)
+            let c = acc.add(centres[i] - offset, n)
+            let ring = (0...nA).map { j in acc.add(grid[i][j] - offset, n) }
+            for j in 0..<nA { acc.outer += [c, ring[j], ring[j + 1]] }
+        }
+        return acc.geometry()
     }
 
     static func tube(from a: SIMD3<Float>, to b: SIMD3<Float>, ra: CGFloat, rb: CGFloat) -> SCNNode {
@@ -783,8 +835,32 @@ enum SceneBuilder {
             }
         }
 
+        // Leg, wing and foot bones inside loft shapes
+        for shape in animal.shapes where shape.kind == "loft" && !(shape.isInternal ?? false) {
+            guard shape.slot.contains("leg") || shape.slot.contains("wing") || shape.slot == "foot" || shape.slot == "neck",
+                  let knots = shape.knots, knots.count >= 2 else { continue }
+            let r = CGFloat((knots.map { min($0[3], $0[4]) }.min() ?? 0.03) * 0.38)
+            let sides: [Float] = (shape.mirror ?? false) ? [1, -1] : [1]
+            for side in sides {
+                for i in 1..<knots.count {
+                    let a = knots[i - 1], b = knots[i]
+                    add(tube(from: SIMD3<Float>(Float(a[0]), Float(a[1]), Float(a[2]) * side),
+                             to: SIMD3<Float>(Float(b[0]), Float(b[1]), Float(b[2]) * side), ra: r, rb: r))
+                }
+            }
+        }
+
         // Skull inside the first head shape
-        if let head = animal.shapes.first(where: { $0.slot == "head" && $0.kind == "ellipsoid" }),
+        if let head = animal.shapes.first(where: { $0.slot == "head" && $0.kind == "loft" }), let k = head.knots, k.count >= 2 {
+            let n = min(k.count, 3)
+            let part = Array(k.prefix(n))
+            let c = SIMD3<Float>(Float(part.map { $0[0] }.reduce(0, +)) / Float(n), Float(part.map { $0[1] }.reduce(0, +)) / Float(n), 0)
+            let rw = Float(part.map { $0[3] }.max() ?? 0.1), rd = Float(part.map { $0[4] }.max() ?? 0.1)
+            let skull = SCNNode(geometry: SCNSphere(radius: 1))
+            skull.simdScale = SIMD3<Float>(rd * 0.9, rd * 0.75, rw * 0.75)
+            skull.simdPosition = c
+            add(skull)
+        } else if let head = animal.shapes.first(where: { $0.slot == "head" && $0.kind == "ellipsoid" }),
            let c = head.c, let r = head.r {
             let skull = SCNNode(geometry: SCNSphere(radius: 1))
             skull.simdScale = SIMD3<Float>(Float(r[0] * 0.75), Float(r[1] * 0.7), Float(r[2] * 0.7))
