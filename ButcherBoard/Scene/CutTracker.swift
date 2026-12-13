@@ -220,7 +220,9 @@ final class CutTracker: NSObject, UIGestureRecognizerDelegate {
         dir.y = min(max(dir.y + 0.25, 0.15), 0.8)
         dir = simd_normalize(dir)
         let ext = simd_length(hi - lo)
-        let dist = min(max(ext * 1.5 + size * 0.3, size * 0.62), size * 1.5)
+        // small animals have legs and wings well outside the body length, so stay back by the whole model's size too
+        let span = simd_length(built.bboxMax - built.bboxMin)
+        let dist = min(max(ext * 1.5 + size * 0.3, size * 0.62, span * 0.5), max(size * 1.5, span))
         // aim a little low so the line sits above the bottom panel
         let look = c - SIMD3<Float>(0, dist * 0.12, 0)
         SCNTransaction.begin()
