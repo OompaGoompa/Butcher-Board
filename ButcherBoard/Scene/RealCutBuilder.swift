@@ -8,6 +8,8 @@ struct PrimalSection: Codable {
     let W: Double
     let H: Double
     let layers: [PrimalLayer]
+    /// Steaks and chops (back sections) turn their cut faces to the viewer; body-wall slices stay in line.
+    let tip: Bool?
 }
 
 struct PrimalLayer: Codable {
@@ -54,6 +56,8 @@ enum RealCutBuilder {
         let index: Float
         /// How wide the cut face is across the body.
         let width: Float
+        /// Whether the slab turns to show its cut face.
+        let turns: Bool
     }
 
     struct Result {
@@ -134,7 +138,8 @@ enum RealCutBuilder {
                 if simd_length(axis) < 1e-5 { axis = SIMD3<Float>(1, 0, 0) }
                 slabs.append(Slab(node: holder, centre: c, dir: simd_normalize(axis),
                                   index: Float(k) - Float(cuts.count - 1) / 2,
-                                  width: max(Float(mx.z - mn.z), Float(mx.y - mn.y) * 0.6)))
+                                  width: max(Float(mx.z - mn.z), Float(mx.y - mn.y) * 0.6),
+                                  turns: section.tip ?? false))
             } else {
                 container.addChildNode(slab)
             }

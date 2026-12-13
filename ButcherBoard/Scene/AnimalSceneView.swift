@@ -351,9 +351,10 @@ struct AnimalSceneView: UIViewRepresentable {
                     let turn = simd_quatf(angle: -1.13 * tip, axis: SIMD3<Float>(0, 1, 0))
                     let lean = simd_quatf(angle: -0.22 * tip, axis: simd_act(turn, SIMD3<Float>(0, 0, 1)))
                     for t in n.tips {
-                        let step = scale * e * 0.012 * 3.2 + t.width * 0.5 * tip
+                        let k: Float = t.turns ? tip : 0
+                        let step = scale * e * 0.012 * 3.2 + t.width * 0.5 * k
                         t.node.simdPosition = t.centre + t.dir * t.index * step
-                        t.node.simdOrientation = lean * turn
+                        t.node.simdOrientation = t.turns ? lean * turn : simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
                     }
                 }
             }

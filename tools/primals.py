@@ -151,7 +151,10 @@ class Section:
             lay["piece"] = lay.pop("name")
             lay["spans"] = json.loads(sp)
             out.append(lay)
-        return {"W": self.W, "H": self.H, "layers": out}
+        r = {"W": self.W, "H": self.H, "layers": out}
+        if getattr(self, "tip", False):
+            r["tip"] = True
+        return r
 
 
 # ------------------------------------------------------------------ bones along the spine
@@ -178,9 +181,10 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
            eye=(13.5, 34.2, 8.3, 4.0, -7), eye_pieces=None, cap_piece=None, cap_scale=1.0,
            chine_piece=None, rib_piece=None, lateral_piece=None, lateral_kind="lifter",
            lumbar_count=6, grade_eye="hi", grade_cap="hi", grade_lat="med", complexus=True,
-           tp_piece=None, lateral_fat_piece=None, void_lateral=False):
+           tp_piece=None, lateral_fat_piece=None, void_lateral=False, rim=1.0):
     """A cross-section of the back for one side. Coordinates are written for a beef-sized body and scaled by s."""
     S = Section(key, W, H, a1, part=p)
+    S.tip = True   # steaks and chops: turn their cut faces to the viewer in the spread view
     t_all = [t_range(p, n) for n in {pc.get("cut") or pc.get("label") for pc in p["pieces"] if pc["loft"] == "torso"}]
     T0, T1 = min(a for a, _ in t_all), max(b for _, b in t_all)
 
@@ -366,6 +370,26 @@ def dorsal(key, d, p, *, W, H, a1, kind, s=1.0, fat=1.6, fat_lat=2.4, skin=0.0, 
                     new.append((pc, "fat", None, b, sp))
             else:
                 new.append((pc, mt, gr, g, sp))
+        S.layers = new
+    # a retail steak or chop keeps the fat that hugs the eye, trimmed to a thin rim, so it reads as a steak
+    eye_union = S.groups.get("eye", (Polygon(), []))[0]
+    if not eye_union.is_empty:
+        rim = eye_union.buffer(X(rim)).difference(eye_union)
+        eye_names = set(eye_pieces)
+        new = []
+        for pc, mt, gr, g, sp in S.layers:
+            if mt in ("fat", "silver") and pc not in eye_names:
+                a = clean(g.intersection(rim))
+                b = clean(g.difference(rim))
+                if not a.is_empty and a.area > 0.02:
+                    for en, esp in eye_m:
+                        esp = S.clip(en, esp)
+                        if esp:
+                            new.append((en, mt, gr, a, esp))
+                    if not b.is_empty and b.area > 0.02:
+                        new.append((pc, mt, gr, b, sp))
+                    continue
+            new.append((pc, mt, gr, g, sp))
         S.layers = new
     if lateral_fat_piece:
         S.layers = [((lateral_fat_piece if (mt == "fat" and g.representative_point().x > ex + erx * 0.9) else pc), mt, gr, g,
